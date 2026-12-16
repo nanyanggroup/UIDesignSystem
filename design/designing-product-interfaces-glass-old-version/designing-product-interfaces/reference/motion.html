@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui,'Microsoft YaHei',sans-serif;color:var(--fg,#193c34)}main{max-width:540px;margin:auto;padding:12px}.ui-title{font-weight:650;margin:0;font-size:16px}.ui-sub{margin:4px 0 12px;font-size:13px;opacity:.8}button{font:inherit;color:inherit;cursor:pointer;border:0}button:focus-visible{outline:3px solid #cd8126;outline-offset:2px}nav{display:flex;gap:3px;padding:4px;background:#e6eeeb;border-radius:13px;margin-bottom:10px;color:#33574d}nav button{flex:1;background:transparent;border-radius:10px;padding:8px 0;font-weight:550}nav [aria-pressed=true]{background:white;box-shadow:0 1px 4px #163e3520}
+.stage{height:410px;background:#e4efe9;border-radius:24px;position:relative;overflow:hidden;color:#193c34;isolation:isolate}.queue,#pack{position:absolute;left:12px;right:12px;border-radius:20px;box-shadow:0 4px 15px #13382e10;transform-origin:50% 0}.queue{top:12px;background:white;padding:18px;height:252px}.heading,.item,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}.heading{margin-bottom:12px;font-size:17px}.heading span,.item small{font-size:12px;color:#526c62}.item{border-top:1px solid #edf0ee;padding:12px 0;justify-content:flex-start}.item strong{font:600 14px ui-monospace,monospace}.item small{margin-left:auto}.check{border-radius:6px;background:#147059;color:white;width:20px;text-align:center;font-size:13px}.item:last-child .check{background:#eff2f1;color:transparent}.item:last-child{opacity:.65}
+#pack{top:0;height:360px;width:calc(100% - 24px);text-align:left;padding:0;background:radial-gradient(ellipse at 92% -10%,#358b72,transparent 56%),linear-gradient(135deg,#155749,#072e29);color:white;touch-action:none;user-select:none;box-shadow:inset 0 1px 0 #ffffff44,0 8px 22px #08372d28;cursor:grab}#pack:active{cursor:grabbing}#pack:before{content:'';position:absolute;top:10px;left:calc(50% - 19px);width:38px;height:4px;border-radius:6px;background:#b4e6cf88}.title,.hint,.detail,svg{position:absolute}.title{left:20px;top:32px;font-size:22px;font-weight:600;transform-origin:left center}.hint{left:20px;top:72px;color:#c5e7da;font-size:13px}svg{width:92px;right:13px;top:23px;overflow:visible;transform-origin:75% 75%}.detail{left:20px;right:20px;top:151px}.line{padding:14px 0;border-top:1px solid #ffffff30}.line span{color:#c3e8d9;font-size:13px}.foot{display:block;color:#c3e8d9;margin-top:16px;font-size:12px}.controls{display:flex;justify-content:space-between;align-items:center;margin:10px 0;font-size:13px}.controls button{background:#135d4c;color:white;border-radius:12px;padding:9px 18px}.controls label{display:flex;gap:5px;align-items:center}input{accent-color:#135d4c} @media(prefers-color-scheme:dark){body{color:#e0eee8;background:#182c26}} @media(max-width:365px){.item small{font-size:11px}.queue{padding:14px}.item strong{font-size:12px}svg{width:73px}.title{font-size:20px}.hint{font-size:12px}}
+.queue{padding-top:9px}.heading{margin-bottom:18px}.item{padding:17px 0}.item:last-child{opacity:1}.item:last-child .check{border:1px solid #708b82}.controls label{min-height:42px}
+</style>
+<main><div class="ui-header"><p class="ui-title">归档包展开时，队列怎样让位？</p><p class="ui-sub">拖住绿色卡片上下移动，试试半途反向，也可以直接点按。示例数据。</p></div>
+<nav aria-label="动效对比"><button aria-pressed="false">只移动卡片</button><button aria-pressed="true">联动让位</button></nav>
+<div class="stage"><div class="queue"><div class="heading"><b>单据队列</b><span>已选 2 张</span></div>
+<div class="item"><span class="check">✓</span><strong>DEMO-FK-0168</strong><small>付款申请单</small></div>
+<div class="item"><span class="check">✓</span><strong>DEMO-YF-0264</strong><small>其他应付单</small></div>
+<div class="item"><span class="check">✓</span><strong>DEMO-FK-0089</strong><small>付款申请单</small></div></div>
+<button id="pack" aria-expanded="false" aria-label="归档包，已选两张单据" aria-controls="contents"><span class="title">归档包</span><span class="hint">2 张单据 · 预览内容</span>
+<svg viewBox="0 0 96 86" aria-hidden="true"><defs><linearGradient id="face" x2=".3" y2="1"><stop stop-color="#b9f6d9"/><stop offset="1" stop-color="#59b893"/></linearGradient></defs><path fill="#469e80" d="M9 69L5 22Q4 15 12 15H33L43 23H83Q90 23 88 31L83 69Z"/><g id="sheets"><rect x="17" y="18" width="50" height="51" rx="4" fill="#b4e0cb" transform="rotate(-12 42 44)"/><g transform="rotate(7 48 40)"><rect x="27" y="10" width="49" height="58" rx="5" fill="#fffdf4"/><path d="M35 20h16M35 27h31M35 34h24" stroke="#68aa98" stroke-width="3" stroke-linecap="round"/></g></g><g id="flap"><path fill="url(#face)" stroke="#c5f3de" d="M10 70L4 40Q3 34 10 34H38L46 41H87Q94 41 92 48L85 72Q84 77 78 77H18Q11 77 10 70Z"/><path d="M41 55H56" stroke="#2f886e" stroke-width="4" stroke-linecap="round"/></g></svg>
+<span class="detail" id="contents" aria-hidden="true"><span class="line">套打 PDF<span>按账套匹配</span></span><span class="line">单据明细与审批记录<span>Excel</span></span><span class="line">附件<span>独立文件夹</span></span><span class="foot">按单据分别保存</span></span></button></div>
+<div class="controls"><label><input type="checkbox">慢速过渡</label><button id="toggle">展开归档包</button></div></main>
+<script>
+const $=s=>document.querySelector(s), pack=$('#pack'),queue=$('.queue'),detail=$('.detail'),icon=$('svg'),title=$('.title'),hint=$('.hint'),sheets=$('#sheets'),flap=$('#flap'),toggle=$('#toggle'),slow=$('input'),modes=[...document.querySelectorAll('nav button')],reduce=matchMedia('(prefers-reduced-motion:reduce)');
+let p=0,v=0,target=0,frame=0,last=0,drag=null,linked=true,skip=false;
+const clamp=x=>Math.max(0,Math.min(1,x));
+function draw(){
+ const x=clamp(p),a=linked&&!reduce.matches?x:0;
+ pack.style.transform=`translateY(${276-232*x}px)`;
+ queue.style.transform=`translateY(${-6*a}px) scale(${1-.105*a})`;queue.style.opacity=1-.48*a;
+ title.style.transform=`translateY(${11*a}px) scale(${1+.18*a})`;hint.style.transform=`translateY(${16*a}px)`;
+ icon.style.transform=`translate(${-6*a}px,${12*a}px) scale(${1+.16*a})`;
+ sheets.setAttribute('transform',`translate(0 ${-13*a})`);flap.setAttribute('transform',`translate(0 ${77*.23*a}) scale(1 ${1-.23*a})`);
+ detail.style.opacity=linked?clamp((x-.18)/.63):1;detail.style.transform=`translateY(${16*(1-x)*Number(linked&&!reduce.matches)}px)`;
+}
+function tick(now){let dt=Math.min(.05,(now-last)/1000)/(slow.checked?3:1);last=now;
+ while(dt>0){let h=Math.min(dt,1/120);v+=((target-p)*360-36*v)*h;p+=v*h;dt-=h}
+ if(Math.abs(p-target)<.0005&&Math.abs(v)<.01){p=target;v=0;frame=0}else frame=requestAnimationFrame(tick);draw();
+}
+function settle(next){cancelAnimationFrame(frame);target=next;drag=null;pack.setAttribute('aria-expanded',!!target);detail.setAttribute('aria-hidden',!target);toggle.textContent=target?'收起归档包':'展开归档包';
+ if(reduce.matches){p=target;v=frame=0;draw();return}last=performance.now();frame=requestAnimationFrame(tick)}
+pack.onpointerdown=e=>{if(!e.isPrimary||e.button!==0||drag)return;cancelAnimationFrame(frame);skip=false;drag={id:e.pointerId,start:e.clientY,y:e.clientY,time:e.timeStamp,p:clamp(p),moving:false};pack.setPointerCapture(e.pointerId)};
+pack.onpointermove=e=>{if(e.pointerId!==drag?.id)return;let dy=drag.start-e.clientY;if(!drag.moving){if(Math.abs(dy)<5)return;drag.moving=skip=true}
+ let dt=e.timeStamp-drag.time;if(dt>0)v=Math.max(-4,Math.min(4,(drag.y-e.clientY)/232*1000/dt));drag.time=e.timeStamp;drag.y=e.clientY;p=clamp(drag.p+dy/232);if(!reduce.matches)draw()};
+pack.onpointerup=e=>{if(e.pointerId!==drag?.id)return;if(e.timeStamp-drag.time>85)v=0;if(!drag.moving){settle(target);return}settle(+(p+.12*v>.5))};
+pack.onlostpointercapture=pack.onpointercancel=e=>{if(e.pointerId===drag?.id){v=0;settle(target)}};
+pack.onclick=e=>{if(!skip||!e.detail)settle(1-target);skip=false};toggle.onclick=()=>settle(1-target);
+document.onkeydown=e=>{if(e.key==='Escape'){if(drag)skip=true;v=0;settle(0)}};
+modes.forEach((b,i)=>b.onclick=()=>{linked=!!i;modes.forEach(n=>n.setAttribute('aria-pressed',n===b));draw()});
+reduce.onchange=()=>{slow.disabled=reduce.matches;settle(target)};slow.disabled=reduce.matches;draw();
+</script></html>

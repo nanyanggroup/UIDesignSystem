@@ -1,0 +1,2922 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>交互动效实验室</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #0c1015;
+        color: #ebf2f5;
+        font:
+          14px/1.55 system-ui,
+          "Microsoft YaHei",
+          sans-serif;
+        color-scheme: dark;
+        --mint: #9cf3db;
+        --sub: #a3b0bd;
+        --line: #29323c;
+      }
+      main {
+        max-width: 1040px;
+        margin: auto;
+        padding: clamp(12px, 3vw, 32px);
+      }
+      header,
+      .bar,
+      .switches,
+      .row,
+      footer,
+      .control {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      header,
+      .bar,
+      footer {
+        justify-content: space-between;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(18px, 3vw, 23px);
+        letter-spacing: 0.02em;
+      }
+      header {
+        margin-bottom: 20px;
+      }
+      .logo {
+        width: 36px;
+        height: 36px;
+        color: var(--mint);
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+        accent-color: var(--mint);
+      }
+      button,
+      select {
+        cursor: pointer;
+        background: #1b232c;
+        border: 1px solid #323d48;
+        border-radius: 11px;
+        padding: 9px 14px;
+        transition:
+          transform 0.14s ease-out,
+          background 0.16s ease-out;
+      }
+      button:hover {
+        background: #283641;
+      }
+      button:active {
+        transform: scale(0.965);
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      #stage:focus-visible {
+        outline: 3px solid #ffd598;
+        outline-offset: 2px;
+      }
+      button:disabled,
+      select:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      label {
+        color: var(--sub);
+        font-size: 13px;
+      }
+      header label {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        margin: 0;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 158px minmax(0, 1fr);
+        gap: 20px;
+      }
+      nav {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      nav button {
+        padding: 12px 10px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border: 0;
+        background: none;
+        text-align: left;
+        color: #bac5d0;
+        white-space: nowrap;
+      }
+      nav svg {
+        width: 20px;
+        height: 20px;
+        flex: none;
+      }
+      nav button[aria-pressed="true"] {
+        background: #1b3534;
+        color: var(--mint);
+        font-weight: 600;
+      }
+      nav button:first-child {
+        margin-top: 1px;
+      }
+      .workspace {
+        min-width: 0;
+      }
+      .surface {
+        border-radius: 22px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: #131920;
+      }
+      #stage {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+        height: clamp(326px, 39vw, 406px);
+        background: #0e1828;
+        touch-action: none;
+        cursor: crosshair;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+      }
+      #stage:focus-visible {
+        outline-offset: -4px;
+      }
+      canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .badge,
+      .readout {
+        position: absolute;
+        top: 14px;
+        padding: 5px 10px;
+        background: #08121cca;
+        color: white;
+        border: 1px solid #ffffff25;
+        border-radius: 8px;
+        font:
+          12px/1.5 ui-monospace,
+          monospace;
+        pointer-events: none;
+      }
+      .badge {
+        left: 14px;
+      }
+      .readout {
+        right: 14px;
+      }
+      .glass {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: min(72%, 302px);
+        border-radius: 25px;
+        padding: 21px;
+        color: white;
+        background:
+          linear-gradient(120deg, #ffffff25, transparent 48%), #0b1b3399;
+        border: 1px solid #ffffff6b;
+        box-shadow:
+          inset 0 1px 1px #ffffff85,
+          inset 0 -1px 2px #ffffff26,
+          0 19px 46px #01092252,
+          0 3px 5px #060d1b1c;
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+      }
+      .glass b {
+        font: 500 28px/1.25 system-ui;
+        letter-spacing: -0.04em;
+      }
+      .glass small {
+        letter-spacing: 0.14em;
+        font:
+          11px ui-monospace,
+          monospace;
+      }
+      .spectrum {
+        height: 44px;
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        margin: 15px 0;
+      }
+      .spectrum i {
+        background: #cdfff1;
+        flex: 1;
+        border-radius: 4px;
+        height: 100%;
+      }
+      .glass .row {
+        justify-content: space-between;
+      }
+      .glass span {
+        font-size: 12px;
+      }
+      .glass svg {
+        width: 31px;
+        height: 31px;
+      }
+      .solid,
+      .glass.solid {
+        background: #183047 !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+      .readout:empty,
+      [hidden] {
+        display: none !important;
+      }
+      .console {
+        padding: 16px 19px 18px;
+      }
+      .bar {
+        flex-wrap: wrap;
+      }
+      h2 {
+        font-size: 18px;
+        font-weight: 600;
+      }
+      .switches {
+        gap: 7px;
+      }
+      .switches button {
+        font-size: 13px;
+        min-height: 40px;
+        padding: 8px 12px;
+      }
+      .primary,
+      .primary:hover {
+        color: #09291f;
+        background: var(--mint);
+        font-weight: 650;
+      }
+      .desc {
+        margin-top: 7px;
+        color: #c4cfd8;
+        font-size: 13px;
+      }
+      .parameters {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px 22px;
+        border-top: 1px solid var(--line);
+        margin-top: 16px;
+        padding-top: 14px;
+      }
+      .control {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 10px;
+      }
+      .control output {
+        min-width: 45px;
+        color: #e1ebef;
+        text-align: right;
+        font:
+          12px ui-monospace,
+          monospace;
+      }
+      input[type="range"] {
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        cursor: pointer;
+        height: 28px;
+      }
+      footer {
+        margin-top: 13px;
+        gap: 14px;
+        align-items: flex-start;
+        color: var(--sub);
+        font-size: 13px;
+      }
+      footer b {
+        color: var(--mint);
+        white-space: nowrap;
+        font-weight: 500;
+      }
+      footer p {
+        flex: 1;
+      }
+      .extras {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+        align-items: center;
+      }
+      .extras button,
+      .extras select {
+        font-size: 13px;
+        padding: 7px 11px;
+      }
+      .extras button[aria-pressed="true"] {
+        border-color: var(--mint);
+        color: var(--mint);
+      }
+      @media (max-width: 760px) {
+        .layout {
+          display: block;
+        }
+        nav {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 3px;
+          margin-bottom: 12px;
+        }
+        nav button {
+          justify-content: center;
+          padding: 9px 0;
+          gap: 6px;
+          font-size: 13px;
+        }
+        nav svg {
+          width: 16px;
+          height: 16px;
+        }
+        header {
+          margin-bottom: 12px;
+        }
+        .parameters {
+          grid-template-columns: 1fr;
+          gap: 3px;
+        }
+        .console {
+          padding: 13px;
+        }
+        .logo {
+          width: 27px;
+          height: 27px;
+        }
+        .bar {
+          gap: 7px;
+        }
+        .control {
+          grid-template-columns: 60px 1fr 52px;
+        }
+        .glass {
+          padding: 16px;
+        }
+        .glass b {
+          font-size: 23px;
+        }
+        .glass small {
+          font-size: 10px;
+        }
+        .spectrum {
+          gap: 2px;
+        }
+        .switches button {
+          padding: 7px 10px;
+        }
+        h2 {
+          font-size: 16px;
+        }
+        footer {
+          gap: 9px;
+        }
+      }
+      @media (max-width: 490px) {
+        nav button {
+          flex-direction: column;
+          gap: 3px;
+          font-size: 12px;
+        }
+        nav svg {
+          width: 18px;
+          height: 18px;
+        }
+        .switches {
+          gap: 5px;
+        }
+        .switches button {
+          font-size: 12px;
+          padding: 7px 9px;
+        }
+        #stage {
+          height: 294px;
+        }
+        .glass {
+          width: 76%;
+        }
+        .badge,
+        .readout {
+          top: 10px;
+          font-size: 11px;
+        }
+        .badge {
+          left: 10px;
+        }
+        .readout {
+          right: 10px;
+        }
+        .row {
+          gap: 6px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        button {
+          transition: none;
+        }
+        button:active {
+          transform: none;
+        }
+      }
+      @media (prefers-reduced-transparency: reduce) {
+        .glass {
+          background: #183047;
+          backdrop-filter: none !important;
+          -webkit-backdrop-filter: none !important;
+        }
+      }
+      #groups {
+        display: flex;
+        gap: 4px;
+        background: #161d25;
+        padding: 4px;
+        border-radius: 14px;
+        margin-bottom: 16px;
+        width: fit-content;
+      }
+      #groups button {
+        background: none;
+        border: 0;
+        color: var(--sub);
+        padding: 7px 16px;
+        font-size: 13px;
+      }
+      #groups [aria-pressed="true"] {
+        background: #31404c;
+        color: white;
+        box-shadow: 0 2px 5px #0003;
+      }
+      #demo {
+        height: clamp(340px, 41vw, 430px);
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        place-items: center;
+        background: radial-gradient(ellipse at 45% 10%, #26465a, #101d30 80%);
+        font-variant-numeric: tabular-nums;
+        --ease: cubic-bezier(0.2, 0.91, 0.24, 1.08);
+        --time: 480ms;
+      }
+      #demo button {
+        border: 0;
+      }
+      #demo button:focus-visible {
+        outline-offset: -4px;
+      }
+      #demo .art {
+        width: 100%;
+        height: 100%;
+        display: block;
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      #demo .wall {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+      }
+      #demo .island {
+        border-radius: 35px;
+        width: 188px;
+        height: 62px;
+        background: #05070b;
+        box-shadow: 0 14px 40px #17264945;
+        overflow: hidden;
+        transition:
+          width var(--time) var(--ease),
+          height var(--time) var(--ease);
+        align-self: start;
+        margin-top: 54px;
+        max-width: 92%;
+      }
+      #demo .expanded {
+        width: 344px;
+        height: 185px;
+      }
+      .island button {
+        background: none;
+        white-space: nowrap;
+        border-radius: inherit;
+      }
+      .island .head {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        height: 62px;
+        padding: 0 14px;
+        gap: 10px;
+      }
+      .cover {
+        position: relative;
+        overflow: hidden;
+        border-radius: 50%;
+        width: 36px;
+        height: 36px;
+        transition: transform var(--time) var(--ease);
+      }
+      .expanded .cover {
+        transform: translateX(5px) scale(1.2);
+      }
+      .head b {
+        margin: auto;
+        font-size: 14px;
+      }
+      .head small {
+        color: var(--mint);
+        font: 13px monospace;
+      }
+      .inside {
+        opacity: 0;
+        transform: translateY(-15px);
+        transition:
+          opacity var(--time),
+          transform var(--time);
+        text-align: center;
+        padding: 0 22px;
+        color: #c5cfdb;
+        font-size: 12px;
+      }
+      .expanded .inside {
+        opacity: 1;
+        transform: none;
+      }
+      #demo .inside button {
+        border-radius: 22px;
+        color: #09291f;
+        background: var(--mint);
+        padding: 8px 24px;
+        font-weight: 650;
+      }
+      .track {
+        height: 5px;
+        border-radius: 8px;
+        background: #ffffff20;
+        overflow: hidden;
+        margin: 15px 0;
+      }
+      .track i {
+        display: block;
+        height: 100%;
+        transform-origin: left;
+        background: var(--mint);
+      }
+      #demo .album {
+        position: absolute;
+        overflow: hidden;
+        width: 28%;
+        height: 50%;
+        top: 25%;
+        border-radius: 17px;
+        box-shadow: 0 12px 34px #0003;
+        transition:
+          width var(--time) var(--ease),
+          height var(--time) var(--ease),
+          left var(--time) var(--ease),
+          top var(--time) var(--ease),
+          opacity var(--time),
+          transform var(--time);
+      }
+      #demo .album.full {
+        left: 5% !important;
+        top: 8%;
+        height: 84%;
+        width: 90%;
+        z-index: 2;
+      }
+      #demo .album.dim {
+        transform: scale(0.77);
+        opacity: 0;
+        pointer-events: none;
+      }
+      .album strong {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        text-align: left;
+        width: 100%;
+        padding: 48px 0 14px 12%;
+        background: linear-gradient(transparent, #071130bd);
+        font-size: 16px;
+        transition:
+          font-size var(--time),
+          padding var(--time);
+      }
+      .album.full strong {
+        font-size: 26px;
+        padding-left: 6%;
+      }
+      .album span {
+        display: block;
+        font: 11px/2 monospace;
+        letter-spacing: 0.1em;
+      }
+      #demo canvas {
+        touch-action: none;
+        cursor: grab;
+      }
+      #demo canvas:active {
+        cursor: grabbing;
+      }
+      .shelf {
+        position: absolute;
+        width: min(92%, 390px);
+        height: 300px;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      #demo .paper {
+        position: absolute;
+        top: 8px;
+        left: var(--from);
+        width: 19%;
+        height: 83px;
+        padding: 0;
+        background: linear-gradient(125deg, #fff, #dce8ff);
+        border-radius: 8px;
+        box-shadow: 0 8px 17px #05101e30;
+        transform: translateX(-50%) rotate(var(--tilt));
+        transition:
+          transform var(--time) ease-in,
+          top var(--time) ease-in,
+          left var(--time) ease-out;
+        z-index: 1;
+      }
+      #demo .paper:hover {
+        transform: translateX(-50%) translateY(-6px);
+      }
+      .paper b {
+        background: var(--ink);
+        font: bold 12px monospace;
+        color: white;
+        padding: 3px 6px;
+        border-radius: 4px;
+      }
+      .paper:after {
+        content: "";
+        display: block;
+        background: repeating-linear-gradient(
+          #bbcadd 0 3px,
+          transparent 3px 7px
+        );
+        height: 17px;
+        margin: 10px auto 0;
+        width: 62%;
+      }
+      #demo .paper.in {
+        top: 207px;
+        left: 50%;
+        transform: translateX(-50%) scale(0.45) rotate(0);
+        opacity: 1;
+        pointer-events: none;
+      }
+      .bin,
+      .lid {
+        position: absolute;
+        bottom: 18px;
+        left: 50%;
+        width: 176px;
+        height: 102px;
+        transform: translateX(-50%);
+        border-radius: 15px;
+        background: linear-gradient(#29877d, #083f46);
+        box-shadow:
+          inset 0 2px 1px #ffffff64,
+          0 16px 25px #05203466;
+      }
+      .bin:before {
+        content: "";
+        position: absolute;
+        top: -12px;
+        width: 48%;
+        height: 20px;
+        border-radius: 12px 14px 0 0;
+        background: #29877d;
+      }
+      .lid {
+        z-index: 2;
+        height: 87px;
+        background: linear-gradient(140deg, #abffe1, #3ac5ae 78%);
+        transform-origin: bottom;
+        transform: translateX(-50%) perspective(240px) rotateX(-17deg);
+        transition: transform var(--time) var(--ease);
+        display: grid;
+        place-items: center;
+        color: #07473e;
+        font-weight: 650;
+        pointer-events: none;
+      }
+      .lid.closed {
+        transform: translateX(-50%) scaleY(1.17);
+      }
+      #demo .finder {
+        width: 56px;
+        height: 56px;
+        overflow: hidden;
+        border-radius: 28px;
+        background: #101924ee;
+        backdrop-filter: blur(16px);
+        box-shadow:
+          0 15px 48px #0e1b4c4d,
+          inset 0 1px #ffffff4d;
+        transition:
+          width var(--time) var(--ease),
+          height var(--time) var(--ease);
+      }
+      #demo .finder.open {
+        width: min(92%, 380px);
+        height: 268px;
+      }
+      .finder .row {
+        gap: 0;
+        height: 56px;
+      }
+      .finder button {
+        background: none;
+      }
+      .finder .row button {
+        flex: none;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+      }
+      .finder input {
+        background: none;
+        border: 0;
+        outline: none;
+        width: 100%;
+        min-width: 0;
+      }
+      .finder .row:focus-within {
+        box-shadow: inset 0 -2px var(--mint);
+      }
+      .results {
+        padding: 8px;
+        white-space: nowrap;
+        overflow: auto;
+        height: 205px;
+      }
+      .results button {
+        display: flex;
+        width: 100%;
+        justify-content: space-between;
+        text-align: left;
+        padding: 11px 12px;
+      }
+      .results small {
+        color: var(--sub);
+      }
+      .results [aria-selected="true"] {
+        background: #294845;
+        color: var(--mint);
+      }
+      .results p {
+        text-align: center;
+        padding: 38px 0;
+        color: var(--sub);
+      }
+      #demo .morph {
+        position: relative;
+        overflow: hidden;
+        height: 62px;
+        width: 180px;
+        white-space: nowrap;
+        border-radius: 32px;
+        background: #99f6d8;
+        color: #093431;
+        box-shadow:
+          0 8px 40px #3beac131,
+          inset 0 2px #fffa;
+        font-size: 16px;
+        font-weight: 650;
+        transition:
+          width var(--time) var(--ease),
+          background var(--time),
+          transform 0.1s;
+      }
+      .morph i {
+        position: absolute;
+        inset: 0;
+        background: #32c8ad;
+        transform-origin: left;
+      }
+      .morph span {
+        position: relative;
+      }
+      #demo .morph.busy {
+        width: min(82%, 300px);
+        background: #e2f6ff;
+      }
+      #demo .morph.done {
+        width: 62px;
+        font-size: 25px;
+      }
+      .flow {
+        width: min(92%, 410px);
+        padding: 20px;
+        background: #0a1523dc;
+        border-radius: 21px;
+        box-shadow:
+          inset 0 1px #ffffff26,
+          0 20px 50px #0003;
+      }
+      .flow .row {
+        justify-content: space-between;
+      }
+      .flow strong {
+        font-size: 22px;
+      }
+      .flow p {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        height: 39px;
+        color: #9bacc3;
+      }
+      .flow p:before {
+        content: "";
+        border: 1px solid currentColor;
+        border-radius: 50%;
+        width: 16px;
+        height: 16px;
+        text-align: center;
+        line-height: 16px;
+        font-size: 11px;
+      }
+      .flow p.past {
+        color: #98f8d6;
+      }
+      .flow p.past:before {
+        content: "✓";
+      }
+      .flow p.now {
+        color: white;
+        font-weight: bold;
+        transform: translateX(6px);
+      }
+      .flow p.now:before {
+        box-shadow: inset 0 0 0 4px #0c1725;
+        background: var(--mint);
+      }
+      .flow p {
+        transition:
+          transform var(--time),
+          color var(--time);
+      }
+      .flow p.error {
+        color: #ffab9a;
+      }
+      .flow small {
+        margin-left: auto;
+        margin-right: 7px;
+        font-weight: 400;
+      }
+      #products .bar,
+      .actions {
+        flex-wrap: wrap;
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .actions button {
+        font-size: 13px;
+        min-height: 40px;
+      }
+      #products .parameters {
+        grid-template-columns: 1fr;
+      }
+      #products .control {
+        grid-template-columns: auto 1fr 48px;
+      }
+      #products .console {
+        padding: 18px;
+      }
+      #products .desc {
+        min-height: 40px;
+      }
+      body:has(#reduce:checked) * {
+        transition: none !important;
+        animation: none !important;
+      }
+      @media (max-width: 490px) {
+        #products .console {
+          padding: 13px;
+        }
+        #groups {
+          width: 100%;
+        }
+        #groups button {
+          flex: 1;
+          padding: 7px 4px;
+        }
+        .actions button {
+          padding: 8px 11px;
+        }
+        .album span {
+          font-size: 10px;
+          letter-spacing: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="row">
+          <svg
+            class="logo"
+            viewBox="0 0 36 36"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.6"
+          >
+            <path d="M3 20Q7 4 11 18T19 18T27 18T34 16" />
+            <path d="M3 26Q7 10 11 24T19 24T27 24T34 22" opacity=".45" />
+          </svg>
+          <h1>交互动效实验室</h1>
+        </div>
+        <label><input id="reduce" type="checkbox" />减弱动效</label>
+      </header>
+      <div id="groups">
+        <button aria-pressed="true">产品交互 · 7</button
+        ><button aria-pressed="false">基础动效 · 8</button>
+      </div>
+      <div class="layout" id="basics" hidden>
+        <nav aria-label="实验选择"></nav>
+        <div class="workspace">
+          <div class="surface">
+            <div id="stage" tabindex="0" role="group" aria-describedby="hint">
+              <canvas aria-hidden="true"></canvas>
+              <div class="glass" aria-hidden="true">
+                <div class="row">
+                  <small>01 / AURORA</small
+                  ><svg viewBox="0 0 32 32" fill="none" stroke="currentColor">
+                    <ellipse
+                      cx="16"
+                      cy="16"
+                      rx="14"
+                      ry="6"
+                      transform="rotate(-35 16 16)"
+                    />
+                    <ellipse
+                      cx="16"
+                      cy="16"
+                      rx="14"
+                      ry="6"
+                      transform="rotate(35 16 16)"
+                    />
+                    <circle cx="16" cy="16" r="3" fill="currentColor" />
+                  </svg>
+                </div>
+                <b>极光漫游</b>
+                <div class="spectrum"></div>
+                <div class="row">
+                  <span>环境声景 · 材质样片</span><small>03:48</small>
+                </div>
+              </div>
+              <div class="badge"></div>
+              <div class="readout"></div>
+            </div>
+            <div class="console">
+              <div class="bar">
+                <h2></h2>
+                <div class="switches">
+                  <button id="reset">重置</button><button id="play">暂停</button
+                  ><button class="primary" id="act"></button>
+                </div>
+              </div>
+              <p class="desc" id="hint"></p>
+              <div class="extras"></div>
+              <div class="parameters">
+                <label class="control"
+                  ><span id="param"></span
+                  ><input type="range" id="amount" /><output
+                    id="value"
+                  ></output></label
+                ><label class="control"
+                  >时间倍率<input
+                    type="range"
+                    id="speed"
+                    min="25"
+                    max="200"
+                    step="25"
+                    value="100"
+                  /><output id="rate">1×</output></label
+                >
+                <label class="control" id="tintRow"
+                  >底色浓度<input
+                    type="range"
+                    id="tint"
+                    min="10"
+                    max="95"
+                    value="60"
+                  /><output id="density">60%</output></label
+                >
+              </div>
+            </div>
+          </div>
+          <footer>
+            <b>设计取舍</b>
+            <p id="note"></p>
+          </footer>
+        </div>
+      </div>
+      <div class="layout" id="products">
+        <nav aria-label="产品交互"></nav>
+        <div class="workspace">
+          <div class="surface">
+            <div id="demo" role="group" aria-describedby="guide"></div>
+            <div class="console">
+              <div class="bar">
+                <h2 id="heading"></h2>
+                <div class="switches"><button id="again">重置</button></div>
+              </div>
+              <p class="desc" id="guide"></p>
+              <div class="actions"></div>
+              <div class="parameters">
+                <label class="control"
+                  ><span id="knob"></span
+                  ><input id="tune" type="range" /><output id="reading"></output
+                ></label>
+              </div>
+            </div>
+          </div>
+          <footer>
+            <b>设计取舍</b>
+            <p id="reason"></p>
+          </footer>
+        </div>
+      </div>
+    </main>
+    <script>
+      const $ = (s) => document.querySelector(s),
+        stage = $("#stage"),
+        canvas = $("canvas"),
+        ctx = canvas.getContext("2d"),
+        glass = $(".glass"),
+        amount = $("#amount"),
+        speed = $("#speed"),
+        reduce = $("#reduce"),
+        act = $("#act"),
+        play = $("#play"),
+        extras = $(".extras"),
+        system = matchMedia("(prefers-reduced-motion:reduce)");
+      const scenes = [
+        [
+          "渐变玻璃",
+          "光场与磨砂",
+          "切换实色",
+          "拖动卡片穿过不同色区，调节模糊，比较玻璃与实色。",
+          "模糊把背景细节推后，底色保障文字可读。用密集文字做压力测试，别只在纯色上看玻璃。",
+          "模糊半径",
+          0,
+          36,
+          16,
+          "px",
+          "M3 9h12v12H3z M9 9V3h12v12h-6",
+        ],
+        [
+          "流光进度",
+          "从等待到完成",
+          "模拟失败",
+          "拖动横向位置改变进度。试试中断、重试，再看圆环怎样收成勾。",
+          "演示用时间模拟任务。实际产品只显示可核实的进度；失败保留已完成量，不要演成成功。",
+          "完成比例",
+          0,
+          100,
+          32,
+          "%",
+          "M12 3a9 9 0 1 0 9 9M12 7v5l4 2",
+        ],
+        [
+          "惯性旋转",
+          "手拨转盘",
+          "反向",
+          "沿圆周拨动，松手让它惯性滑行。调高阻力，比较停下的手感。",
+          "手指在场时角度直接跟随。离手后保留速度，阻力按时间计算，避免高刷新率设备转得更快。",
+          "阻力",
+          1,
+          20,
+          5,
+          "",
+          "M20 8a9 9 0 1 0 1 8M20 3v5h-5",
+        ],
+        [
+          "蜂群",
+          "群体跟随",
+          "聚拢",
+          "移动指针或按住拖动引导蜂群。点「聚拢」改变队形，再让它散开。",
+          "每个粒子只参考邻近成员，兼顾避让、对齐和聚合。适合低频汇聚反馈，不要让粒子遮住读数。",
+          "群体规模",
+          24,
+          144,
+          84,
+          "",
+          "M4 7l6-3-2 7zM13 12l7-4-2 9zM4 18l5-4 1 7z",
+        ],
+        [
+          "节奏连发",
+          "逐项高速入列",
+          "连发一组",
+          "按住画布连续送入任务，松手停止新增，在途项继续落位。点按钮可发一组。",
+          "用短间隔和空间位移制造速度感，不用高频闪白。抵达后才计数；真实业务需按确认结果更新。",
+          "发出间隔",
+          40,
+          240,
+          80,
+          "ms",
+          "M3 7h6M3 12h10M3 17h6M15 7l5 5-5 5",
+        ],
+        [
+          "弹簧让位",
+          "此长彼消",
+          "切换焦点",
+          "点击左右任一张卡片，或横向拖动分界。过渡中可以直接抓停、改向。",
+          "让主角扩张、邻居让位，标题和阅读方向保持稳定。阻尼越低，越容易越过目标。",
+          "阻尼",
+          10,
+          48,
+          28,
+          "",
+          "M3 5h18v14H3zM10 5v14",
+        ],
+        [
+          "涟漪阵列",
+          "从触点逐圈响应",
+          "中心扩散",
+          "点画布任意位置，或连续落下多个波源，观察波峰相遇。",
+          "由触点距离决定局部延迟。用于解释影响范围；要让下一次操作立即生效，别等整圈播完。",
+          "波长",
+          24,
+          100,
+          58,
+          "px",
+          "M12 3a9 9 0 1 0 .01 0M12 8a4 4 0 1 0 .01 0",
+        ],
+        [
+          "磁吸重排",
+          "吸附与归位",
+          "下一张",
+          "横向拖动卡组，快速甩动或点选邻卡。中间的卡片会放大，邻卡自动退后。",
+          "把卡片位置、大小和透明度绑定到同一距离。松手预测去向，停住再放则以当前位置为准。",
+          "卡片间距",
+          42,
+          98,
+          74,
+          "px",
+          "M7 4h10v16H7zM3 7v10M21 7v10",
+        ],
+      ];
+      const palettes = [
+        ["#90ffe1", "#51b5fa", "#8474ff", "#ffbc94"],
+        ["#ffdaa0", "#ff8a72", "#e875bb", "#8b83ff"],
+        ["#dcfb9b", "#44e7ae", "#159cbb", "#cbeaff"],
+      ];
+      let mode = 0,
+        w,
+        h,
+        t,
+        paused,
+        drag,
+        state,
+        raf = 0,
+        last = 0,
+        palette = 0;
+      const PI = Math.PI,
+        TAU = 2 * PI,
+        clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)),
+        dist = Math.hypot,
+        colors = () => palettes[palette];
+      function circle(x, y, r, c) {
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, TAU);
+        ctx.fillStyle = c;
+        ctx.fill();
+      }
+      function box(x, y, a, b, r, c) {
+        ctx.fillStyle = c;
+        ctx.beginPath();
+        ctx.roundRect(x, y, a, b, r);
+        ctx.fill();
+      }
+      function line(x, y, a, b, c, n = 2) {
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(a, b);
+        ctx.lineWidth = n;
+        ctx.strokeStyle = c;
+        ctx.lineCap = "round";
+        ctx.stroke();
+      }
+      function text(s, x, y, size = 14, c = "#fff", weight = 500) {
+        ctx.font = `${weight} ${size}px system-ui`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = c;
+        ctx.fillText(s, x, y);
+      }
+      function gradient(x, y, r, c) {
+        const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, c);
+        g.addColorStop(1, c.slice(0, 7) + "00");
+        circle(x, y, r, g);
+      }
+      function bg() {
+        ctx.fillStyle = "#0b1424";
+        ctx.fillRect(0, 0, w, h);
+        gradient(w * 0.48, h * 0.45, w * 0.65, colors()[1] + "23");
+        for (let x = 12; x < w; x += 22)
+          for (let y = 12; y < h; y += 22) circle(x, y, 0.8, "#c2ddff20");
+      }
+      const sheets = Array.from({ length: 38 }, () =>
+        $(".spectrum").appendChild(document.createElement("i")),
+      );
+      function material(s) {
+        const c = colors(),
+          g = ctx.createLinearGradient(0, 0, w, h);
+        g.addColorStop(0, "#142045");
+        g.addColorStop(0.6, c[2]);
+        g.addColorStop(1, "#072333");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+        gradient(
+          w * (0.23 + 0.15 * Math.cos(t * 0.6)),
+          h * 0.28,
+          w * 0.52,
+          c[0],
+        );
+        gradient(w * 0.8, h * 0.8, w * 0.46, c[3]);
+        for (let k = 0; k < 3; k++) {
+          const y = h * (0.46 + k * 0.12 + 0.08 * Math.sin(t * 0.8 + k)),
+            a = ctx.createLinearGradient(0, y - 80, 0, y + 110);
+          a.addColorStop(0, c[k]);
+          a.addColorStop(0.42, c[(k + 1) % 4] + "ce");
+          a.addColorStop(1, "#09143500");
+          ctx.beginPath();
+          ctx.moveTo(-5, y + 42);
+          ctx.bezierCurveTo(
+            w * 0.32,
+            y - 215,
+            w * 0.57,
+            y + 210,
+            w + 5,
+            y - 95,
+          );
+          ctx.lineTo(w + 5, h);
+          ctx.lineTo(-5, h);
+          ctx.fillStyle = a;
+          ctx.fill();
+        }
+        if (s.dense)
+          for (let i = 0; i < 12; i++)
+            text(
+              "A07   /   归档摘要    2026.12    ·    PDF    1,280.00    /    附件清单",
+              w / 2,
+              i * 30 + 20,
+              15,
+              i % 2 ? "#fff" : "#19213c",
+            );
+        const u = s.x * (w - glass.offsetWidth - 12),
+          v = s.y * (h - glass.offsetHeight - 12);
+        glass.style.backgroundColor = `rgba(11,27,51,${$("#tint").value / 100})`;
+        glass.style.transform = `translate(calc(-50% + ${u}px),calc(-50% + ${v}px))`;
+        glass.style.backdropFilter =
+          glass.style.webkitBackdropFilter = `blur(${amount.value}px) saturate(135%)`;
+        sheets.forEach(
+          (el, i) =>
+            (el.style.transform = `scaleY(${0.12 + 0.84 * Math.abs(Math.sin(i * 0.39 + t) * Math.cos(i * 0.73 - t * 1.9))})`),
+        );
+        return s.solid ? "实色" : amount.value + " px";
+      }
+      function progress(s, dt) {
+        if (!s.failed && !drag) s.p = Math.min(100, s.p + dt * 12);
+        const p = s.p / 100,
+          x = w / 2,
+          y = h / 2,
+          r = Math.min(w, h) * 0.295,
+          c = s.failed ? "#ffad99" : colors()[0];
+        amount.value = Math.floor(s.p);
+        $("#value").textContent = amount.value + "%";
+        for (let i = 0; i < 72; i++) {
+          let a = (TAU * i) / 72 - PI / 2;
+          line(
+            x + Math.cos(a) * (r + 13),
+            y + Math.sin(a) * (r + 13),
+            x + Math.cos(a) * (r + 17),
+            y + Math.sin(a) * (r + 17),
+            i / 72 < p ? c : "#425168",
+            1.5,
+          );
+        }
+        const arc = (v, color) => {
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 10;
+          ctx.beginPath();
+          ctx.arc(x, y, r, -PI / 2, TAU * v - PI / 2);
+          ctx.stroke();
+        };
+        arc(1, "#ffffff14");
+        arc(p, c);
+        if (p === 1) {
+          s.finished ??= t;
+          const q =
+            reduce.checked || paused
+              ? 1
+              : 1 - (1 - clamp((t - s.finished) / 0.36)) ** 3;
+          const first = clamp(q * 3),
+            second = clamp((q - 1 / 3) * 1.5);
+          line(x - 23, y - 5, x - 23 + 17 * first, y - 5 + 16 * first, c, 6);
+          if (second)
+            line(
+              x - 6,
+              y + 11,
+              x - 6 + 30 * second,
+              y + 11 - 32 * second,
+              c,
+              6,
+            );
+        } else {
+          s.finished = null;
+          text(Math.floor(s.p) + "%", x, y - 9, 36, "white", 650);
+          if (!s.failed)
+            gradient(
+              x + r * Math.sin(TAU * p),
+              y - r * Math.cos(TAU * p),
+              23,
+              c + "90",
+            );
+        }
+        text(
+          s.failed ? "已中断" : p === 1 ? "模拟完成" : "模拟归档",
+          x,
+          y + 28,
+          13,
+          c,
+        );
+        act.textContent = s.failed ? "重试" : p === 1 ? "再来一次" : "模拟失败";
+        return Math.floor(s.p) + " / 100";
+      }
+      function wheel(s, dt) {
+        if (!drag) {
+          s.angle += s.v * dt;
+          s.v *= Math.exp(-amount.value * 0.095 * dt);
+        }
+        const r = Math.min(w, h) * 0.37;
+        ctx.save();
+        ctx.translate(w / 2, h / 2);
+        ctx.rotate(s.angle);
+        for (let i = 0; i < 80; i++) {
+          ctx.rotate(TAU / 80);
+          line(
+            r * 0.75,
+            0,
+            r * (i % 5 ? 0.92 : 1),
+            0,
+            i % 5 ? "#acddff63" : colors()[0],
+            i % 5 ? 2 : 3,
+          );
+        }
+        for (let i = 0; i < 12; i++) {
+          ctx.rotate(TAU / 12);
+          ctx.fillStyle = colors()[i % 3] + "ad";
+          ctx.beginPath();
+          ctx.ellipse(r * 0.41, 0, r * 0.265, r * 0.079, 0.68, 0, TAU);
+          ctx.fill();
+        }
+        circle(0, 0, r * 0.26, "#142339");
+        circle(0, 0, 8, colors()[0]);
+        circle(r, 0, 6, "white");
+        ctx.restore();
+        return Math.round(((((s.angle * 180) / PI) % 360) + 360) % 360) + "°";
+      }
+      function swarm(s, dt) {
+        const n = +amount.value,
+          b = s.birds;
+        while (b.length < n)
+          b.push({
+            x: Math.random(),
+            y: Math.random(),
+            vx: Math.random() - 0.5,
+            vy: Math.random() - 0.5,
+          });
+        b.length = n;
+        const x = s.x ?? 0.5 + 0.24 * Math.sin(t),
+          y = s.y ?? 0.5 + 0.19 * Math.cos(t * 1.3);
+        gradient(x * w, y * h, 62, colors()[0] + "26");
+        circle(x * w, y * h, 4, "white");
+        for (const a of b) {
+          let ax = 0,
+            ay = 0,
+            num = 0,
+            dx = 0,
+            dy = 0;
+          for (const q of b) {
+            let u = q.x - a.x,
+              v = q.y - a.y,
+              d = u * u + v * v;
+            if (d === 0 || d > 0.018) continue;
+            num++;
+            ax += u * 5 + q.vx - a.vx;
+            ay += v * 5 + q.vy - a.vy;
+            if (d < 0.0015) {
+              dx -= u / (d + 0.0001);
+              dy -= v / (d + 0.0001);
+            }
+          }
+          const k = s.tight ? 6 : 1.6;
+          a.fx = (x - a.x) * k + dx * 0.009 + ax / (num || 1);
+          a.fy = (y - a.y) * k + dy * 0.009 + ay / (num || 1);
+        }
+        b.forEach((a, i) => {
+          a.vx = (a.vx + a.fx * dt) * Math.exp(-0.92 * dt);
+          a.vy = (a.vy + a.fy * dt) * Math.exp(-0.92 * dt);
+          a.x += a.vx * dt;
+          a.y += a.vy * dt;
+          if (a.x < 0 || a.x > 1) a.vx *= -1;
+          if (a.y < 0 || a.y > 1) a.vy *= -1;
+          a.x = clamp(a.x);
+          a.y = clamp(a.y);
+          const px = a.x * w,
+            py = a.y * h;
+          line(
+            px,
+            py,
+            px - a.vx * 25,
+            py - a.vy * 25,
+            colors()[i % 3] + "89",
+            2.5,
+          );
+          circle(px, py, 2 + (i % 3) * 0.45, colors()[i % 3]);
+        });
+        return n + " 粒";
+      }
+      function burst(s, dt) {
+        const gap = amount.value / 1000;
+        s.wait -= dt;
+        while (!reduce.checked && (drag || s.left) && s.wait <= 0) {
+          s.flying.push({ start: t + s.wait, id: s.count++ });
+          if (s.left) s.left--;
+          s.wait += gap;
+        }
+        if (!drag && !s.left) s.wait = 0;
+        const y = h / 2,
+          c = colors();
+        line(w * 0.15, y, w * 0.85, y, "#48586d", 1);
+        box(w * 0.12 - 19, y - 27, 38, 54, 12, "#284565");
+        text("+", w * 0.12, y, 25, c[0]);
+        s.flying = s.flying.filter((a) => {
+          const p = (t - a.start) / 0.54;
+          if (p >= 1) {
+            s.done++;
+            return false;
+          }
+          const x = w * (0.15 + 0.68 * p),
+            v = y - Math.sin(p * PI) * (30 + (a.id % 3) * 17);
+          box(x - 6, v - 9, 12, 18, 3, c[a.id % 3]);
+          line(x - 3, v - 3, x + 2, v - 3, "#172541", 1);
+          return true;
+        });
+        box(0.85 * w - 31, y - 34, 62, 68, 15, c[0]);
+        text(s.done, 0.85 * w, y, 19, "#0d2637", 700);
+        text("已接收", 0.85 * w, y + 53, 12);
+        for (let i = 0; i < 24; i++)
+          box(
+            w * 0.15 + (i * w * 0.7) / 24,
+            h * 0.8,
+            (w * 0.7) / 24 - 2,
+            6,
+            2,
+            i < (s.done % 24 || Math.min(s.done, 24)) ? c[i % 3] : "#3a4759",
+          );
+        return s.done + " / " + s.count;
+      }
+      function spring(s, dt) {
+        if (drag) return;
+        while (dt > 0) {
+          const h = Math.min(1 / 120, dt);
+          s.v +=
+            ((s.goal - s.p) * 310 - s.v * (mode === 5 ? +amount.value : 32)) *
+            h;
+          s.p += s.v * h;
+          dt -= h;
+        }
+        if (Math.abs(s.goal - s.p) + Math.abs(s.v) < 0.001) {
+          s.p = s.goal;
+          s.v = 0;
+        }
+      }
+      function panels(s, dt) {
+        spring(s, dt);
+        let p = clamp(s.p, -0.14, 1.14),
+          split = w * (0.69 - 0.38 * p);
+        for (let i = 0; i < 2; i++) {
+          const q = i ? p : 1 - p,
+            x = i ? split + 4 : 14,
+            a = i ? w - split - 18 : split - 18,
+            y = h * 0.22 + 12 * (1 - q),
+            b = h - 2 * y,
+            c = colors()[i];
+          box(x, y, a, b, 17, c);
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(x, y, a, b);
+          ctx.clip();
+          text(
+            i ? "归档包" : "队列",
+            x + a / 2,
+            y + b * 0.28,
+            13 + q * 6,
+            "#0c2430",
+            650,
+          );
+          text(
+            i ? "02" : "08",
+            x + a / 2,
+            y + b * 0.59,
+            26 + q * 31,
+            "#0c2430",
+            600,
+          );
+          ctx.restore();
+        }
+        return s.goal ? "归档包" : "队列";
+      }
+      function ripple(s) {
+        s.waves = s.waves.filter((a) => t - a.time < 2.6);
+        const gap = 17;
+        for (let y = 12; y < h; y += gap)
+          for (let x = 12; x < w; x += gap) {
+            let z = 0;
+            for (const a of s.waves) {
+              let d = dist(x - a.x * w, y - a.y * h),
+                l = ((t - a.time) * Math.max(w, h) * 0.72 - d) / amount.value;
+              z += Math.exp(-l * l) - 0.58 * Math.exp(-((l - 1.75) ** 2));
+            }
+            z = clamp(z, -1, 1);
+            circle(
+              x,
+              y - z * 5,
+              2.2 + Math.abs(z) * 4,
+              z > 0.08 ? colors()[0] : z < -0.08 ? colors()[2] : "#5c7b91",
+            );
+          }
+        return s.waves.length + " 波源";
+      }
+      function snap(s, dt) {
+        spring(s, dt);
+        const a = Math.min(w * 0.43, 166),
+          step = (a * amount.value) / 100;
+        [0, 1, 2, 3, 4]
+          .sort((i, j) => Math.abs(j - s.p) - Math.abs(i - s.p))
+          .forEach((i) => {
+            const d = i - s.p,
+              x = w / 2 + d * step,
+              q = clamp(1 - Math.abs(d) * 0.38);
+            ctx.save();
+            ctx.translate(x, h / 2);
+            ctx.rotate(0.09 * d);
+            ctx.scale(0.72 + 0.28 * q, 0.72 + 0.28 * q);
+            ctx.globalAlpha = 0.38 + 0.62 * q;
+            box(-a / 2, -a * 0.64, a, a * 1.28, 19, colors()[i % 4]);
+            text("0" + (i + 1), 0, -12, 44, "#122438", 650);
+            text(
+              ["薄荷", "潮汐", "暮色", "日落", "晨雾"][i],
+              0,
+              33,
+              15,
+              "#122438",
+            );
+            ctx.restore();
+          });
+        return Math.round(clamp(s.p, 0, 4)) + 1 + " / 5";
+      }
+      const renders = [
+        material,
+        progress,
+        wheel,
+        swarm,
+        burst,
+        panels,
+        ripple,
+        snap,
+      ];
+      function paint(dt = 0) {
+        if (mode) bg();
+        const result = renders[mode](state, dt);
+        $(".readout").textContent = result;
+      }
+      function frame(now) {
+        raf = 0;
+        const dt =
+          (Math.min(0.05, Math.max(0, (now - last) / 1000)) * speed.value) /
+          100;
+        last = now;
+        t += dt;
+        paint(dt);
+        run();
+      }
+      function run() {
+        if (
+          $("#basics").hidden ||
+          raf ||
+          paused ||
+          reduce.checked ||
+          document.hidden
+        )
+          return;
+        if (
+          (mode === 1 &&
+            (state.failed || (state.p >= 100 && t - state.finished >= 0.36))) ||
+          (mode === 2 && Math.abs(state.v) < 0.01) ||
+          (mode === 4 && !drag && !state.left && !state.flying.length) ||
+          ([5, 7].includes(mode) &&
+            !drag &&
+            state.p === state.goal &&
+            !state.v) ||
+          (mode === 6 && !state.waves.length)
+        ) {
+          play.disabled = true;
+          return;
+        }
+        play.disabled = false;
+        if (!last) last = performance.now();
+        raf = requestAnimationFrame(frame);
+      }
+      function stop() {
+        cancelAnimationFrame(raf);
+        raf = last = 0;
+      }
+      function update() {
+        stop();
+        play.textContent = paused ? "继续" : "暂停";
+        play.disabled = speed.disabled = reduce.checked;
+        paint();
+        run();
+      }
+      function wave(x, y) {
+        state.waves.push({ x, y, time: t });
+        if (state.waves.length > 6) state.waves.shift();
+      }
+      function choose(i) {
+        mode = i;
+        stop();
+        drag = null;
+        t = 0;
+        paused = false;
+        state = {
+          x: i === 0 ? 0 : null,
+          y: i === 0 ? 0 : null,
+          p: i === 7 ? 2 : i === 1 ? 32 : 0,
+          v: i === 2 ? 3 : 0,
+          goal: i === 7 ? 2 : 0,
+          angle: 0,
+          birds: [],
+          flying: [],
+          count: 0,
+          left: 0,
+          done: 0,
+          wait: 0,
+          waves: [],
+        };
+        const [
+          name,
+          title,
+          action,
+          help,
+          note,
+          param,
+          min,
+          max,
+          initial,
+          unit,
+        ] = scenes[i];
+        $("h2").textContent = title;
+        $("#hint").textContent = help;
+        $("#note").textContent = note;
+        act.textContent = action;
+        $(".badge").textContent = "0" + (i + 1) + " / 08";
+        stage.setAttribute("aria-label", name);
+        glass.hidden = i !== 0;
+        glass.classList.remove("solid");
+        document
+          .querySelectorAll("#basics nav button")
+          .forEach((el, j) => el.setAttribute("aria-pressed", i === j));
+        $("#param").textContent = param;
+        amount.min = min;
+        amount.max = max;
+        amount.value = initial;
+        $("#value").textContent = initial + unit;
+        extras.replaceChildren(themes);
+        themes.selectedIndex = palette;
+        amount.disabled = false;
+        $("#tintRow").hidden = i !== 0;
+        $("#tint").disabled = false;
+        $("#tint").value = 60;
+        $("#density").textContent = "60%";
+        if (i === 0) {
+          const button = document.createElement("button");
+          button.textContent = "密集背景";
+          button.setAttribute("aria-pressed", false);
+          button.onclick = () => {
+            state.dense = !state.dense;
+            button.setAttribute("aria-pressed", !!state.dense);
+            paint();
+          };
+          extras.append(button);
+        }
+        if (i === 4) state.left = 12;
+        if (i === 6) {
+          wave(0.5, 0.5);
+          t = 0.38;
+        }
+        if (reduce.checked) still();
+        update();
+      }
+      function still() {
+        const s = state;
+        if (mode === 4) {
+          s.done = s.count += s.left;
+          s.left = 0;
+          s.flying = [];
+        }
+        if (mode === 5 || mode === 7) {
+          s.p = s.goal;
+          s.v = 0;
+        }
+      }
+      function action() {
+        const s = state;
+        drag = null;
+        switch (mode) {
+          case 0:
+            s.solid = glass.classList.toggle("solid");
+            amount.disabled = $("#tint").disabled = s.solid;
+            act.textContent = s.solid ? "切换玻璃" : "切换实色";
+            break;
+          case 1:
+            if (s.p >= 100) s.p = 0;
+            else s.failed = !s.failed;
+            break;
+          case 2:
+            s.v = s.v >= 0 ? -6 : 6;
+            s.angle += reduce.checked ? (Math.sign(s.v) * PI) / 4 : 0;
+            break;
+          case 3:
+            s.tight = !s.tight;
+            act.textContent = s.tight ? "散开" : "聚拢";
+            if (!s.tight)
+              for (const a of s.birds) {
+                a.vx = (a.x - 0.5) * 2;
+                a.vy = (a.y - 0.5) * 2;
+              }
+            if (reduce.checked) for (let j = 0; j < 40; j++) swarmStep();
+            break;
+          case 4:
+            s.left = Math.min(48, s.left + 12);
+            break;
+          case 5:
+            s.goal = 1 - s.goal;
+            break;
+          case 6:
+            wave(0.5, 0.5);
+            if (reduce.checked) t += 0.32;
+            break;
+          case 7:
+            s.goal = (s.goal + 1) % 5;
+            break;
+        }
+        if (mode !== 0) paused = false;
+        if (reduce.checked) still();
+        update();
+      }
+      function swarmStep() {
+        for (const a of state.birds) {
+          const k = state.tight ? 0.03 : -0.008;
+          a.x = clamp(a.x + ((state.x ?? 0.5) - a.x) * k);
+          a.y = clamp(a.y + ((state.y ?? 0.5) - a.y) * k);
+        }
+      }
+      function point(e) {
+        let r = stage.getBoundingClientRect();
+        return [
+          clamp((e.clientX - r.left) / w),
+          clamp((e.clientY - r.top) / h),
+        ];
+      }
+      stage.onpointerdown = (e) => {
+        if (!e.isPrimary || e.button !== 0 || drag) return;
+        const [x, y] = point(e),
+          s = state;
+        drag = {
+          id: e.pointerId,
+          x,
+          y,
+          px: x,
+          start: s.p,
+          ox: s.x,
+          oy: s.y,
+          time: e.timeStamp,
+          angle: Math.atan2((y - 0.5) * h, (x - 0.5) * w),
+          moved: false,
+        };
+        stage.setPointerCapture(e.pointerId);
+        if (mode === 4) {
+          s.left = 0;
+          s.wait = 0;
+          if (reduce.checked) {
+            s.count++;
+            s.done++;
+          }
+        }
+        if (mode === 6) {
+          wave(x, y);
+          if (reduce.checked) t += 0.32;
+        }
+        if (mode === 1) {
+          s.p = x * 100;
+          s.failed = false;
+        }
+        if (mode === 3) {
+          s.x = x;
+          s.y = y;
+        }
+        if ([2, 5, 7].includes(mode)) s.v = 0;
+        paused = false;
+        update();
+      };
+      stage.onpointermove = (e) => {
+        const [x, y] = point(e),
+          s = state;
+        if (mode === 3 && !paused && !reduce.checked) {
+          s.x = x;
+          s.y = y;
+        }
+        if (e.pointerId !== drag?.id) return;
+        const d = drag,
+          dt = Math.max(0.004, (e.timeStamp - d.time) / 1000),
+          dx = x - d.x;
+        d.moved ||= Math.abs(dx) * w > 4;
+        if (!mode) {
+          s.x = clamp(
+            d.ox + (dx * w) / Math.max(1, w - glass.offsetWidth - 12),
+            -0.5,
+            0.5,
+          );
+          s.y = clamp(
+            d.oy + ((y - d.y) * h) / Math.max(1, h - glass.offsetHeight - 12),
+            -0.5,
+            0.5,
+          );
+        }
+        if (mode === 1) s.p = x * 100;
+        if (mode === 2) {
+          const a = Math.atan2((y - 0.5) * h, (x - 0.5) * w),
+            da = Math.atan2(Math.sin(a - d.angle), Math.cos(a - d.angle));
+          s.angle += da;
+          s.v = clamp(da / dt, -15, 15);
+          d.angle = a;
+        }
+        if (mode === 5 || mode === 7) {
+          const k =
+            mode === 5
+              ? 1 / 0.38
+              : w / ((Math.min(w * 0.43, 166) * amount.value) / 100);
+          s.p = clamp(d.start - dx * k, 0, mode === 5 ? 1 : 4);
+          s.v = clamp(((d.px - x) * k) / dt, -6, 6);
+        }
+        d.px = x;
+        d.time = e.timeStamp;
+        paint();
+      };
+      stage.onpointerup =
+        stage.onpointercancel =
+        stage.onlostpointercapture =
+          (e) => {
+            if (e.pointerId !== drag?.id) return;
+            const d = drag,
+              s = state;
+            drag = null;
+            if (e.timeStamp - d.time > 90) s.v = 0;
+            if ((mode === 5 || mode === 7) && e.type === "pointerup") {
+              const limit = mode === 5 ? 1 : 4;
+              const tap =
+                mode === 5
+                  ? +(d.x > 0.69 - 0.38 * clamp(s.p, -0.14, 1.14))
+                  : s.p +
+                    Math.round(
+                      ((d.x - 0.5) * w) /
+                        ((Math.min(w * 0.43, 166) * amount.value) / 100),
+                    );
+              s.goal = clamp(
+                Math.round(d.moved ? s.p + s.v * 0.12 : tap),
+                0,
+                limit,
+              );
+            }
+            if (mode === 3) {
+              s.x = s.y = null;
+            }
+            if (reduce.checked) still();
+            update();
+          };
+      stage.onpointerleave = () => {
+        if (!drag && mode === 3) state.x = state.y = null;
+      };
+      stage.onkeydown = (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          action();
+        }
+      };
+      $("#tint").oninput = () => {
+        $("#density").textContent = $("#tint").value + "%";
+        paint();
+      };
+      amount.oninput = () => {
+        $("#value").textContent = amount.value + scenes[mode][9];
+        if (mode === 1) {
+          state.p = +amount.value;
+          state.failed = false;
+        }
+        update();
+      };
+      speed.oninput = () => ($("#rate").textContent = speed.value / 100 + "×");
+      play.onclick = () => {
+        paused = !paused;
+        update();
+      };
+      act.onclick = action;
+      $("#reset").onclick = () => {
+        speed.value = 100;
+        speed.oninput();
+        palette = 0;
+        choose(mode);
+      };
+      reduce.checked = system.matches;
+      reduce.onchange = () => {
+        drag = null;
+        if (reduce.checked) still();
+        update();
+      };
+      system.onchange = () => {
+        reduce.checked = system.matches;
+        reduce.onchange();
+      };
+      document.onvisibilitychange = () => {
+        if (document.hidden) {
+          drag = null;
+          stop();
+        } else update();
+      };
+      scenes.forEach(([label, , , , , , , , , , path], i) => {
+        let b = document.createElement("button");
+        b.innerHTML = `<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${path}"/></svg>${label}`;
+        b.onclick = () => choose(i);
+        $("nav").append(b);
+      });
+      const themes = document.createElement("select");
+      themes.setAttribute("aria-label", "配色");
+      themes.innerHTML =
+        "<option>极光青</option><option>落日橙</option><option>青柠绿</option>";
+      themes.onchange = () => {
+        palette = themes.selectedIndex;
+        paint();
+      };
+      function resize() {
+        if ($("#basics").hidden) return;
+        w = stage.clientWidth;
+        h = stage.clientHeight;
+        const d = Math.min(2, devicePixelRatio);
+        canvas.width = w * d;
+        canvas.height = h * d;
+        ctx.setTransform(d, 0, 0, d, 0, 0);
+        paint();
+      }
+      w = 640;
+      h = 360;
+      choose(0);
+      new ResizeObserver(resize).observe(stage);
+    </script>
+    <script>
+      (() => {
+        const demo = $("#demo"),
+          tune = $("#tune"),
+          actions = $(".actions"),
+          products = $("#products"),
+          basics = $("#basics");
+        let current = 0,
+          clock,
+          dispose;
+        const items = [
+          [
+            "动态岛",
+            "一枚胶囊，两种尺度",
+            "点顶部胶囊展开专注计时，暂停后收起，再次展开继续。",
+            "收起只改变信息密度。让时间和封面留在原位，用户不必重新寻找任务。",
+            "M7 6h10a6 6 0 0 1 0 12H7A6 6 0 0 1 7 6ZM7 10v4m3-5v6",
+            island,
+          ],
+          [
+            "共享转场",
+            "从缩略图到全景",
+            "挑一张风景，放大途中再点一次，或按 Esc 返回原位。",
+            "让同一幅图和标题一起移动。其他卡片让位，返回时恢复原来的键盘焦点。",
+            "M3 10V3h7m4 0h7v7m0 4v7h-7m-4 0H3v-7M8 16l8-8m-5 0h5v5",
+            gallery,
+          ],
+          [
+            "液态玻璃",
+            "液态玻璃 · 融合与分离",
+            "拖动大水滴靠近小水滴，再慢慢拉开。按住观察触点亮起，方向键可微调位置。",
+            "切到网格观察边缘折射，再换回流绸比较清透和柔雾。中心保留背景细节，光线集中在弧面。这里是网页材质模拟。",
+            "M12 2C10 5 4 10 4 14a8 8 0 1 0 16 0c0-4-6-9-8-12ZM8 14q0 3 3 4",
+            lens,
+          ],
+          [
+            "文件入盒",
+            "从散页到封箱",
+            "点任一文件试放，再收齐剩余文件。途中可以撤回，文件会沿原路返回。",
+            "盒口遮住飞入的纸页，最后一页落定才合盖。示例只移动页面里的文件图形。",
+            "M3 8h18l-2 12H5ZM6 8V4h12v4m-8 5h4",
+            archive,
+          ],
+          [
+            "智能搜索",
+            "从一个触点展开",
+            "点放大镜，输入「07 付款」或「PDF」。用 ↑ ↓ 和回车选择，Esc 收起并保留输入。",
+            "按账套、单号、类型和格式筛选本地样例。展开就能打字，中文选词时不要抢回车。",
+            "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6",
+            search,
+          ],
+          [
+            "按钮变形",
+            "操作本身就是进度",
+            "点击按钮模拟导出，再点一次取消。完成后点对勾回到起点。",
+            "同一控件承接发起、取消和完成。取消后清掉旧任务，迟到的回调不能覆盖新状态。",
+            "M7 5h10a7 7 0 0 1 0 14H7A7 7 0 0 1 7 5Zm1 7 3 3 5-6",
+            morph,
+          ],
+          [
+            "任务编排",
+            "四个阶段，一条进度",
+            "启动模拟归档，在中途注入故障。观察当前步骤和总进度，再重试或取消。",
+            "每一步按工作量占据不同进度。失败保留已完成的步骤，重试只重跑当前阶段。",
+            "M5 4v16m5-15h10M10 12h7m-7 7h10M3 5h4M3 12h4M3 19h4",
+            workflow,
+          ],
+        ];
+        function control(label, fn) {
+          const b = document.createElement("button");
+          b.textContent = label;
+          b.onclick = fn;
+          if (!actions.children.length) b.className = "primary";
+          actions.append(b);
+          return b;
+        }
+        function parameter(name, min, max, value, unit, fn) {
+          $("#knob").textContent = name;
+          Object.assign(tune, { min, max, value });
+          tune.oninput = () => {
+            $("#reading").textContent = tune.value + unit;
+            fn(+tune.value);
+          };
+          tune.oninput();
+        }
+        function load(i) {
+          clearInterval(clock);
+          dispose?.();
+          dispose = null;
+          current = i;
+          demo.replaceChildren();
+          actions.replaceChildren();
+          demo.onkeydown = demo.onclick = null;
+          const [name, title, guide, reason, , init] = items[i];
+          demo.setAttribute("aria-label", name);
+          $("#heading").textContent = title;
+          $("#guide").textContent = guide;
+          $("#reason").textContent = reason;
+          document
+            .querySelectorAll("#products nav button")
+            .forEach((el, j) => el.setAttribute("aria-pressed", i === j));
+          parameter("过渡时长", 150, 1200, 480, "ms", (v) =>
+            demo.style.setProperty("--time", v + "ms"),
+          );
+          init();
+        }
+        function art(n, id) {
+          const [a, b, c, d] = [
+            ["#6e81e6", "#ffbaa0", "#90548f", "#282757"],
+            ["#078aaf", "#c1ffdf", "#297d93", "#093855"],
+            ["#ed7867", "#ffe89b", "#bd4d54", "#521f47"],
+          ][n];
+          return `<svg class="art" viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset=".64" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient></defs><rect width="800" height="440" fill="url(#${id})"/><circle cx="${445 - n * 46}" cy="${187 - n * 20}" r="58" fill="#fff8cd"/><g fill="${c}"><path opacity=".4" d="M0 130Q130 230 206 187T421 221T800 126V440H0Z"/><path d="M0 268Q100 171 256 244T572 223T800 174V440H0Z"/></g><path fill="${d}" opacity=".64" d="M0 217Q122 228 284 287T625 270T800 191V440H0Z"/><path fill="${d}" d="M0 240Q135 345 330 323T800 261V440H0Z"/><path fill="${b}" d="M420 316q-97 23 31 34t-83 38q-90 10-133 52h189q-86-34 45-51t-1-45q-78-9-48-28"/><g stroke="#fff" opacity=".6" fill="none" stroke-width="2"><path d="M285 140q9-3 15 4q4-8 14-10m-60-12q6-2 10 3q3-6 9-7"/></g></svg>`;
+        }
+        function wall(n) {
+          return `<div class="wall">${art(n, "sky")}</div>`;
+        }
+        function island() {
+          demo.innerHTML =
+            wall(0) +
+            `<div class="island"><button class="head" aria-expanded="false"><span class="cover">${art(1, "disc")}</span><b>专注</b><small></small></button><div class="inside" inert>山谷日落 · 1 分钟体验<div class="track"><i></i></div><button></button></div></div>`;
+          let end = Date.now() + 60000,
+            left = 60000,
+            running = true;
+          const head = $(".head"),
+            inner = $(".inside"),
+            toggle = $(".inside button");
+          function render() {
+            if (running) left = Math.max(0, end - Date.now());
+            if (!left) {
+              running = false;
+              clearInterval(clock);
+            }
+            const sec = Math.ceil(left / 1000);
+            $(".head small").textContent =
+              (sec === 60 ? "01" : "00") +
+              ":" +
+              String(sec % 60).padStart(2, "0");
+            $(".head b").textContent = !left
+              ? "完成"
+              : running
+                ? "专注"
+                : "暂停";
+            toggle.textContent = !left
+              ? "再来一次"
+              : running
+                ? "暂停计时"
+                : "继续计时";
+            $(".track i").style.transform = `scaleX(${1 - left / 60000})`;
+          }
+          function expand(open) {
+            $(".island").classList.toggle("expanded", open);
+            head.setAttribute("aria-expanded", open);
+            inner.inert = !open;
+            btn.textContent = open ? "收起胶囊" : "展开胶囊";
+          }
+          head.onclick = () => expand(inner.inert);
+          const btn = control("展开胶囊", () => head.click());
+          toggle.onclick = () => {
+            render();
+            running = !running;
+            clearInterval(clock);
+            if (running) {
+              end = Date.now() + (left || 60000);
+              clock = setInterval(render, 100);
+            }
+            render();
+          };
+          demo.onkeydown = (e) => {
+            if (e.key === "Escape") {
+              expand(false);
+              head.focus();
+            }
+          };
+          render();
+          clock = setInterval(render, 100);
+        }
+        function gallery() {
+          let selected = null;
+          function select(card) {
+            selected = card === selected ? null : card;
+            for (const el of demo.children) {
+              el.inert = !!selected && el !== selected;
+              el.classList.toggle("full", el === selected);
+              el.classList.toggle("dim", el.inert);
+              el.setAttribute("aria-expanded", el === selected);
+            }
+            card.focus({ preventScroll: true });
+            btn.textContent = selected ? "回到相册" : "展开第一张";
+          }
+          const btn = control("展开第一张", () =>
+            select(selected || demo.firstChild),
+          );
+          ["暮谷", "青岚", "赤霞"].forEach((name, j) => {
+            const card = document.createElement("button");
+            card.className = "album";
+            card.style.left = 5 + j * 31 + "%";
+            card.innerHTML =
+              art(j, "album" + j) +
+              `<strong>${name}<span>VOL. 0${j + 1}</span></strong>`;
+            card.onclick = () => select(card);
+            demo.append(card);
+          });
+          demo.onkeydown = (e) => {
+            if (e.key === "Escape" && selected) select(selected);
+          };
+        }
+        function lens() {
+          const el = document.createElement("canvas"),
+            bg = document.createElement("canvas"),
+            c = el.getContext("2d"),
+            g = bg.getContext("2d");
+          demo.append(el);
+          el.tabIndex = 0;
+          el.setAttribute("aria-label", "液态玻璃。方向键移动，空格融合或分离");
+          const d = Math.min(devicePixelRatio, 1.5),
+            backdrops = ["流绸", "夜幕", "网格"];
+          let W,
+            H,
+            R,
+            X,
+            Y,
+            raw,
+            blurred,
+            frame,
+            style = 0,
+            frost = false,
+            power,
+            id = 0,
+            last = 0,
+            press = null,
+            glow = 0,
+            wide = 0,
+            shape = 0,
+            travel = null;
+          const compact = demo.clientWidth < demo.clientHeight * 1.6;
+          let x = compact ? 0.31 : 0.355,
+            y = compact ? 0.34 : 0.465,
+            lightX = 0.3,
+            lightY = 0.25,
+            joined = false;
+          function prepare() {
+            W = el.width = bg.width = Math.round(d * demo.clientWidth);
+            H = el.height = bg.height = Math.round(d * demo.clientHeight);
+            if (!W || !H) return;
+            R = Math.min(W * 0.19, H * 0.25);
+            X = W * 0.52 + R * 0.99;
+            Y = H * 0.52;
+            const night = style === 1;
+            const sky = g.createLinearGradient(0, 0, W, H);
+            (night
+              ? ["#0b0921", "#162156", "#07091c"]
+              : ["#213caa", "#5caffb", "#b5eff8"]
+            ).forEach((v, i) => sky.addColorStop(i / 2, v));
+            g.fillStyle = sky;
+            g.fillRect(0, 0, W, H);
+            if (style === 2) {
+              g.strokeStyle = "#0e327786";
+              g.lineWidth = d;
+              g.beginPath();
+              for (let i = 0; i < Math.max(W, H); i += 22 * d) {
+                g.moveTo(i, 0);
+                g.lineTo(i, H);
+                g.moveTo(0, i);
+                g.lineTo(W, i);
+              }
+              g.stroke();
+              g.textAlign = "center";
+              g.textBaseline = "middle";
+              g.fillStyle = "#fff";
+              g.font = `800 ${Math.min(W * 0.21, H * 0.36)}px system-ui`;
+              g.fillText("GLASS", W / 2, H / 2);
+            } else {
+              // 每条曲线的端点随位置渐变，形成交叠的丝带和细窄亮边。
+              function silk(points, palette) {
+                const ramp = g.createLinearGradient(
+                  W * 0.15,
+                  H * 0.12,
+                  W * 0.72,
+                  H,
+                );
+                palette.forEach((v, i) =>
+                  ramp.addColorStop(i / (palette.length - 1), v),
+                );
+                g.fillStyle = ramp;
+                g.beginPath();
+                g.moveTo(0, H * points[0]);
+                g.bezierCurveTo(
+                  W * points[1],
+                  H * points[2],
+                  W * points[3],
+                  H * points[4],
+                  W,
+                  H * points[5],
+                );
+                g.lineTo(W, H);
+                g.lineTo(0, H);
+                g.closePath();
+                g.fill();
+                g.lineWidth = d * 1.6;
+                g.strokeStyle = "#ffffff42";
+                g.stroke();
+              }
+              silk(
+                [0.76, 0.45, 0.81, 0.52, -0.27, 0.15],
+                night
+                  ? ["#080c25", "#4759ff", "#a28afa", "#080b24"]
+                  : ["#1f55d2", "#a0effc", "#f9f4eb", "#f9adca"],
+              );
+              silk(
+                [0.33, 0.37, 0.14, 0.57, 1.12, 0.12],
+                night
+                  ? ["#181942", "#0e94c9", "#212087", "#0e1237"]
+                  : ["#c9f5ff", "#62c3fa", "#3646c6", "#7965f2"],
+              );
+              silk(
+                [0.92, 0.42, 1.02, 0.68, 0.03, 0.26],
+                night
+                  ? ["#050c2c", "#7515aa", "#ff7cac", "#431a74"]
+                  : ["#7862ec", "#ab8dfa", "#ffd2c0", "#ff7962"],
+              );
+              silk(
+                [1.17, 0.49, 0.62, 0.64, 1.2, 0.43],
+                night
+                  ? ["#0c0e34", "#241b76", "#050920"]
+                  : ["#bceaff", "#5375f7", "#1529ad"],
+              );
+            }
+            raw = g.getImageData(0, 0, W, H).data;
+            frame = c.createImageData(W, H);
+            c.filter = `blur(${Math.round(10 * d)}px)`;
+            c.drawImage(bg, -20, -20, W + 40, H + 40);
+            c.filter = "none";
+            blurred = c.getImageData(0, 0, W, H).data;
+            travel = press = null;
+            paintGlass();
+          }
+          function paintGlass() {
+            if (!W || !H) return;
+            const r =
+                R * (1 + (reduce.checked ? 0 : 0.055 * glow) - 0.33 * wide),
+              span = R * 0.73 * wide,
+              b = R * 0.58,
+              join = R * 0.51;
+            const u = clamp(x * W, r + span + 2, W - r - span - 2),
+              v = clamp(y * H, r + 2, H - r - 2);
+            x = u / W;
+            y = v / H;
+            const left = Math.max(
+                0,
+                Math.floor(Math.min(u - span - r, X - b) - 0.45 * R),
+              ),
+              right = Math.min(
+                W,
+                Math.ceil(Math.max(u + span + r, X + b) + 0.45 * R),
+              );
+            const top = Math.max(
+                0,
+                Math.floor(Math.min(v - r, Y - b) - 0.45 * R),
+              ),
+              bottom = Math.min(H, Math.ceil(Math.max(v + r, Y + b) + 0.6 * R));
+            const out = frame.data;
+            out.set(raw);
+            const angle = 3.86 + (lightX - 0.5) * 0.95 - (lightY - 0.5) * 0.6,
+              lx = Math.cos(angle),
+              ly = Math.sin(angle);
+            for (let j = top; j < bottom; j++)
+              for (let i = left; i < right; i++) {
+                const dx = i - u - clamp(i - u, -span, span),
+                  dy = j - v,
+                  ex = i - X,
+                  ey = j - Y;
+                const a1 = Math.sqrt(dx * dx + dy * dy) || 0.001,
+                  a2 = Math.sqrt(ex * ex + ey * ey) || 0.001;
+                const s1 = a1 - r,
+                  s2 = a2 - b,
+                  m = clamp(0.5 + (0.5 * (s2 - s1)) / join),
+                  dist = s2 + (s1 - s2) * m - join * m * (1 - m);
+                if (dist > R * 0.56) continue;
+                const k = 4 * (j * W + i),
+                  nx = (dx / a1) * m + (ex / a2) * (1 - m),
+                  ny = (dy / a1) * m + (ey / a2) * (1 - m);
+                const edge = clamp(0.5 - dist / d),
+                  shadow =
+                    1 -
+                    (0.24 + 0.1 * wide) *
+                      Math.exp(-Math.max(0, dist - ny * R * 0.09) / (R * 0.14));
+                if (!edge) {
+                  out[k] = raw[k] * shadow;
+                  out[k + 1] = raw[k + 1] * shadow;
+                  out[k + 2] = raw[k + 2] * shadow;
+                  continue;
+                }
+                // 两个轮廓共用一个距离场，法线在融合处连续过渡。只在弧面内侧弯折采样。
+                const radius = b + (r - b) * m,
+                  depth = Math.max(0, -dist),
+                  t = clamp(1 - depth / (radius * 0.255));
+                const bend =
+                  power *
+                  radius *
+                  (0.028 * clamp(1 - depth / radius) + 0.53 * t * t * t);
+                const sx = clamp(i - nx * bend, 0, W - 2),
+                  sy = clamp(j - ny * bend, 0, H - 2),
+                  ix = sx | 0,
+                  iy = sy | 0,
+                  q = 4 * (iy * W + ix),
+                  fx = sx - ix,
+                  fy = sy - iy;
+                const light = nx * lx + ny * ly,
+                  rim = Math.exp(-depth / (1.25 * d)),
+                  inner = Math.exp(-depth / (0.095 * radius));
+                const touch =
+                  glow &&
+                  glow *
+                    Math.exp(
+                      -((i - lightX * W) ** 2 + (j - lightY * H) ** 2) /
+                        (R * R * (0.1 + glow * 0.78)),
+                    );
+                const glint = light * light * light * light;
+                const spec = clamp(
+                  rim * (0.22 + glint * 1.3) +
+                    inner * (0.065 + 0.51 * glint * glint) +
+                    0.42 * touch +
+                    0.04 +
+                    0.055 * Math.max(0, light) * clamp(1 - depth / radius),
+                );
+                const fog = frost ? 0.9 : 0.04,
+                  shade = 1 - 0.43 * t * (1 - t) - 0.07 * inner;
+                const reflection =
+                  4 *
+                  ((clamp(j + ny * radius * 0.48, 0, H - 1) | 0) * W +
+                    (clamp(i + nx * radius * 0.48, 0, W - 1) | 0));
+                const gleam = power * t * t * (0.52 - 0.3 * glint);
+                for (let ch = 0; ch < 3; ch++) {
+                  const p = q + ch,
+                    s = p + 4 * W;
+                  const base =
+                    (raw[p] * (1 - fx) + raw[p + 4] * fx) * (1 - fy) +
+                    (raw[s] * (1 - fx) + raw[s + 4] * fx) * fy;
+                  const surface =
+                    ((base * (1 - fog) + blurred[p] * fog) * (1 - gleam) +
+                      raw[reflection + ch] * gleam) *
+                    shade;
+                  out[k + ch] =
+                    raw[k + ch] * shadow * (1 - edge) +
+                    edge *
+                      (surface +
+                        (255 - surface) * clamp(spec + (frost ? 0.16 : 0)));
+                }
+              }
+            c.putImageData(frame, 0, 0);
+            joined =
+              Math.hypot(Math.max(0, Math.abs(u - X) - span), v - Y) <
+              r + b + join * 0.5;
+            merge.textContent =
+              (travel?.target ?? joined) ? "分离水滴" : "融合水滴";
+          }
+          function request() {
+            if (!id) id = requestAnimationFrame(tick);
+          }
+          function tick(now) {
+            id = 0;
+            const dt = last ? Math.min(40, now - last) : 16;
+            last = now;
+            const advance = (a, b) =>
+              reduce.checked || Math.abs(a - b) < 0.003
+                ? b
+                : b + (a - b) * Math.exp(-dt / 82);
+            wide = advance(wide, shape);
+            glow = advance(glow, press ? 1 : 0);
+            if (travel) {
+              const p = reduce.checked ? 1 : clamp((now - travel.start) / 640),
+                f = p * p * (3 - 2 * p);
+              x = travel.x + (travel.a - travel.x) * f;
+              y = travel.y + (travel.b - travel.y) * f;
+              if (p === 1) travel = null;
+            }
+            paintGlass();
+            if (travel || wide !== shape || glow !== Number(!!press)) request();
+            else last = 0;
+          }
+          function go(a, b, target = true) {
+            travel = { x, y, a, b, target, start: performance.now() };
+            request();
+          }
+          el.onpointerdown = (e) => {
+            if (press) return;
+            el.setPointerCapture(e.pointerId);
+            travel = null;
+            lightX = (e.offsetX * d) / W;
+            lightY = (e.offsetY * d) / H;
+            const hit =
+              Math.hypot(
+                Math.max(0, Math.abs(lightX - x) * W - wide * 0.73 * R),
+                (lightY - y) * H,
+              ) <
+              R * (1 - 0.33 * wide);
+            press = {
+              id: e.pointerId,
+              x: hit ? lightX - x : 0,
+              y: hit ? lightY - y : 0,
+            };
+            x = lightX - press.x;
+            y = lightY - press.y;
+            request();
+          };
+          el.onpointermove = (e) => {
+            if (press && e.pointerId !== press.id) return;
+            lightX = (e.offsetX * d) / W;
+            lightY = (e.offsetY * d) / H;
+            if (press) {
+              x = lightX - press.x;
+              y = lightY - press.y;
+            }
+            if (press || !reduce.checked) request();
+          };
+          el.onlostpointercapture =
+            el.onpointercancel =
+            el.onpointerup =
+              (e) => {
+                if (press?.id === e.pointerId) {
+                  press = null;
+                  request();
+                }
+              };
+          el.onkeydown = (e) => {
+            if (e.key === " " || e.key === "Enter") {
+              e.preventDefault();
+              merge.click();
+            } else if (e.key.startsWith("Arrow")) {
+              e.preventDefault();
+              travel = null;
+              x += 0.035 * ((e.key === "ArrowRight") - (e.key === "ArrowLeft"));
+              y += 0.035 * ((e.key === "ArrowDown") - (e.key === "ArrowUp"));
+              request();
+            }
+          };
+          const merge = control("融合水滴", () => {
+            if (travel?.target ?? joined) go(0.3, 0.32, false);
+            else go((X - 1.16 * R) / W, 0.57);
+          });
+          const shapeButton = control("变为胶囊", () => {
+            shape = 1 - shape;
+            shapeButton.textContent = shape ? "变为圆形" : "变为胶囊";
+            request();
+          });
+          const mist = control("切换柔雾", () => {
+            frost = !frost;
+            mist.textContent = frost ? "切换清透" : "切换柔雾";
+            request();
+          });
+          const selector = document.createElement("select");
+          selector.setAttribute("aria-label", "背景");
+          backdrops.forEach((s) => selector.add(new Option(s)));
+          selector.onchange = () => {
+            style = selector.selectedIndex;
+            prepare();
+          };
+          actions.append(selector);
+          control("居中", () => go(0.5, 0.5));
+          parameter("折射强度", 0, 100, 74, "%", (v) => {
+            power = v / 100;
+            request();
+          });
+          const observer = new ResizeObserver(prepare);
+          observer.observe(demo);
+          dispose = () => {
+            observer.disconnect();
+            cancelAnimationFrame(id);
+          };
+          prepare();
+        }
+        function archive() {
+          demo.innerHTML =
+            '<div class="shelf"><div class="bin"></div><div class="lid" role="status"></div></div>';
+          const queue = [],
+            shelf = $(".shelf"),
+            lid = $(".lid");
+          let timer,
+            revision = 0;
+          async function sync() {
+            const batch = ++revision;
+            const n = queue.length;
+            undo.disabled = !n && !timer;
+            all.disabled = n === 4;
+            all.textContent = timer ? "停止收取" : "全部入盒";
+            lid.classList.remove("closed");
+            lid.textContent = `已选 ${n} / 4`;
+            if (n !== 4) return;
+            const flights = queue.flatMap((file) =>
+              file.getAnimations().map((a) => a.finished),
+            );
+            await Promise.allSettled(flights);
+            if (batch !== revision) return;
+            lid.classList.add("closed");
+            lid.textContent = "✓ 已封箱 · 4 份";
+          }
+          function take(el) {
+            if (!el || el.disabled) return;
+            queue.push(el);
+            el.disabled = true;
+            el.classList.add("in");
+            if (queue.length === 4) halt();
+            sync();
+          }
+          function halt() {
+            clearInterval(timer);
+            timer = null;
+          }
+          const all = control("全部入盒", () => {
+            if (timer) {
+              halt();
+              sync();
+              return;
+            }
+            const next = () => take($(".paper:not(.in)"));
+            timer = setInterval(next, 210);
+            next();
+          });
+          const undo = control("撤回一份", () => {
+            halt();
+            const el = queue.pop();
+            if (el) {
+              el.disabled = false;
+              el.classList.remove("in");
+            }
+            sync();
+          });
+          ["PDF", "XLS", "JPG", "ZIP"].forEach((s, j) => {
+            const f = document.createElement("button");
+            f.className = "paper";
+            f.style.cssText = `--from:${14 + 24 * j}%;--tilt:${j * 5 - 7}deg;--ink:${["#ba4160", "#168065", "#345dcc", "#8354b2"][j]}`;
+            f.innerHTML = `<b>${s}</b>`;
+            f.onclick = () => take(f);
+            shelf.append(f);
+          });
+          sync();
+          dispose = () => {
+            halt();
+            revision++;
+          };
+        }
+        function search() {
+          demo.innerHTML =
+            wall(1) +
+            `<div class="finder"><div class="row"><button aria-label="搜索样例" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button><input inert type="search" aria-label="搜索单据" role="combobox" aria-controls="matches" aria-expanded="false" placeholder="单号、类型或格式"></div><div inert id="matches" class="results" role="listbox"></div></div>`;
+          const shell = $(".finder"),
+            field = $(".finder input"),
+            icon = $(".finder button"),
+            list = $(".results"),
+            data = [
+              ["付款申请", "07", "FK1024", "PDF"],
+              ["其他应付单", "08", "QT3027", "XLSX"],
+              ["付款申请", "A07", "FK2041", "PDF"],
+              ["审批记录", "03", "SP3016", "XLSX"],
+            ];
+          let index = 0;
+          function show(open) {
+            shell.classList.toggle("open", open);
+            field.inert = list.inert = !open;
+            icon.setAttribute("aria-expanded", open);
+            field.setAttribute("aria-expanded", open);
+            btn.textContent = open ? "收起搜索" : "展开搜索";
+            (open ? field : icon).focus({ preventScroll: true });
+            if (open) render();
+          }
+          function highlight() {
+            Array.from(list.children).forEach((el, i) =>
+              el.setAttribute("aria-selected", i === index),
+            );
+            field.setAttribute("aria-activedescendant", "match" + index);
+          }
+          function render() {
+            list.replaceChildren();
+            index = 0;
+            field.removeAttribute("aria-activedescendant");
+            const words = field.value.toUpperCase().trim().split(/\s+/);
+            for (const row of data) {
+              if (
+                !words.every((w) =>
+                  /^(A?\d{2})$/.test(w)
+                    ? w === row[1]
+                    : row.join(" ").includes(w),
+                )
+              )
+                continue;
+              const el = document.createElement("button");
+              el.tabIndex = -1;
+              el.role = "option";
+              el.id = "match" + list.children.length;
+              el.innerHTML = `${row[1]} · ${row[0]}<small>${row[2]} · ${row[3]}</small>`;
+              el.onclick = () => {
+                result.textContent = "已选 " + row[2] + " · " + row[0];
+                show(false);
+              };
+              list.append(el);
+            }
+            if (list.children.length) highlight();
+            else list.innerHTML = "<p>无匹配，试试「付款」</p>";
+          }
+          const btn = control("展开搜索", () => show(field.inert)),
+            result = document.createElement("span");
+          result.role = "status";
+          result.style.alignSelf = "center";
+          actions.append(result);
+          icon.onclick = () => show(field.inert);
+          field.oninput = render;
+          field.onkeydown = (e) => {
+            if (e.isComposing) return;
+            if (e.key === "Escape") {
+              e.preventDefault();
+              show(false);
+              return;
+            }
+            const n = list.querySelectorAll("button").length;
+            if (!n) return;
+            if (e.key === "Enter") list.children[index].click();
+            if (["ArrowUp", "ArrowDown"].includes(e.key)) {
+              e.preventDefault();
+              index = (index + (e.key === "ArrowDown" ? 1 : -1) + n) % n;
+              highlight();
+            }
+          };
+          demo.onclick = (e) => {
+            if (!shell.contains(e.target) && !field.inert) show(false);
+          };
+        }
+        function morph() {
+          demo.innerHTML =
+            '<button class="morph"><i></i><span></span></button>';
+          const b = $(".morph"),
+            status = document.createElement("span");
+          status.role = "status";
+          actions.append(status);
+          let p = 0,
+            active = false,
+            previous;
+          function render() {
+            b.classList.toggle("busy", active);
+            b.classList.toggle("done", p === 1);
+            $(".morph i").style.transform =
+              `scaleX(${reduce.checked || p === 1 ? 0 : p})`;
+            $(".morph span").textContent = active
+              ? `取消 · ${Math.floor(p * 100)}%`
+              : p === 1
+                ? "✓"
+                : "开始导出";
+            b.setAttribute(
+              "aria-label",
+              active ? "取消导出" : p === 1 ? "已完成，重置" : "开始导出",
+            );
+          }
+          b.onclick = () => {
+            if (active || p === 1) {
+              status.textContent = active ? "已取消，未生成文件" : "";
+              active = false;
+              p = 0;
+              clearInterval(clock);
+            } else {
+              active = true;
+              previous = performance.now();
+              status.textContent = "模拟导出中";
+              clock = setInterval(() => {
+                const now = performance.now();
+                p = Math.min(1, p + (now - previous) / (1000 * tune.value));
+                previous = now;
+                if (p === 1) {
+                  clearInterval(clock);
+                  active = false;
+                  status.textContent = "模拟完成，点对勾重置";
+                }
+                render();
+              }, 40);
+            }
+            render();
+          };
+          parameter("模拟用时", 2, 10, 4, "s", () => {});
+          render();
+        }
+        function workflow() {
+          const names = ["识别单据", "收取附件", "核验清单", "封装归档"],
+            bounds = [0, 15, 65, 85, 100];
+          let p = 0,
+            phase = "待开始",
+            last;
+          demo.innerHTML = `<div class="flow"><div class="row"><b role="status"></b><strong></strong></div><div class="track"><i></i></div>${names.map((n) => `<p>${n}<small></small></p>`).join("")}</div>`;
+          function render() {
+            const active = phase === "进行中",
+              failed = phase === "已中断";
+            $(".flow b").textContent = phase;
+            $(".flow strong").textContent = Math.floor(p) + "%";
+            $(".track i").style.transform = `scaleX(${p / 100})`;
+            document.querySelectorAll(".flow p").forEach((el, i) => {
+              const past = p >= bounds[i + 1],
+                now =
+                  !past &&
+                  p >= bounds[i] &&
+                  phase !== "待开始" &&
+                  phase !== "已取消";
+              el.className = past
+                ? "past"
+                : now
+                  ? failed
+                    ? "now error"
+                    : "now"
+                  : "";
+              el.querySelector("small").textContent = past
+                ? "完成"
+                : now
+                  ? failed
+                    ? "模拟失败"
+                    : phase
+                  : "等待";
+            });
+            start.textContent = active
+              ? "暂停"
+              : failed
+                ? "重试本步"
+                : phase === "已暂停"
+                  ? "继续"
+                  : p === 100
+                    ? "再来一次"
+                    : "开始归档";
+            fail.disabled = !active;
+            cancel.disabled = !active && !failed && phase !== "已暂停";
+          }
+          function set(next) {
+            clearInterval(clock);
+            phase = next;
+            if (next === "进行中") {
+              last = performance.now();
+              clock = setInterval(() => {
+                const now = performance.now();
+                p = Math.min(100, p + (now - last) / (10 * tune.value));
+                last = now;
+                if (p === 100) set("已完成");
+                else render();
+              }, 40);
+            }
+            render();
+          }
+          const start = control("开始归档", () => {
+              if (phase === "已中断") p = bounds.filter((b) => b <= p).pop();
+              if (p === 100 || phase === "已取消") p = 0;
+              set(phase === "进行中" ? "已暂停" : "进行中");
+            }),
+            fail = control("模拟失败", () => set("已中断")),
+            cancel = control("取消", () => set("已取消"));
+          parameter("模拟用时", 4, 20, 10, "s", () => {});
+          render();
+        }
+        items.forEach(([name, , , , path], i) => {
+          const b = document.createElement("button");
+          b.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>${name}`;
+          b.onclick = () => load(i);
+          $("#products nav").append(b);
+        });
+        $("#again").onclick = () => load(current);
+        const groups = document.querySelectorAll("#groups button");
+        groups.forEach(
+          (b, i) =>
+            (b.onclick = () => {
+              if (b.getAttribute("aria-pressed") === "true") return;
+              groups.forEach((el, j) =>
+                el.setAttribute("aria-pressed", i === j),
+              );
+              products.hidden = !!i;
+              basics.hidden = !i;
+              if (i) {
+                clearInterval(clock);
+                dispose?.();
+                dispose = null;
+                resize();
+                update();
+              } else {
+                stop();
+                load(current);
+              }
+            }),
+        );
+        load(2);
+      })();
+    </script>
+  </body>
+</html>

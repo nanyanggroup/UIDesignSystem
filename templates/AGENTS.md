@@ -1,105 +1,14 @@
-这份文档可以直接复制到你们的仓库（`AGENTS.md` 或 `.agents/skills/ui-craft/SKILL.md`）中使用。它同时覆盖 **商用 C 端 / 桌面端软件（高颜值、强品牌记忆、情绪价值）** 与 **B 端高密度工作台**，只保留模型默认会做错的硬约束、可验证的数值阈值和可执行的验收动作。
+# Project UI engineering
 
----
+- Before UI work, read `PRODUCT.md` and `DESIGN.md` if present. Preserve approved task structure, business IDs, components and theme resources unless the requested change requires otherwise.
+- Load only the skill for the current task: `shaping-products`, `exploring-design-directions`, `building-interface-systems`, `crafting-interface-motion`, `refining-interface-copy`, or `verifying-product-interfaces`. Do not load every reference or the historical research corpus.
+- Keep selection, keyboard focus and the viewed object distinct. Define persistence, cancellation and retry scope before changing an async or batch workflow.
+- Use project tokens and native/accessibly implemented controls. Test Chinese/Latin text, long IDs and compared amounts in the actual layout. Consumer personality and workbench density follow the product task; neither mandates a particular palette, font or material.
+- Before editing, write independent acceptance cases. After editing, drive the real controls and assert affected data, dependent feedback and durable readback. Do not replay successful writes on retry.
+- For visual or motion changes, inspect captures from the final host, including affected non-default states. Run rapid reversal, Escape/focus and reduced-motion checks when those behaviors change. A dismiss gesture must not activate destructive content beneath an overlay.
+- Use `.ai-design/verification/web/README.md`, `desktop/README.md` or `mobile/README.md` for the affected platform. Treat templates as adapters; passing a sample fixture does not verify this product.
+- Report tests run, captures actually inspected and blocked hardware/platform checks separately. Same-agent review is self-review. Record approved reusable taste decisions once in `DESIGN.md` with their reason.
 
-```markdown
-# 商用 C 端桌面软件 & 工作台 UI/UX 与去 AI 味工程规范
+## Project commands
 
-## 1. 先定产品定位：商用 C 端桌面端 vs B 端操作台
-
-动笔前先判断当前页面属于哪一类，严禁把 B 端的“性冷淡灰白表格”套进商用 C 端软件，也严禁把营销落地页的“炫技大海报”套进高频工具：
-
-- **商用 C 端 / 专业桌面软件（如 CleanMyMac、Things 3、Raycast、财务归档台）**
-  - 目标是**“第一眼愿意付费 + 每天用着顺手”**。
-  - **必须有品牌色格调与材质感**：用低饱和品牌色微染整个画布与阴影（如深松绿体系配 `#F2F6F4` 浅绿灰画布、深松绿质感主视觉卡、微高光内描边），绝不用毫无品牌辨识度的默认蓝灰。
-  - **必须有一个核心视觉焦点（Signature Focal Point）**：例如右侧的“归档包实时实体盒”主视觉卡，随勾选数量和归档动作实时响应（计数跳动、盒体微动、完成态反馈），让软件有“实物触感”和“情绪价值”，而不是冷冰冰的纯表格。
-  - **克制的细节美学**：图标、插画、状态徽章、阴影色相必须属于同一套视觉世界，禁止拼凑风格不统一的 Emoji 或廉价线性图标。
-- **B 端高密度操作台（纯内部后台）**
-  - 目标是**“工具隐身于任务中”**：以扫描效率和信息密度优先，视觉风格只贡献字体、色板、密度和一个克制的亮点，不喧宾夺主。
-
-## 2. 模式隔离（每次对话只做一件事）
-
-- **Shape（定交互）**：只确认用户任务、概念实体、主副区域布局与 6 种可达状态（空、稀疏、密集、加载、报错、无权限）。不写最终样式。
-- **Taste（提审美）**：用参考图或线上链接实测提取色板占比、字体、圆角、光影、材质与动效数值，并用一个“跨品类新组件切片”验证迁移效果。
-- **Implement（实现）**：按已确认的交互和视觉规范编码。
-- **Copy（洗文案）**：只改按钮、表头、状态、空态与报错文案，不动布局和业务逻辑。
-- **Review（独立评审）**：在新开的干净会话中只输出分级缺陷（P0–P3）和修复指令，不直接改代码，禁止写代码的同一上下文自夸自查。
-
-## 3. 禁止“原型脚手架”和“AI 说明书”泄漏到界面
-
-- **零教学旁白**：严禁在正文、副标题或底部出现教用户操作的废话（如“切换结构会保留勾选”“试同一组动作”“演示模式，不连接金蝶”等非正式运行态提示应由独立调试开关控制，绝不污染正式设计稿）。
-- **多方案对比与正文隔离**：对比布局时使用 `?__variant=...` URL 参数或独立悬浮调试栏，拍板后立即删除；页面内部 100% 保持已上线商用软件的质感。
-- **零 Prompt / 架构黑话**：严禁把“核心铁律”“物理隐藏”“仅代表已覆盖范围”等内部约束印在 UI 上。
-- **禁止机械前缀复读**：同一修饰词（如“受控”“智能”“AI”）在同一页面最多出现一次。
-
-## 4. 商用级视觉工艺硬标准
-
-- **同色相画布与分层（Elevation）**：禁止纯白底直接套 1px 死灰边框。使用带极微弱品牌色相的画布底色托起纯白卡片，配 `0.5px–1px` 低透明度同色相描边 + 双层柔和阴影（近景环境影 + 远景扩散影）。深色主视觉卡（如归档包实体卡）顶部加 `inset 0 1px 0 rgba(255,255,255,0.14)` 微高光，营造真实物理厚度。
-- **同心圆角公式**：嵌套容器严格遵守 `R_outer = R_inner + Padding`（外层 `16px`、内边距 `6px` 时内层必须 `10px`；内边距大于外圆角时内圆角保底 `4–6px`）。
-- **表格控件去边框化**：禁止在表格每一行塞满带灰框的原生 `<select>` 和裸复选框。表格内的选择器默认渲染为**无边框品牌色文本 + 极淡下拉箭头**，仅在悬停或聚焦时浮出柔色胶囊。
-- **排版与对齐纪律**：
-  - 全站单一无衬线字体族；等宽字体（`monospace`）仅用于单号、代码、路径和短 ID。
-  - 所有数字、日期、金额、张数强制开启 `font-variant-numeric: tabular-nums`；纯数字列右对齐。
-  - 每一列严格共享同一垂直基线，不允许某一行因状态不同出现无故缩进。
-  - 账套号、单据子类、状态等次级信息通过色阶、字号与低饱和柔色微徽章拉开层级。
-- **禁止 5 类常见 AI 默认模板**：暖米色+斜体衬线+陶土红；暗黑+荧光霓虹发光；顶部全大写宽字距 Eyebrow 标签；所有区块硬塞进等宽卡片配圆角图标砖；非顺序内容硬加 `01/02/03` 编号或按钮末尾硬加 `→`。
-
-## 5. 商业级丝滑交互与 7 项打断验收（Interruptible UI）
-
-- **状态先于动画**：点击或输入瞬间立即变更业务状态，绝不等待动画结束；严禁写 `isAnimating` 锁死按钮。
-- **动效数值边界**：
-  - 按压反馈：`transform: scale(0.97)`，80ms 内响应。
-  - 常规 UI 过渡：`150–260ms`，绝不超过 `300ms`；退出比进入快约 20%。
-  - C 端核心成就反馈（如“归档完成”时的实体盒打包动效、数字跳变、成功状态徽章）：允许一次克制的弹簧微动（`cubic-bezier(0.22, 1.12, 0.36, 1)`，≤ 280ms），给足情绪价值。
-  - 高频操作（行勾选、右键菜单、高密度列表刷新）禁止入场动画和弹跳，保持原生桌面应用的干脆感。
-  - 仅允许动画 `transform` 和 `opacity`；严禁 `transition: all` 和 `linear`；必须遵守 `prefers-reduced-motion: reduce`。
-- **可打断硬检（上线前必测）**：
-  1. 过渡进行到 30% / 70% 时中途反向操作，从当前位置平滑接续，不瞬移。
-  2. 1 秒内连续切换 5 次，最终状态与最后一次点击一致。
-  3. 第二个 Tab 未落稳就点第三个 Tab，无闪烁卡死。
-  4. 浮层/抽屉打开中途按 `Escape`，立即关闭并归还焦点。
-  5. 关闭动画播放期间点击背后页面（关闭态 `pointer-events: none`），点击穿透生效。
-  6. 浮层使用 `<dialog>` / Popover API / Portal，不被父容器 `overflow: hidden` 裁切。
-  7. 破坏性操作优先提供“撤销（Undo）”；确认弹窗按钮写明动作和对象（如“清空 6 张单据”），不写“确定 / 取消”。
-
-## 6. 中文微文案宪法
-
-- **一物一名，一事一动**：同一对象全产品用同一个名词；按钮写“开始归档”，完成提示就写“已归档”。
-- **按钮分级收纳**：同一操作栏主按钮不超过 3 个；低频维护收进 `更多` 下拉菜单；所有按钮用“动词 + 名词”，严禁带 `...` 省略号。
-- **正向开关命名**：复选框和开关用正向开启态（如“套打 PDF”“包含附件”），不用双重否定。
-- **报错只给方向，不道歉不甩码**：固定三段——什么失败了 + 有用的真实原因 + 下一步怎么恢复；空态区分首次使用、无匹配、无权限、失败，直接给下一步动作。
-
-## 7. 完工验收门禁与“边改边测”全自动视觉闭环（不看渲染图不算完成）
-
-严禁只凭编译通过或单元测试通过就宣布 UI/动效完工。每次修改关键界面或动效后，按以下 4 步执行全自动实机闭环：
-
-1. **固定脱敏样例集**：内置离线演示数据（覆盖正常、长文本、空态、警告、失败、歧义、慢任务取消），保证每轮改动在同一场景下横向对比，不连生产环境。
-2. **驱动真实界面 + 交互打断断言**（按平台选用对应驱动器）：
-   - **Web / Electron**：用 Playwright（或 `_electron.launch()`）在 `1440×900` 与 `390×844` 视口下自动点击、悬停、15ms 连点 5 次、按 `Escape` 打断、记录 console 报错与 `requestAnimationFrame` 帧间隔。
-   - **Windows 原生桌面（Avalonia / WPF）**：在临时目录起同进程轻量测试宿主（借 `InternalsVisibleTo`），通过反射获取控件坐标、`PostMessage` / 真实 `Cursor.Position` 注入点击与悬停、`PrintWindow` 抓客户区帧，测完即删临时目录。
-   - **手机 App（iOS / Android / RN / Expo / Flutter）**：在模拟器/真机上用 Maestro（YAML 跨端脚本）或平台原生测试框架驱动点击、滑动与打断手势，配合 `xcrun simctl io`（iOS）或 `adb shell screencap/screenrecord`（Android）采集画面。
-3. **截图 + 关键帧拼图 / GIF 自检**：对静态布局截全状态 PNG；对连续动效用便携 `ffmpeg` 合成短 MP4 或局部裁剪 GIF，并抽成多宫格关键帧拼图（如 `3×5`），调用多模态看图工具逐帧目检对齐、裁切、重叠与动效节奏；发现瑕疵立刻改代码重跑闭环。
-4. **静态扫描与经验沉淀**：Web 端加跑 `npx impeccable detect` 或 Vercel `web-design-guidelines`；每次人工挑出“不够精致”或“交互别扭”的问题并修正后，把该决策写进仓库 `decisions.md` 或本文件，让 AI 越用越懂你们的品牌品位。
-```
-
----
-
-## 配套推荐安装的开源 Skill 命令
-
-```bash
-# 1. 把你们最认可的 C 端桌面软件截图（如 CleanMyMac / Mole / Craft）实测拆成真实代码画布
-npx skills add ibelick/skills --skill extract-taste
-npx skills add ibelick/skills --skill refine-taste
-
-# 2. 24 条设计指令（含 bolder / polish / delight / clarify）+ 63 条确定性 AI Slop 检测 + 双盲评审
-npx impeccable install
-
-# 3. Emil Kowalski 动效与 7 项打断测试技能
-npx skills add emilkowalski/skills
-
-# 4. Vercel 官方 Web Interface Guidelines 审查清单 + Jakub 文案与多方案对比技能
-npx skills add https://github.com/vercel-labs/agent-skills --skill web-design-guidelines
-npx skills add jakubkrehel/skills
-```
-
-<br>
+- Before first use, record the actual launch, targeted test, type/build, fixture/reset and evidence-directory commands in this section. Read `.ai-design/templates/project-setup.md`; do not invent missing commands or treat this template as configured.

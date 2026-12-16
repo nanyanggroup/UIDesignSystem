@@ -1,0 +1,8 @@
+* text=auto eol=lf
+
+# Preserve the user's byte-level originals, including their existing line endings.
+design/** -text
+archive/baseline/** -text
+
+# This original working file used CRLF; its historical Git blob used LF.
+docs/03-de-slopifying-audit-notes.md text eol=crlf

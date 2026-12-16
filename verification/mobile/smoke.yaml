@@ -1,0 +1,23 @@
+appId: ${APP_ID}
+name: Exact account selection and readback
+---
+- launchApp
+- assertVisible:
+    id: "account-search"
+- tapOn:
+    id: "account-search"
+- eraseText
+- inputText: "07"
+- assertVisible:
+    id: "account-row-07"
+- assertNotVisible:
+    id: "account-row-A07"
+- tapOn:
+    id: "account-row-07"
+- tapOn:
+    id: "save-selection"
+- assertVisible: "Saved 07"
+- takeScreenshot: "saved-07"
+- stopApp
+- launchApp
+- assertVisible: "Saved 07"

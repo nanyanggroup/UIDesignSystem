@@ -1,0 +1,95 @@
+# Five inputs contribute different strengths
+
+Research snapshot: **2026-12-16**. Local files and live HTTP/JSON-RPC were inspected on Windows. External Git sources were cloned into ignored research storage and read there; no upstream prompt collection or paid component source is vendored. Revisions below identify the inspected source, not a recommendation to track mutable `main` in a team installation.
+
+| Input | Inspected revision / evidence | Strongest contribution | Main constraint |
+| --- | --- | --- | --- |
+| User's old and optimized local skills | [35-file preservation manifest](../archive/originals.sha256.json) | Product/domain contracts and real-host verification | Same skill name; duplicated labs; broad entrypoint combines many roles |
+| [oil-ui](https://github.com/oil-oil/oil-ui) | `e6df388c45ef294c1ef4cf01ef1ea2063cffab15`, v0.36.1 | Portable direction comparison and browser evidence machinery | Explorer sandbox is visual; optional external services and commercial workflow are separate |
+| [JimLiu/baoyu-design](https://github.com/JimLiu/baoyu-design) and [historical mirror](https://github.com/Crazy-MT/baoyu-design) | Jim `5b14416ff3b8fdeff00bc0a595283d65d5cf15ff`; mirror `42acf79ce02de4dce105cf8be7f7c57dddbe3dea` | Canvas/prototype separation and portable design-system dependency handoff | Official project now migrates to Open Artifacts; mixed licensing |
+| [aiforui skills](https://aiforui.dev/skills) / [Emil's repository](https://github.com/emilkowalski/skills) | Site HTTP 200; Git `8660acef2380863cd8a6f40febd208e4f396d0d2` | UI craft, interruption, physical gestures and measured performance | Opinionated Web/Apple preferences and version-dependent APIs |
+| [Dinggao MCP](https://dinggao.design/mcp) | Docs/endpoint/initialize/list HTTP 200; server dinggao 1.0.0 | On-demand free specs/kits and visual source retrieval | Visual demos need accessibility and performance review; Pro source gated |
+
+## 1. The optimized local skill improves evidence, not merely prose
+
+Both local trees were inventoried and compared file-by-file. The older tree has 11 files, the optimized tree 12. Their composition, effects, motion, states, source references, HTML lab, HTML motion experiments and contrast CLI are byte-identical. SKILL.md, finish and interaction changed; the optimized version adds verification.md. The manifest preserves both copies, not only the changed files.
+
+The important improvement is a sequence: find a reachable entry path → define an independent expected result → operate real controls → assert business state and dependent feedback → personally inspect evidence → fix/rerun → verify in the final host. The older finishing advice was easier to satisfy with visual polish and an attractive capture. The optimized version makes correct task completion the acceptance boundary.
+
+### Wisdom retained in canonical references
+
+- `07` must not accidentally select `A07`; stable business IDs beat row indices and display labels.
+- Selection, keyboard focus and the viewed object are distinct states. Filtering, refresh and reordering must preserve or deliberately clear each.
+- No data, no match, no selection, missing setup and all options off need different explanations and recovery actions.
+- Four batch items with two successes (one warning), one failure and one unexecuted item mean three processed, not four or five. A warning annotates a result; it is not another item.
+- Retry only affected work; do not repeat successful archive/export/payment writes. Check real output files and manifests, not a green status label.
+- Cancellation and late callbacks need an operation owner. A closed stream does not prove the server stopped.
+- Chinese/Latin typography, compared amounts, shared table columns, long identifiers and realistic dense workbenches need actual-layout checks.
+- WPF/Avalonia UI dispatcher, routed events, templates, IME Enter, focus scopes, native dialogs and DPI cannot be established by a browser prototype.
+- Glass/acrylic needs readable opaque fallback; moving surfaces resume from current presentation position and velocity where the interaction requires it.
+
+The HTML labs contain executable experiments, including pointer-following material/refraction and motion controls. They are useful for investigation but are not real product components or a substitute for OS input and final-host measurements. The contrast CLI calculates opaque sRGB contrast; it cannot certify text rendered over translucent material or judge every WCAG requirement.
+
+### Conflicts resolved
+
+The duplicated skill name is removed from the install path without renaming or rewriting either original. Broad stylistic advice is split across task, components, motion and copy. Prompts/examples remain historical rather than becoming another mandatory rules layer. The canonical system does not demand glass, decorative gradients or a fixed quantity of animation in every interface.
+
+## 2. oil-ui makes exploration inspectable
+
+Read surfaces included README.zh-CN.md, root and child skills, workflow and design/viewport/motion references, UX/task-review material, explorer tooling, browser launcher/screenshot contracts, inline-JS checking, docs comparisons and representative tests. Its architecture is a small routing entrypoint plus focused references and runnable tooling, not one universal giant prompt.
+
+The default is **one direction**, with multiple alternatives when requested, rather than spending a team's time on three obligatory mockups. Direction artifacts retain fixed comparison conditions and meaningful differences. The offline explorer has a sandbox boundary that intentionally prevents executing candidate interactions. That is good comparison hygiene, and also means a selected direction must move into an interactive prototype before it can validate a user task.
+
+Its screenshot machinery uses installed Chrome/Edge with CDP and an isolated browser profile, plus helpers for screenshot/readability/overflow reports and review packages. Python tooling builds the explorer and checks inline-JS grammar. Candidate manifests, native viewport captures, baseline/reference records and reports make visual comparison traceable. Browser/profile/process lifecycle is part of the engineering, not just an instruction to "look carefully."
+
+Adopted here: concise task routing, progressive reference loading, one-direction default, consistent candidate records, installed-browser testing and separate visual/functional evidence. The own Playwright fixture uses Edge instead of copying the CDP implementation. No oil-ui scripts are vendored, and its whole script/test suite was not executed in this audit. Its comparison/benchmark docs are first-party claims, not independent proof that it outperforms another system. Optional API, update and Pro workflows do not become this system's prerequisites. MIT tooling does not require adopting one mandatory palette or every motion recommendation.
+
+## 3. baoyu separates the canvas, prototype and reusable system
+
+The installed local skill and historical mirror provide the old Claude Design workflow. The current JimLiu repository explicitly redirects the project to Open Artifacts. Calling the old mirror "the latest official baoyu-design" would be inaccurate.
+
+Read surfaces included SKILL.md, operative system prompt, high-fidelity and interactive-prototype guidance, design-system authoring/consumption references, and compiler/checker/import/preview script contracts. The entrypoint routes by deliverable and harness. HTML artboards compare composition spatially; a full-size interactive prototype exercises a task. Neither makes an HTML runtime a production replacement for WPF, Avalonia or native mobile.
+
+Its reusable system is more than a screenshot or token essay:
+
+- Semantic CSS tokens and components carry API/type intent through `.d.ts`, `.prompt.md` and `@dsCard` metadata.
+- A **read-only checker** distinguishes inspection from transformation. A compiler emits `_ds_bundle.js`, `_ds_manifest.json` and `_adherence.oxlintrc.json`.
+- Import copies the dependency closure of CSS, fonts and assets into `_ds/<slug>`, avoiding a handoff that works only on its author's machine.
+- `_d_meta.json` binds a project to the chosen system and records assets. The project resumes from that binding instead of reselecting its style every time.
+- Preview/build scripts make a reviewable artifact, separate from whether the actual application follows the system.
+
+Adopted here: deliberate canvas/prototype boundary, explicit chosen-candidate handoff, semantic tokens/component ownership, asset provenance and self-contained installed skill resources. Not adopted: the whole canvas runtime/compiler, mandatory question rounds for already specified work, CDN prototype dependencies in production, or copying upstream system prompts. The mirror's own SKILL.md declares mixed licensing: its author's tooling is MIT, while extracted Claude Design prompts/components are not automatically MIT. This system uses independently written summaries and links.
+
+## 4. Emil turns motion opinions into adversarial tests
+
+The live skills page lists 21 entries; the inspected repository contains 22 skill entrypoints, including `write-swift`. This is a live-site/repository difference, not an installation failure. The inspected collection covers `animate`, `animate-expo`, `animation-performance`, `animation-vocabulary`, `apple-design`, `ask-emil`, `ask-sonner`, `break-ui`, `choreograph`, `emil-design-eng`, `find-animation-opportunities`, `fix-layout-shift`, `gestures`, `improve-animations`, `interrupt-ui`, `learn-taste`, `mobile-native`, `pick-ui-library`, `prototype`, `remove-animations`, `review-animations` and `write-swift`. The UI and performance cheatsheets were read alongside skill workflows.
+
+Concrete craft: use credible worst-case data from schemas, not meaningless random strings; compare in the real container; fix min-width/shrink/wrapping and number alignment; test long/short/missing/pluralized/non-Latin content and large text. UI polish belongs to hierarchy, type, spacing, state and feedback before decoration.
+
+Concrete motion: press feedback starts immediately; direct manipulation tracks 1:1 with the grab offset; release carries velocity. Springs must use the host's actual parameter units. State changes on intent rather than animation completion. Frequency matters: a rare expressive moment and a high-frequency workbench action deserve different motion budgets.
+
+Concrete interruption: reverse at about 30% and 70%, toggle five times, choose a third tab mid-flight, Escape during entry and re-grab a moving surface. Check final intent and presentation continuity, not merely whether code threw. An old timeout, changing component key, entry keyframe replay or isAnimating lock can each create a different failure.
+
+Concrete performance: 16.7ms at 60 Hz and 8.3ms at 120 Hz cover the whole pipeline. Avoid per-frame framework state and ancestor CSS-variable restyles when a child transform suffices; batch reads/writes, justify layers, trace actual hardware. Cold-cache throttled loading and post-input layout shifts need separate measurement; production/release device testing matters for Expo/native gestures.
+
+Adopted here: craft gates, interruption matrix, plausible asymmetric fixtures and measured performance. Qualified/rejected: universal bans on linear motion/pure fades/fonts/native controls, always-on decorative animation, universal `networkidle` waits, and source-specific Motion/Reanimated/Swift availability statements as cross-platform facts. The source's overlay advice to immediately let clicks pass through closing UI is unsafe for some destructive surfaces; our rule consumes the dismissal gesture and tests against accidental activation. The collection's sample recipes were inspected as references, not all executed on this Windows host. Swift/iOS-specific claims require the consuming toolchain and were not independently compiled here.
+
+## 5. Dinggao is live, useful and not an accessibility certification
+
+The [integration guide](../integrations/README.md) records exact statuses, tool names and setup. Anonymous initialize/list/search/spec/kit/design calls succeeded over HTTP 200 on this machine. The free `liquid-glass-starter` assembly prompt and `motion-liquid-dock` source were inspected; Pro source was not fetched. Search reported 480 works, including 12 free and 468 Pro, while some tool descriptions lagged behind the current count.
+
+Useful mechanisms include small on-demand retrieval, free craft specs, curated assembly prompts, deterministic motion loops, DPR caps and source-plus-rebuild notes. These can seed a deliberate material or interaction study without adding a permanent dependency.
+
+The fetched dock HTML is a pointer-driven canvas/WebGL visual. It contains no reduced-motion query, keyboard handlers or ARIA attributes. The inspected MOTION_SPEC did not provide a reduced-motion clause either. Port the visual idea into real accessible controls, add an opaque/non-WebGL fallback where needed, validate messaging and measure on the target renderer. A demo's 60fps claim and zero-dependency HTML are not evidence of native-host performance or production interaction correctness. Free kit prompt access does not grant every referenced source or override its license.
+
+## Two adjacent tools complete the ecosystem map
+
+[ibelick/skills](https://github.com/ibelick/skills), revision `9cbc21ecaadc099e4ba6478b051b615cbe9d066a`, contains the actual `extract-taste` skill. Its measurement script supports installed Chromium/Edge and produces palette/type/transition evidence. Its canvas uses a small semantic values block, numbered rules, stateful elements, a signature and an application piece. It separates a private reference screenshot from original reusable content and explicitly checks focus/reduced motion. Adopt measurable visual grammar and licensing discipline; do not copy a site's protected assets. The incorrect `ibelick/extract-taste` repo could not be cloned.
+
+[Impeccable](https://github.com/pbakaus/impeccable) provides critique/refinement skills and a documented `impeccable detect` CLI, including JSON/SARIF and distinct exit codes. It is an optional heuristic pass, not a business acceptance gate. Its documented optional hooks/downloads, telemetry and license terms need review before installation. No hook or upstream installer was enabled here.
+
+## Research coverage and evidence limits
+
+The local old/new file inventory and preservation hashes are exhaustive. External analysis inspected the specified architecture/workflow/reference surfaces and the mechanisms named above, with targeted source/script/test reads; it is **not** a line-by-line security audit of every upstream script, every test or every possible linked skill asset. No upstream full test suite, paid catalog, real phone or consuming AutoMatePro/AichaNexus integration was run. This distinction prevents a deep architectural comparison from being presented as a universal compatibility or security guarantee.
+
+The resulting architecture keeps what the local experience proved useful, borrows independently described mechanisms and makes its own small executable path testable. Source preferences remain optional; product contracts and verified outcomes remain binding.

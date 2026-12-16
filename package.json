@@ -1,0 +1,11 @@
+{
+  "name": "ai-design-engineering-system",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "check": "node scripts/validate.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}

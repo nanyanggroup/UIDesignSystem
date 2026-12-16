@@ -1,0 +1,33 @@
+# Windows: test inside the host, then check the OS boundary
+
+[wpf/Harness.csproj](wpf/Harness.csproj) is a runnable .NET 8 WPF fixture with an STA dispatcher, actual controls, routed Click, result assertion and two rendered PNGs. It writes `inspected: false`. It does not pretend to be an OS mouse driver or a product integration.
+
+From the system root, choose a **new** private output directory:
+
+```powershell
+dotnet run --project verification/desktop/wpf/Harness.csproj -- .amp/in/artifacts/wpf-run-01
+```
+
+Requires Windows, .NET 8 SDK/WindowsDesktop runtime and an interactive desktop. Do not run native UI automation in Session 0. Close dialogs and keep automation on an isolated test desktop to avoid sending input to a real business application.
+
+## Adapt to WPF / AutoMatePro
+
+Add a project reference in a **test-only** harness. Replace `CreateWindow` with the application's normal window/composition factory and offline dependencies; initialize App resources before showing the window. Use the existing dependency-injection/bootstrap path. Add `InternalsVisibleTo` only to the test assembly when public access is insufficient, not production reflection backdoors.
+
+Find controls by stable names/AutomationId, run on their Dispatcher and exercise bindings/routed commands. Assert the exact business result, dependent panels and persisted artifacts in a temporary output directory. Add the four-item partial case, retry only failed/unexecuted work and check already successful outputs were not written twice. Capture via RenderTargetBitmap for layout; popups/native windows may need separate captures or OS recording.
+
+## Adapt to Avalonia
+
+Use the project's installed `Avalonia.Headless.XUnit`/`Avalonia.Headless.NUnit` version with its existing test app builder, an `[AvaloniaFact]`/equivalent dispatcher test, real control tree and the headless input extension methods supported by that version. For a rendering assertion, enable the package's documented framebuffer capture; a headless no-render backend cannot validate materials. Keep this separate from a desktop-platform run with the real renderer. Do not add the latest Avalonia package into an older app merely to copy a recipe.
+
+In a desktop-platform harness, boot the app on the UI thread, inject offline services at startup, show its real window and use framework-supported pointer/key injection or UI Automation. Check hit testing, focus and actual rendered feedback; a ViewModel-only invocation omits these. Add OS/UI Automation for native dialogs, IME composition, narrator/accessibility, titlebar, high contrast and 100/150/200% DPI. `PostMessage` is not equivalent to real input; `PrintWindow` can return black GPU surfaces. Detect blank captures and use desktop/video capture where necessary.
+
+## Record motion and inspect derivatives
+
+Record a short test-only window/region with approved tooling. With ffmpeg installed, a full-desktop example is `ffmpeg -f gdigrab -framerate 30 -i desktop -t 3 recording.mp4`; it captures everything visible, so use an isolated desktop or a scoped region and avoid private windows. Then run:
+
+```powershell
+powershell -NoProfile -File verification/desktop/make-evidence.ps1 -InputVideo recording.mp4 -OutputDirectory .amp/in/artifacts/motion-01
+```
+
+Use `-Ffmpeg` for a reviewed portable binary. The helper refuses overwrites and propagates encoder failure. It extracts the first three seconds as a 5×3 contact sheet and GIF; normal-speed recording remains necessary for feel. It cannot create missing recordings or establish product correctness. Inspect output before recording a visual pass in the [acceptance slice](../../templates/acceptance.md).

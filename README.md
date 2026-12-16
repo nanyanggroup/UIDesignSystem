@@ -1,46 +1,86 @@
-# UI 设计知识库
+# AI Design & Engineering System
 
-本目录是团队长期维护的 **AI 编程 UI/UX 设计知识库**（`design-kb`），整合了全渠道一线方法论、中文 B 端去 AI 味诊断、`AutoMatePro`「财务归档台」商用 C 端桌面端实战复盘、全端自动化“边改边测”验收方案，以及可直接放进代码仓库的 `AGENTS.md` 硬约束与 4 套提示词模板。
+An installable, task-scoped skill system for teams designing and coding consumer products, commercial desktop apps and dense B-end workbenches with AI. It connects product decisions and visual exploration to component engineering, motion, copy and tested outcomes across Web, Windows Desktop and Mobile.
 
-## 目录结构与使用导航
+**Start with the installer and one real acceptance slice.** Do not paste the research library into an agent's context or install both historical skills.
 
-| 序号 | 文档 / 资产 | 分类 | 什么时候打开它 |
-| --- | --- | --- | --- |
-| 1 | [团队 AI 设计库：思想、来源、实战复盘与提示词模板](docs/01-team-design-library.md) | 总纲与提示词库 | **团队日常首选入口**：查 6 条设计思想、看模型 vs 提示词归因复盘、复制 4 套分阶段提示词模板、查全端自动化验收方案 |
-| 2 | [商用 C 端桌面软件与工作台 UI AGENTS.md 模板](templates/AGENTS.md) | 仓库硬规范 | **新项目立项或改造仓库时**：保留了源文档完整说明、模板正文与安装命令；复制其中的规范代码块到项目根目录 `AGENTS.md`，按项目需要采用配套 Skill |
-| 3 | [AI 编程 UI 质感与去 AI 味实践指南](docs/02-multi-channel-research.md) | 全渠道调研 | **深入溯源与查工具边界时**：查一线方法论、GitHub 工具核验表、8 个审美网站与外部来源 |
-| 4 | [财务归档台商用 C 端桌面版重构原型](prototypes/finance-archive-commercial.html) | 交互视觉靶子 | **向 AI 演示商用 C 端质感标准时**：查看深松绿画布、实体归档盒、无框行内模板胶囊；双击 HTML 即可离线打开，无需构建或安装依赖 |
-| 5 | [关于去 AI 味（原始诊断手册）](docs/03-de-slopifying-audit-notes.md) | 原始诊断笔记 | **回顾中文 B 端典型病灶时**：查看巡检与系统、受控 AI 建档两个真实后台页面的诊断与改造对照 |
-| 6 | [财务归档台设计复盘](case-studies/finance-archive-retrospective.md) | 本地实战复盘 | **改造类似桌面工作台时**：查结构返工、跨区域反馈、材质与动效取舍、离线样例及实机验收清单 |
+## Install into an existing project
 
-## 可直接复制的提示词
+Requires Node.js 22+; the installer has no npm dependencies. Run from this directory in Windows PowerShell. These examples assume the project directories already exist and do not modify their application code:
 
-四份提示词从总纲原文提取，每次只使用一个阶段。复制文件正文即可，不需要附带其他模板。
+```powershell
+node scripts/install.mjs --target D:\Projects\AutoMatePro --dry-run
+node scripts/install.mjs --target D:\Projects\AutoMatePro
+node scripts/install.mjs --target D:\Projects\AichaNexus --dry-run
+node scripts/install.mjs --target D:\Projects\AichaNexus
+```
 
-1. [新界面立项与交互定型（Shape）](prompts/01-shape-interaction.md)
-2. [商用 C 端桌面材质与全链路动效精修](prompts/02-commercial-desktop-polish-motion.md)
-3. [空白状态页五合一精修](prompts/03-empty-state-five-in-one.md)
-4. [独立会话冷启动评审（Review / Copy）](prompts/04-independent-cold-review.md)
+Copy is the portable team default: it writes six directories into `.agents/skills/` and supporting recipes into `.ai-design/`. It excludes node_modules, test evidence and build outputs. Review and commit those copies in the consuming repository when ready. It refuses differing destinations before writing; it never silently overwrites project edits. Repeating an unchanged installation is safe.
 
-## 长期维护约定
+- For Claude Code, add `--host claude` to use `.claude/skills/`.
+- For a **new project with no AGENTS.md**, add `--agents` to install the short policy. For an existing project, merge [templates/AGENTS.md](templates/AGENTS.md) manually and retain its rules and commands. Claude projects may need a CLAUDE.md pointer to AGENTS.md.
+- For local system authors, add `--mode link` to create Windows directory junctions. Changes follow this checkout immediately. Junctions are not portable Git content; teams should use copy mode.
+- `--help` prints the CLI contract. Updates/uninstall and activation are covered in [project setup](templates/project-setup.md).
 
-- **单点更新，不堆重复文档**：新页面复盘、新反模式或跨端验收技巧，直接修订对应文档。四份独立提示词是总纲提示词的便捷副本，修改时两处同步。
-- **双轨调用**：商用 C 端 / 桌面端软件优先保品牌色画布、核心视觉焦点与完成态情绪反馈；内部 B 端后台优先保扫描效率与克制信息层级。
-- **验收底线**：关键 UI 或动效改动，须走真实界面驱动、多态截图 / 关键帧自检与独立评审。文档中的历史核验结论与工具数量仅代表源材料编写时的状态，采用前核对上游现状。
-- **原型边界**：HTML 使用虚构样例与内存状态，不连接金蝶、不生成真实归档文件；归档按钮立即标记样例完成，不代表已实现生产进度、失败恢复或全部工程规范。
-- **来源可追溯**：本库保留源文档全文和外部参考链接，仅将库内互引替换为相对路径。原始附件与本地复盘按文件原样复制，HTML 仅增加独立运行兼容样式及内联 SVG 图标。
-- **仓库卫生**：[忽略规则](.gitignore) 排除系统杂项、`.amp/` 和 `node_modules/`。本库无需 Node.js 或其他运行时即可阅读和打开原型。
+Installation does not configure MCP, install platform test dependencies or prove that your host discovered skills. Reload the agent and confirm it lists all six skills. No real AutoMatePro/AichaNexus installation was performed during this upgrade.
 
-## 来源记录
+## Choose the skill for the current decision
 
-源材料来自 [设计知识库原会话](https://ampcode.com/threads/T-01a26eb3-2461-7196-ade1-47f1fe0ce2c4)，于 2026-12-14 导入本地。
+| Task | Skill | Output / gate |
+| --- | --- | --- |
+| Define user task, flow, identity, async/batch behavior | [shaping-products](skills/shaping-products/SKILL.md) | Small product/state contract and independent acceptance cases |
+| Explore taste, canvas and alternatives | [exploring-design-directions](skills/exploring-design-directions/SKILL.md) | One direction by default; selected candidate and explicit handoff |
+| Build components, tokens and platform UI | [building-interface-systems](skills/building-interface-systems/SKILL.md) | Reused semantic system, accessible states and real-host layout |
+| Implement motion, gestures and performance | [crafting-interface-motion](skills/crafting-interface-motion/SKILL.md) | Interruptible transitions and measured expensive paths |
+| Remove redundant copy and visual noise | [refining-interface-copy](skills/refining-interface-copy/SKILL.md) | Clear actions, consequences and recovery without repeated scaffolding |
+| Verify an actual edit | [verifying-product-interfaces](skills/verifying-product-interfaces/SKILL.md) | Real controls, assertions/readback, inspected captures and rerun |
 
-| 本地文件 | 源材料标识 / 版本 |
-| --- | --- |
-| 本 README | `9a20b936-9514-4c37-ae56-f6ba30516aba`，修订 1；改编为本地导航 |
-| 总纲与四份提示词 | `e0f354ae-0896-44f3-8fd3-c55a2f65a22e`，修订 3 |
-| AGENTS.md 模板 | `23571106-fbdb-4202-af58-156c03078958`，修订 5 |
-| 全渠道调研 | `71ee0a46-ed11-4d74-9d8b-c9f9087cbc92`，修订 5 |
-| HTML 原型 | `b0c9c012-e795-499e-b4e9-3d3383597f31`，修订 3，1123 行源 HTML |
-| 原始诊断手册 | 附件 `关于去AI味.md`；文件资产 `64a7e0be-b7e0-4200-ad38-40621baa034f` |
-| 本地实战复盘 | 只读复制自 `D:\Projects\AutoMatePro\FinanceArchive\设计复盘.md` |
+Each entrypoint is short and loads focused references only when relevant. Project facts and approved design tokens stay authoritative. Consumer personality does not require decorative glass, and workbench density does not excuse unreadable text or inaccessible controls.
+
+For the first AutoMatePro task, invoke `shaping-products`, read the actual solution/platform and define the archive slice: exact IDs `07` versus `A07`, two successes (one warning), one failure, one pending, retry without repeating successful writes. Use the [desktop adapter](verification/desktop/README.md) with the real window and isolated output files.
+
+For the first AichaNexus task, inspect its actual framework rather than assuming it is Web or Expo. Define the current task and, if it includes AI generation, draft/queued/streaming/cancel/reconnect ownership. Choose the matching [verification recipe](verification/README.md), connect real locators/fixtures and assert durable readback. The bundled Web fixture is only a tested starting point.
+
+## Repository map
+
+```text
+skills/
+  shaping-products/                 SKILL.md + references/state-contracts.md
+  exploring-design-directions/      SKILL.md + references/canvas-handoff.md
+  building-interface-systems/        SKILL.md + platform reference + contrast CLI
+  crafting-interface-motion/        SKILL.md + interruption/performance reference
+  refining-interface-copy/          SKILL.md
+  verifying-product-interfaces/     SKILL.md + references/evidence.md
+scripts/                            install.mjs, validate.mjs
+tests/                              distribution/installer regression tests
+templates/                          AGENTS.md, project-setup.md, acceptance.md
+cheatsheets/                        ui.md, performance.md
+integrations/                       ecosystem guide, live Dinggao probe
+verification/
+  web/                              locked Playwright fixture and adapter
+  desktop/                          WPF harness, Avalonia recipe, ffmpeg helper
+  mobile/                           Maestro flow and Expo/device recipe
+docs/                               current audit, comparison, verification results
+archive/                            original-file manifest and replaced baselines
+design/                             untouched optimized and old local skill trees
+case-studies/, prompts/, prototypes/ historical material, excluded from install
+```
+
+The original three numbered docs also remain as historical research. [Preservation and history](archive/README.md) explains their status; they are not another policy layer. The [system audit](docs/system-audit.md) records weak spots, and the [source comparison](docs/source-comparison.md) explains adoption/rejection decisions for all five inputs. The [integration guide](integrations/README.md) divides work among our skills, oil-ui, baoyu/Open Artifacts, Emil, Dinggao, extract-taste and Impeccable.
+
+## Run checks before distribution
+
+```powershell
+npm.cmd run check
+npm.cmd test
+npm.cmd --prefix verification/web ci
+npm.cmd --prefix verification/web test
+dotnet run --project verification/desktop/wpf/Harness.csproj -- .amp/in/artifacts/wpf-run-01
+node integrations/probe-dinggao.mjs
+```
+
+Choose a new WPF evidence directory on every run. Web defaults to installed Microsoft Edge; its package has a lockfile. WPF requires Windows, .NET 8 WindowsDesktop and an interactive session. ffmpeg and Maestro are optional platform tools, not hidden installer side effects. [Verification results](docs/verification-results.md) distinguish executed fixture checks from unrun Avalonia, native-mobile and consuming-product tests.
+
+`check` verifies strict UTF-8/nonempty text, JSON/JS syntax, current-file whitespace, canonical skill contracts, internal relative links/anchors and all 35 original SHA-256 hashes. Tests include negative controls for invalid encoding, missing links, unsafe installer destinations, collisions and changed project files. Read a screenshot after taking it; no script can automatically certify visual judgment.
+
+This repository is private/unpublished source material, not an npm package release. No upstream mixed-license prompt corpus, paid source, credentials, telemetry or background updater is bundled. Review original/upstream licensing before redistributing material; provenance is documented rather than replaced by a blanket license assertion.

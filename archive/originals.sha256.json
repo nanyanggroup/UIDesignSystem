@@ -1,0 +1,177 @@
+[
+  {
+    "original": ".gitignore",
+    "preservedAt": "archive/baseline/gitignore.txt",
+    "sha256": "9fa6d20915651ac49f293b1bc7c03725be61d1a1dd8a0738df895b7db3c0d244"
+  },
+  {
+    "original": "README.md",
+    "preservedAt": "archive/baseline/README.md.txt",
+    "sha256": "28407e1177dbd43d6febee3acaeab8711d3aa69c556d0e2d267cbf4ad0835555"
+  },
+  {
+    "original": "case-studies/finance-archive-retrospective.md",
+    "preservedAt": "case-studies/finance-archive-retrospective.md",
+    "sha256": "3f145552d096d42ee8c12643121728d15e891904e9f73ae97e14fa329c6e764d"
+  },
+  {
+    "original": "docs/01-team-design-library.md",
+    "preservedAt": "docs/01-team-design-library.md",
+    "sha256": "6aab1df01939c28f232ee5b086de9ef26bc6815bd92e3c2bcd825bcc9d44066d"
+  },
+  {
+    "original": "docs/02-multi-channel-research.md",
+    "preservedAt": "docs/02-multi-channel-research.md",
+    "sha256": "fe5a3bd61a2f6274c065a47093295e557d51159d1518555cf4f22415dbfc5373"
+  },
+  {
+    "original": "docs/03-de-slopifying-audit-notes.md",
+    "preservedAt": "docs/03-de-slopifying-audit-notes.md",
+    "sha256": "1f95605e01c4ab56d49d98b930f08f713124a8b78ffde4e7abb0db732976da6d"
+  },
+  {
+    "original": "prompts/01-shape-interaction.md",
+    "preservedAt": "prompts/01-shape-interaction.md",
+    "sha256": "061ebbf19b32c41db8838e307245464843c8711f5ec338b35e13b6d7ebfb46b2"
+  },
+  {
+    "original": "prompts/02-commercial-desktop-polish-motion.md",
+    "preservedAt": "prompts/02-commercial-desktop-polish-motion.md",
+    "sha256": "6820f00e3643a319fcbb8d98c53fb8464e892bce18d454b28868d6eb9ae8f44c"
+  },
+  {
+    "original": "prompts/03-empty-state-five-in-one.md",
+    "preservedAt": "prompts/03-empty-state-five-in-one.md",
+    "sha256": "1880f75f9894c43f47099aeb463ce1cdcfa2d52a438f3e1dda09027df2c7fb5a"
+  },
+  {
+    "original": "prompts/04-independent-cold-review.md",
+    "preservedAt": "prompts/04-independent-cold-review.md",
+    "sha256": "c6c8b47a16d87eb4300320b2e2a16230c5f14e831c9a20ddef1d62d60cb5f462"
+  },
+  {
+    "original": "prototypes/finance-archive-commercial.html",
+    "preservedAt": "prototypes/finance-archive-commercial.html",
+    "sha256": "f91b587d2113f27df4c59367b9ddfd32090df7a8ab9108a9e5085bcce151978b"
+  },
+  {
+    "original": "templates/AGENTS.md",
+    "preservedAt": "archive/baseline/AGENTS.md.txt",
+    "sha256": "83e085cc1b8d0a39a5f78bc3ef0f4c3e0c7d6d3c7e2bf86c040dee1021681546"
+  },
+  {
+    "original": "design/designing-product-interfaces/reference/composition.md",
+    "preservedAt": "design/designing-product-interfaces/reference/composition.md",
+    "sha256": "477b367b9654418e70b6b94389c832edce7fb7be4493fd34ad4e4ce67ec2a5d7"
+  },
+  {
+    "original": "design/designing-product-interfaces/reference/effects.md",
+    "preservedAt": "design/designing-product-interfaces/reference/effects.md",
+    "sha256": "e60d678586214306e0e448cda7e4a3a08c9eb2413d3f4693d13910b508ce9ae9"
+  },
+  {
+    "original": "design/designing-product-interfaces/reference/finish.md",
+    "preservedAt": "design/designing-product-interfaces/reference/finish.md",
+    "sha256": "a9af3d30ad66f6083b42ba0777664de5c540792b9f36e1effde8bd2cd6591277"
+  },
+  {
+    "original": "design/designing-product-interfaces/reference/interaction.md",
+    "preservedAt": "design/designing-product-interfaces/reference/interaction.md",
+    "sha256": "d0fcd9d8888133581eb9354926df6a87ed19228bf21dce27be295d7e95fda8f9"
+  },
+  {
+    "original": "design/designing-product-interfaces/reference/lab.html",
+    "preservedAt": "design/designing-product-interfaces/reference/lab.html",
+    "sha256": "85b6d12695ae0665030c5af7cd5d643f39afb3107b8ef080832c261fa2e30a55"
+  },
+  {
+    "original": "design/designing-product-interfaces/reference/motion.html",
+    "preservedAt": "design/designing-product-interfaces/reference/motion.html",
+    "sha256": "feff0f6017e6aaf6071565522b78944c71f0bb13a57a00c1e1c2ab3afa4679e4"
+  },
+  {
+    "original": "design/designing-product-interfaces/reference/motion.md",
+    "preservedAt": "design/designing-product-interfaces/reference/motion.md",
+    "sha256": "46ac15c090202166214f9f465f56862b98ab72d4bce4539ca32d2b43e1b2d0d1"
+  },
+  {
+    "original": "design/designing-product-interfaces/reference/sources.md",
+    "preservedAt": "design/designing-product-interfaces/reference/sources.md",
+    "sha256": "5fb50b40f210f47e82b1dea59f0f555c640021048eeab59b138f05c72fb69edd"
+  },
+  {
+    "original": "design/designing-product-interfaces/reference/states.md",
+    "preservedAt": "design/designing-product-interfaces/reference/states.md",
+    "sha256": "e67f44c6c70cd86893fd39c998c53a83cbb390d685ac701033da909e285f6374"
+  },
+  {
+    "original": "design/designing-product-interfaces/reference/verification.md",
+    "preservedAt": "design/designing-product-interfaces/reference/verification.md",
+    "sha256": "8385420398a35262f9f93009d11fbb3ad4cb7947bc6c3245276c5de15a86756a"
+  },
+  {
+    "original": "design/designing-product-interfaces/scripts/contrast.mjs",
+    "preservedAt": "design/designing-product-interfaces/scripts/contrast.mjs",
+    "sha256": "df612fa57746d09442fcd588e7828668234abe20ab0d82669bbe9e292640ee96"
+  },
+  {
+    "original": "design/designing-product-interfaces/SKILL.md",
+    "preservedAt": "design/designing-product-interfaces/SKILL.md",
+    "sha256": "14199b8d0f18c7e084a5f77db6ab6c70cadfd99dcabd9e35b633c6c2242e7987"
+  },
+  {
+    "original": "design/designing-product-interfaces-glass-old-version/designing-product-interfaces/reference/composition.md",
+    "preservedAt": "design/designing-product-interfaces-glass-old-version/designing-product-interfaces/reference/composition.md",
+    "sha256": "477b367b9654418e70b6b94389c832edce7fb7be4493fd34ad4e4ce67ec2a5d7"
+  },
+  {
+    "original": "design/designing-product-interfaces-glass-old-version/designing-product-interfaces/reference/effects.md",
+    "preservedAt": "design/designing-product-interfaces-glass-old-version/designing-product-interfaces/reference/effects.md",
+    "sha256": "e60d678586214306e0e448cda7e4a3a08c9eb2413d3f4693d13910b508ce9ae9"
+  },
+  {
+    "original": "design/designing-product-interfaces-glass-old-version/designing-product-interfaces/reference/finish.md",
+    "preservedAt": "design/designing-product-interfaces-glass-old-version/designing-product-interfaces/reference/finish.md",
+    "sha256": "5e8f276cb79a9cebce9df4c986f3c4a43f1caf00b9a0abd126141b1d13569ba3"
+  },
+  {
+    "original": "design/designing-product-interfaces-glass-old-version/designing-product-interfaces/reference/interaction.md",
+    "preservedAt": "design/designing-product-interfaces-glass-old-version/designing-product-interfaces/reference/interaction.md",
+    "sha256": "caf4a1bcbbf28ebce0c5b4a0331a5b00910c4dde22d2c82426be04c30aa47fe9"
+  },
+  {
+    "original": "design/designing-product-interfaces-glass-old-version/designing-product-interfaces/reference/lab.html",
+    "preservedAt": "design/designing-product-interfaces-glass-old-version/designing-product-interfaces/reference/lab.html",
+    "sha256": "85b6d12695ae0665030c5af7cd5d643f39afb3107b8ef080832c261fa2e30a55"
+  },
+  {
+    "original": "design/designing-product-interfaces-glass-old-version/designing-product-interfaces/reference/motion.html",
+    "preservedAt": "design/designing-product-interfaces-glass-old-version/designing-product-interfaces/reference/motion.html",
+    "sha256": "feff0f6017e6aaf6071565522b78944c71f0bb13a57a00c1e1c2ab3afa4679e4"
+  },
+  {
+    "original": "design/designing-product-interfaces-glass-old-version/designing-product-interfaces/reference/motion.md",
+    "preservedAt": "design/designing-product-interfaces-glass-old-version/designing-product-interfaces/reference/motion.md",
+    "sha256": "46ac15c090202166214f9f465f56862b98ab72d4bce4539ca32d2b43e1b2d0d1"
+  },
+  {
+    "original": "design/designing-product-interfaces-glass-old-version/designing-product-interfaces/reference/sources.md",
+    "preservedAt": "design/designing-product-interfaces-glass-old-version/designing-product-interfaces/reference/sources.md",
+    "sha256": "5fb50b40f210f47e82b1dea59f0f555c640021048eeab59b138f05c72fb69edd"
+  },
+  {
+    "original": "design/designing-product-interfaces-glass-old-version/designing-product-interfaces/reference/states.md",
+    "preservedAt": "design/designing-product-interfaces-glass-old-version/designing-product-interfaces/reference/states.md",
+    "sha256": "e67f44c6c70cd86893fd39c998c53a83cbb390d685ac701033da909e285f6374"
+  },
+  {
+    "original": "design/designing-product-interfaces-glass-old-version/designing-product-interfaces/scripts/contrast.mjs",
+    "preservedAt": "design/designing-product-interfaces-glass-old-version/designing-product-interfaces/scripts/contrast.mjs",
+    "sha256": "df612fa57746d09442fcd588e7828668234abe20ab0d82669bbe9e292640ee96"
+  },
+  {
+    "original": "design/designing-product-interfaces-glass-old-version/designing-product-interfaces/SKILL.md",
+    "preservedAt": "design/designing-product-interfaces-glass-old-version/designing-product-interfaces/SKILL.md",
+    "sha256": "6c312cd13a7c76dc5f0ddfdfd5139304a68e522cb7089f3f0b1d90225320b70b"
+  }
+]
