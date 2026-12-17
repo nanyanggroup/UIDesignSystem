@@ -20,6 +20,6 @@ export default defineConfig({
   projects: [
     { name: 'desktop', use: { viewport: { width: 1440, height: 900 } } },
     { name: 'mobile', use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } },
-    { name: 'reduced', use: { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' } }
+    { name: 'reduced', use: { viewport: { width: 1440, height: 900 }, contextOptions: { reducedMotion: 'reduce' } } }
   ]
 });
