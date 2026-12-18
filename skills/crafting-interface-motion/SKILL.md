@@ -7,6 +7,8 @@ description: "Implements purposeful, interruptible motion and diagnoses renderin
 
 Read existing motion tokens and the runtime/library versions. Name the motion's purpose and frequency before adding it. Repeated workbench navigation and keyboard actions need immediate results; rare consumer completion moments have more room. Treat published timings as starting points, not universal laws.
 
+For container/page or shared-element changes, read [spatial continuity](references/spatial-continuity.md). For effect/stack selection, open `cheatsheets/motion-patterns.md` from the distribution root, or `.ai-design/cheatsheets/motion-patterns.md` from an installed project's root; it is an on-demand lookup, not another engine to install.
+
 1. Specify input → state → linked visual values → settle/cancel. Keep one progress source per visual object; derive overlay/content effects from it. Do not give each subpart an independent timer.
 2. During direct drag, track the pointer 1:1, capture the active pointer and ignore extra pointers. On release, use the actual velocity and distance, deliberate snap targets and boundary resistance. Retarget from current position and velocity; do not restart from zero.
 3. Use CSS/native transitions for simple states and the installed spring/animation system for continuous input. Keyframes suit predetermined playback, not an assumed interruptible gesture. Keep functional data still while people read it.

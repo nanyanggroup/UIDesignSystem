@@ -18,6 +18,8 @@ The six local skills own product decisions, business correctness and final-host 
 
 For current Motion documentation, React 19 AI UI components or a named video/canvas/3D deliverable, use the optional [motion and AI UI ecosystem guide](motion-ecosystem.md). It records tested Motion/affectUI MCP discovery, free/paid boundaries, installer risks and a specialty decision table. These tools add no seventh core skill or default application dependency.
 
+Choose the smallest effect/runtime first with the [motion-pattern and stack selector](../cheatsheets/motion-patterns.md). It separates everyday product UI from precision SVG, particle/3D, authored assets, opt-in micro-audio and video/art pipelines; do not install all of those categories together.
+
 If a specialist prescribes a conflicting aesthetic, keep the approved project design system. Resolve conflicts explicitly in DESIGN.md, not by accumulating competing rules. No universal ban on linear motion, pure fades, native controls, fonts or palettes belongs in a multi-platform system.
 
 ## Optional upstream installation

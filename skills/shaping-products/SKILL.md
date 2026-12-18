@@ -7,6 +7,8 @@ description: "Shapes product tasks, information hierarchy, and state contracts b
 
 Read the project's AGENTS.md, product decisions, existing screen and data/write boundaries. Keep the approved layout unless the task requires a new one. Do not load the whole system: use only the next skill that the task needs.
 
+For BI dashboards, enterprise consoles/中台, customer service/客服端 or mobile/H5, read only the matching [scenario playbook](references/scenario-playbooks.md) before defining acceptance cases.
+
 1. State the user, task, success result, platform and constraints in five lines. Find facts in code and ask only for consequential missing decisions.
 2. Walk the reachable path: entry → action → business mutation → dependent feedback → persistence/readback → recovery. For each step name the object ID, enabled controls and observable result. Read [state contracts](references/state-contracts.md) when selection, async work or batch operations exist.
 3. Choose the density from the task. A consumer/desktop tool can give the main object space and an expressive completion moment. A dense workbench prioritizes scan paths, aligned columns, stable actions, batch scope and efficient keyboard navigation. Neither choice requires gray cards or a hero.

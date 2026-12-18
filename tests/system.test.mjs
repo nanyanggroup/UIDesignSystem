@@ -23,6 +23,14 @@ test('copy is dry-run safe, self-contained, idempotent and preserves unrelated f
   const result = install('--target', dir, '--agents');
   assert.equal(result.status, 0, result.stderr);
   assert.equal(fs.readdirSync(path.join(dir, '.agents/skills')).length, 6);
+  for (const resource of [
+    ['cheatsheets/motion-patterns.md', '.ai-design/cheatsheets/motion-patterns.md'],
+    ['skills/crafting-interface-motion/references/spatial-continuity.md', '.agents/skills/crafting-interface-motion/references/spatial-continuity.md'],
+    ['skills/shaping-products/references/scenario-playbooks.md', '.agents/skills/shaping-products/references/scenario-playbooks.md'],
+    ['skills/building-interface-systems/references/token-adherence.md', '.agents/skills/building-interface-systems/references/token-adherence.md']
+  ]) {
+    assert.deepEqual(fs.readFileSync(path.join(dir, resource[1])), fs.readFileSync(path.join(root, resource[0])));
+  }
   assert.ok(fs.existsSync(path.join(dir, '.ai-design/verification/web/contracts.spec.mjs')));
   assert.ok(!fs.existsSync(path.join(dir, '.ai-design/verification/web/node_modules')));
   assert.ok(!fs.existsSync(path.join(dir, '.ai-design/verification/desktop/wpf/bin')));

@@ -37,6 +37,8 @@ Installation does not configure MCP, install platform test dependencies or prove
 
 Each entrypoint is short and loads focused references only when relevant. Project facts and approved design tokens stay authoritative. Consumer personality does not require decorative glass, and workbench density does not excuse unreadable text or inaccessible controls.
 
+Use the [motion-pattern lookup](cheatsheets/motion-patterns.md) for twelve product effects, six stack choices and production restraint rules. Load [spatial continuity](skills/crafting-interface-motion/references/spatial-continuity.md) for shared-element/container navigation, the matching [scenario playbook](skills/shaping-products/references/scenario-playbooks.md) for BI/中台/客服/mobile tasks, and [token adherence](skills/building-interface-systems/references/token-adherence.md) for theme handoffs or style drift. Installation includes these resources automatically; the motion entrypoint names both source and installed lookup paths because the two directory layouts differ.
+
 For the first AutoMatePro task, invoke `shaping-products`, read the actual solution/platform and define the archive slice: exact IDs `07` versus `A07`, two successes (one warning), one failure, one pending, retry without repeating successful writes. Use the [desktop adapter](verification/desktop/README.md) with the real window and isolated output files.
 
 For the first AichaNexus task, inspect its actual framework rather than assuming it is Web or Expo. Define the current task and, if it includes AI generation, draft/queued/streaming/cancel/reconnect ownership. Choose the matching [verification recipe](verification/README.md), connect real locators/fixtures and assert durable readback. The bundled Web fixture is only a tested starting point.
@@ -45,16 +47,16 @@ For the first AichaNexus task, inspect its actual framework rather than assuming
 
 ```text
 skills/
-  shaping-products/                 SKILL.md + references/state-contracts.md
+  shaping-products/                 SKILL.md + state contracts + scenario playbooks
   exploring-design-directions/      SKILL.md + references/canvas-handoff.md
-  building-interface-systems/        SKILL.md + platform reference + contrast CLI
-  crafting-interface-motion/        SKILL.md + interruption/performance reference
+  building-interface-systems/       SKILL.md + platform/token references + contrast CLI
+  crafting-interface-motion/        SKILL.md + interruption/performance + spatial continuity
   refining-interface-copy/          SKILL.md
   verifying-product-interfaces/     SKILL.md + references/evidence.md
 scripts/                            install.mjs, validate.mjs
 tests/                              distribution/installer regression tests
 templates/                          AGENTS.md, project-setup.md, acceptance.md
-cheatsheets/                        ui.md, performance.md
+cheatsheets/                        ui.md, performance.md, motion-patterns.md
 integrations/                       ecosystem guide, live Dinggao probe
 verification/
   web/                              locked Playwright fixture and adapter
