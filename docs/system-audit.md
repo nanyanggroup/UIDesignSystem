@@ -14,6 +14,8 @@ The baseline contained research essays, reusable prompt text, a finance archive 
 | Good verification advice lacked a runnable distribution | "Take a screenshot" could substitute for a test | Node distribution tests, real Playwright fixture, WPF STA harness, ffmpeg helper, mobile adapter |
 | Desktop experience dominated the examples | Web/native mobile gaps were easy to overlook | Platform-specific focus, IME, DPI, reduced motion, device, release-build and OS-boundary gates |
 | Taste was expressed as universal rules | Glass, animation or palette preferences could override the task | Approved tokens/task structure outrank reference aesthetics; consumer and workbench paths differ |
+| Inspiration and concrete visual craft were scattered across historical inputs | Starting from zero could fall back to generic dashboards or copy a reference literally | First-class taste extraction, measured-rule template, visual craft and Chinese microcopy references |
+| Later engineering lessons and evolving libraries could bypass the canonical system | Unknown writes, DPI/client bounds or old registry instructions could survive in team habits | Read-only AichaFolio delta absorption, current Animate UI integration and complete-resource/manifest negative controls |
 | Independent review and screenshot generation sounded conclusive | Same-agent judgment could be mislabeled independent; unviewed images passed | Record assertion and personal inspection separately; no automatic inspected=true |
 
 This is not a claim that the old work was useless. Stable IDs, exact readback, partial-batch accounting, selection/focus separation and material fallbacks are the strongest parts of the new system, and came primarily from the user's local work.

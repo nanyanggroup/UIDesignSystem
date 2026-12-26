@@ -22,6 +22,16 @@ Use the project's installed `Avalonia.Headless.XUnit`/`Avalonia.Headless.NUnit` 
 
 In a desktop-platform harness, boot the app on the UI thread, inject offline services at startup, show its real window and use framework-supported pointer/key injection or UI Automation. Check hit testing, focus and actual rendered feedback; a ViewModel-only invocation omits these. Add OS/UI Automation for native dialogs, IME composition, narrator/accessibility, titlebar, high contrast and 100/150/200% DPI. `PostMessage` is not equivalent to real input; `PrintWindow` can return black GPU surfaces. Detect blank captures and use desktop/video capture where necessary.
 
+## Test the real client area and the actual build
+
+Record monitor work area excluding taskbar, OS scale, outer window bounds and measured client area in logical and physical units. Native borders and rounding can change the minimum client area. Test common size, actual OS minimum, design minimum and a constrained work area separately; synthetic harness overrides cannot establish OS behavior. Drag both ways across each responsive breakpoint, then between fractional-DPI monitors (for example 125% and 175%), maximize/restore, and check selection, drafts, focus and anchors. Shrinking a window is not a DPI or phone test.
+
+Use the longest identity and most crowded result/error state in both supported languages. Assert primary-button center hit testing, last-item scroll reachability, popup bounds, input/Tab focus and ability to continue after dismissal, then inspect captures. Do not pass by shrinking all text or hiding overflow. After a language/window-tree rebuild, explicitly check retained queue, selection, draft and output context; active operations cannot silently attach to a new view's context.
+
+Record the launched executable, revision/hash, dependency paths and launch method. Run packaged startup as shipped, not only `dotnet app.dll` or a test factory: bootstrap, native PDF/OCR components, resource loading and caches can differ. When outputs disagree, replay the same offline source in both launch paths and locate the stage before changing thresholds. Verify source identity, content and order independently; equal page counts or an attractive preview do not establish correct output.
+
+For upgrade checks, retain a separate old installation and isolated user-data snapshot before installing the candidate. Exercise upgrade, first launch, settings/data compatibility and the documented rollback without overwriting the only recoverable copy. A local build does not authorize an upload or release; record those delivery boundaries separately.
+
 ## Record motion and inspect derivatives
 
 Record a short test-only window/region with approved tooling. With ffmpeg installed, a full-desktop example is `ffmpeg -f gdigrab -framerate 30 -i desktop -t 3 recording.mp4`; it captures everything visible, so use an isolated desktop or a scoped region and avoid private windows. Then run:

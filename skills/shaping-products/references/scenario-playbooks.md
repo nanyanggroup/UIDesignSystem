@@ -2,6 +2,13 @@
 
 Read only the matching archetype. These are starting contracts, not compulsory screen templates. Keep the approved project layout; combine playbooks only when the task crosses domains. Define the dataset, context, primary action and independent acceptance result before choosing effects.
 
+## Commercial consumer and professional desktop: keep the object recognizable
+
+- Define acquisition/onboarding, repeated work and completion separately. Give a first-time user one useful next action and a truthful result preview. Once data exists, let the work object take the space; do not keep a giant onboarding form, empty table headers or decorative zero tiles above it.
+- Preserve the approved visual anchors, platform conventions and one useful signature rather than rebuilding a familiar layout to look new. Brand, light, elevation and a rare completion moment can support recognition; a glass card, gradient or mascot is optional. Keep comparison-critical text stationary and make illustrative affordances real keyboard/pointer actions.
+- Keep primary actions reachable in dense result/error states, including minimum client area and large text. Drafts survive dismiss/back according to the contract; clearing data is distinct from unchecking it. Confirmation, payment and subscription flows disclose cost, consequence and recovery without fake urgency or fabricated success.
+- Acceptance: first launch → add/import → dismiss and reopen → choose options → run → inspect a mixed result → retry only safe work. Check the exact object, retained draft, result location and durable artifact. Inspect empty, no-match, unconfigured, zero-selection and all-options-off separately where reachable; do not impose every state on a simple single-object tool.
+
 ## BI and data dashboards: make comparisons trustworthy
 
 - Choose a chart for the question: line for time, sorted bars for categorical comparison, scatter for relationships, a table for exact lookup. Keep comparable axes/units consistent and bar baselines honest; label any nonzero line-chart baseline. Do not add a donut, gauge, 3D extrusion or dual axis simply to fill a card grid.

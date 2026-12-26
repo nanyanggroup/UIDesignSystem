@@ -21,6 +21,8 @@ Start with the existing host engine. This condenses the supplied effect-catalog 
 
 ## Six stack choices prevent thirteen-library bloat
 
+Within the standard React UI choice, [Animate UI](../integrations/animate-ui.md) can supply animated Radix/Base UI/React Aria primitives while retaining the project's styled components. It uses Motion underneath, so it is not a competing low-level engine or a native-platform replacement. Select it only after checking React/peer versions, composed accessibility and its MIT plus Commons Clause terms.
+
 | Need | Select | Keep out / measure |
 | --- | --- | --- |
 | Standard UI layout and micro-interactions (the “85%” default) | Native CSS; existing Motion on Web when needed; SwiftUI, Compose, Avalonia or WPF animation on native hosts | “85%” is a selection heuristic, not measured coverage. Do not mix Shifty, TweenJS, Ola, Anime and Motion to tween the same UI. Keep an existing working engine; select by host and ownership, not a showcase. |

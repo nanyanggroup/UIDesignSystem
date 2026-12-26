@@ -7,6 +7,8 @@ description: "Removes generic AI UI clutter and clarifies task, status, and reco
 
 Read the actual task and state contract. Separate a hierarchy problem from a wording problem: a paragraph cannot rescue an ambiguous layout.
 
+For Chinese C-end/B-end tone, mixed-script values or uncertain result labels, read [Chinese microcopy](references/chinese-microcopy.md). Production paths must contain zero prototype/demo instructions, fake activity or variant controls; retain necessary safety disclosures in actual sandbox environments and legally required copy.
+
 1. Mark every visible line as object identity, action, status, consequence, recovery or optional explanation. Cut repeated headings, invented telemetry, slogans, decorative tags and explanations of obvious controls. Keep legally required and task-critical content.
 2. Give actions concrete verbs and objects. Errors say what happened, what was retained and the next safe action. A disabled action explains the unmet prerequisite nearby. Do not call a queued/submitted task complete.
 3. Distinguish empty/no match/unconfigured/no selection/all options off. Show the next useful action for each; do not repeat five large help cards above an empty list.

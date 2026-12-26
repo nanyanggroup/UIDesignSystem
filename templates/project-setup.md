@@ -4,6 +4,7 @@ Installation adds skills and reference assets; it does **not** modify applicatio
 
 1. Read the project's real framework, package/solution files, launch scripts, existing instructions and test fixtures. Preserve them. Fill in launch, targeted test, build/typecheck and fixture-reset commands in the project's AGENTS.md.
 2. Record user/task/platform, supported widths/DPI/devices and data safety boundary in PRODUCT.md. Record approved structure, tokens, component ownership and taste reasons in DESIGN.md. Use existing equivalents if already present; do not create competing context files.
+   If no visual direction exists, use [reference-study.md](reference-study.md) to extract measured rules from shipped products and apply them to an original component. An approved design needs no new research round.
 3. Merge the short [AGENTS template](AGENTS.md) once. With Claude Code, add a pointer from the existing CLAUDE.md to AGENTS.md if that host does not load it; `--host claude` installs only the skill location, not agent configuration.
 4. Start with one acceptance slice using [acceptance.md](acceptance.md). Choose the platform recipe from [verification](../verification/README.md). Replace example IDs/locators and seed data with real product contracts. Keep output/session artifacts ignored and sanitized.
 5. Reload the agent's skill configuration and explicitly invoke `shaping-products` for the first real task. Check the host lists the six installed skills. This is the human/agent activation step, not something a file copy proves.

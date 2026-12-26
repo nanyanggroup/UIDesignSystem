@@ -5,7 +5,7 @@ description: "Verifies UI changes through real actions, independent outcome asse
 
 # Prove the reachable task in the final host
 
-Before editing, write the expected outcome independently of implementation. Choose a case that a plausible wrong implementation would fail. Use `.ai-design/templates/acceptance.md` when installed; read [evidence rules](references/evidence.md).
+Before editing, write the expected outcome independently of implementation, including must-include, must-exclude and unresolved business facts. Choose a case that a plausible wrong implementation would fail. Use `.ai-design/templates/acceptance.md` when installed; read [evidence rules](references/evidence.md). Keep first-attempt results separate from retries and source/demo checks separate from the packaged product.
 
 1. Reproduce the failing scenario on unchanged code where practical. Record the revision, fixture, runtime, viewport/DPI and result. Use isolated test data and output directories.
 2. Implement one coherent change. Run the same scenario through real controls. Assert affected data and dependent feedback, not only a screenshot or ViewModel command.

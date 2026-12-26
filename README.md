@@ -29,13 +29,26 @@ Installation does not configure MCP, install platform test dependencies or prove
 | Task | Skill | Output / gate |
 | --- | --- | --- |
 | Define user task, flow, identity, async/batch behavior | [shaping-products](skills/shaping-products/SKILL.md) | Small product/state contract and independent acceptance cases |
-| Explore taste, canvas and alternatives | [exploring-design-directions](skills/exploring-design-directions/SKILL.md) | One direction by default; selected candidate and explicit handoff |
+| Find from-zero inspiration, extract taste and compare directions | [exploring-design-directions](skills/exploring-design-directions/SKILL.md) | Reference → Measured Rules → Novel Application; one direction by default |
 | Build components, tokens and platform UI | [building-interface-systems](skills/building-interface-systems/SKILL.md) | Reused semantic system, accessible states and real-host layout |
 | Implement motion, gestures and performance | [crafting-interface-motion](skills/crafting-interface-motion/SKILL.md) | Interruptible transitions and measured expensive paths |
 | Remove redundant copy and visual noise | [refining-interface-copy](skills/refining-interface-copy/SKILL.md) | Clear actions, consequences and recovery without repeated scaffolding |
 | Verify an actual edit | [verifying-product-interfaces](skills/verifying-product-interfaces/SKILL.md) | Real controls, assertions/readback, inspected captures and rerun |
 
 Each entrypoint is short and loads focused references only when relevant. Project facts and approved design tokens stay authoritative. Consumer personality does not require decorative glass, and workbench density does not excuse unreadable text or inaccessible controls.
+
+## Six pillars have an actionable home
+
+| Pillar | Operational resource | Acceptance boundary |
+| --- | --- | --- |
+| 设计 / Design | [Consumer, BI, 中台, 客服 and H5/App playbooks](skills/shaping-products/references/scenario-playbooks.md) | Task, context, commercial consequence and cross-area behavior before decoration |
+| 灵感 / Inspiration | [Curated shipped references and taste extraction](skills/exploring-design-directions/references/taste-extraction.md), [study template](templates/reference-study.md) | Measured facts versus inferred rules; apply to an original component absent from the source |
+| UI | [Visual craft](skills/building-interface-systems/references/visual-craft.md), [token adherence](skills/building-interface-systems/references/token-adherence.md) | Geometry, elevation, Chinese/Latin type and accessible states in the real container |
+| UX | [State and chain-reaction contracts](skills/shaping-products/references/state-contracts.md), [Chinese microcopy](skills/refining-interface-copy/references/chinese-microcopy.md) | Five distinct empty/boundary states, exact batch counts, safe retry, no prototype-copy leakage |
+| 动效 / Motion | [Stack selector](cheatsheets/motion-patterns.md), [spatial continuity](skills/crafting-interface-motion/references/spatial-continuity.md), [Animate UI](integrations/animate-ui.md) | One property owner, interruption, live reduced motion and measured host costs |
+| 验收 / Verification | [Real-host recipes](verification/README.md), [acceptance slice](templates/acceptance.md) | Independent business inclusion/exclusion; assertions, personal inspection and unrun boundaries recorded separately |
+
+The 2026-12-26 hardening incorporates a read-only comparison with AichaFolio's active skills and engineering docs. Its reusable lessons cover client-area/DPI limits, user-controlled queue following, uncertain-write reconciliation, output-content checks and packaged-build identity. No AichaFolio file was edited and no domain-specific operation was imported. Animate UI is optional: its v2 packages differ from old registry tutorials, and its **MIT plus Commons Clause** license is not plain MIT.
 
 Use the [motion-pattern lookup](cheatsheets/motion-patterns.md) for twelve product effects, six stack choices and production restraint rules. Load [spatial continuity](skills/crafting-interface-motion/references/spatial-continuity.md) for shared-element/container navigation, the matching [scenario playbook](skills/shaping-products/references/scenario-playbooks.md) for BI/中台/客服/mobile tasks, and [token adherence](skills/building-interface-systems/references/token-adherence.md) for theme handoffs or style drift. Installation includes these resources automatically; the motion entrypoint names both source and installed lookup paths because the two directory layouts differ.
 
@@ -48,16 +61,16 @@ For the first AichaNexus task, inspect its actual framework rather than assuming
 ```text
 skills/
   shaping-products/                 SKILL.md + state contracts + scenario playbooks
-  exploring-design-directions/      SKILL.md + references/canvas-handoff.md
-  building-interface-systems/       SKILL.md + platform/token references + contrast CLI
+  exploring-design-directions/      SKILL.md + taste extraction + canvas handoff
+  building-interface-systems/       SKILL.md + visual/platform/token craft + contrast CLI
   crafting-interface-motion/        SKILL.md + interruption/performance + spatial continuity
-  refining-interface-copy/          SKILL.md
+  refining-interface-copy/          SKILL.md + Chinese C-end/B-end microcopy
   verifying-product-interfaces/     SKILL.md + references/evidence.md
 scripts/                            install.mjs, validate.mjs
 tests/                              distribution/installer regression tests
-templates/                          AGENTS.md, project-setup.md, acceptance.md
+templates/                          AGENTS.md, project-setup.md, acceptance.md, reference-study.md
 cheatsheets/                        ui.md, performance.md, motion-patterns.md
-integrations/                       ecosystem guide, live Dinggao probe
+integrations/                       ecosystem + Animate UI guides, live Dinggao probe
 verification/
   web/                              locked Playwright fixture and adapter
   desktop/                          WPF harness, Avalonia recipe, ffmpeg helper
@@ -68,7 +81,7 @@ design/                             untouched optimized and old local skill tree
 case-studies/, prompts/, prototypes/ historical material, excluded from install
 ```
 
-The original three numbered docs also remain as historical research. [Preservation and history](archive/README.md) explains their status; they are not another policy layer. The [system audit](docs/system-audit.md) records weak spots, and the [source comparison](docs/source-comparison.md) explains adoption/rejection decisions for all five inputs. The [integration guide](integrations/README.md) divides work among our skills, oil-ui, baoyu/Open Artifacts, Emil, Dinggao, extract-taste and Impeccable.
+The original three numbered docs also remain as historical research. [Preservation and history](archive/README.md) explains their status; they are not another policy layer. The [system audit](docs/system-audit.md) records weak spots, and the [source comparison](docs/source-comparison.md) explains the foundational inputs, motion ecosystem, AichaFolio delta and Animate UI decisions. The [integration guide](integrations/README.md) divides optional tools by responsibility instead of installing competing policies.
 
 ## Run checks before distribution
 
@@ -83,6 +96,6 @@ node integrations/probe-dinggao.mjs
 
 Choose a new WPF evidence directory on every run. Web defaults to installed Microsoft Edge; its package has a lockfile. WPF requires Windows, .NET 8 WindowsDesktop and an interactive session. ffmpeg and Maestro are optional platform tools, not hidden installer side effects. [Verification results](docs/verification-results.md) distinguish executed fixture checks from unrun Avalonia, native-mobile and consuming-product tests.
 
-`check` verifies strict UTF-8/nonempty text, JSON/JS syntax, current-file whitespace, canonical skill contracts, internal relative links/anchors and all 35 original SHA-256 hashes. Tests include negative controls for invalid encoding, missing links, unsafe installer destinations, collisions and changed project files. Read a screenshot after taking it; no script can automatically certify visual judgment.
+`check` verifies strict UTF-8/nonempty text, JSON/JS syntax, current-file whitespace, six complete skill/resource trees, bounded entrypoint frontmatter/triggers, internal relative links/anchors and all 35 original SHA-256 hashes plus the unchanged manifest. The canonical frontmatter intentionally permits only name and quoted description; it does not claim to parse arbitrary YAML or evaluate trigger relevance. Tests byte-compare both Agents and Claude copy installations in fresh temporary Git projects and reject missing recipes, malformed skills, changed originals, unsafe destinations and collisions. Read a screenshot after taking it; no script can automatically certify visual judgment.
 
 This repository is private/unpublished source material, not an npm package release. No upstream mixed-license prompt corpus, paid source, credentials, telemetry or background updater is bundled. Review original/upstream licensing before redistributing material; provenance is documented rather than replaced by a blanket license assertion.

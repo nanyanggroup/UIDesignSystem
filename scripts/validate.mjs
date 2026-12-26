@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 
-export function validate(root, { preservation = true } = {}) {
+export function validate(root, { preservation = true, distribution = preservation } = {}) {
   const errors = [];
   const files = [];
   function walk(dir) {
@@ -35,9 +35,17 @@ export function validate(root, { preservation = true } = {}) {
       // Historical source bytes are immutable; formatting applies to current files.
       if (!/^(design|archive)[\\/]/.test(rel) && /[\t ]+\r?$/m.test(text)) errors.push(`Trailing whitespace: ${rel}`);
       if (/skills[\\/][^\\/]+[\\/]SKILL\.md$/.test(file) && !/^(design|archive)[\\/]/.test(rel)) {
-        const name = text.match(/^name: ([a-z0-9]+(?:-[a-z0-9]+)*)$/m)?.[1];
-        if (!text.startsWith('---\n') || name !== path.basename(path.dirname(file)) || name.length > 64) errors.push(`Skill name/frontmatter: ${rel}`);
-        if (!/^description: "[^\n]+"$/m.test(text) || text.split('\n').length > 160) errors.push(`Skill description/size: ${rel}`);
+        // Canonical entrypoints deliberately use this small YAML subset, with no executable MCP config.
+        const normalized = text.replace(/\r\n/g, '\n');
+        const header = normalized.match(/^---\nname: ([a-z0-9]+(?:-[a-z0-9]+)*)\ndescription: ("[^\n]+")\n---\n/);
+        if (!header || header[1] !== path.basename(path.dirname(file)) || header[1].length > 64) {
+          errors.push(`Skill name/frontmatter: ${rel}`);
+        } else {
+          let description;
+          try { description = JSON.parse(header[2]); } catch { /* Invalid quoting is rejected below. */ }
+          if (!description?.trim() || description.length > 1024 || !/\bUse (?:for|when|after)\b/.test(description)) errors.push(`Skill description/trigger: ${rel}`);
+        }
+        if (normalized.split('\n').length > 160 || normalized.length > 12000) errors.push(`Skill entrypoint budget: ${rel}`);
       }
     } catch (error) { errors.push(`UTF-8/JSON: ${rel}: ${error.message}`); }
   }
@@ -72,12 +80,45 @@ export function validate(root, { preservation = true } = {}) {
       }
     }
   }
+  if (distribution) {
+    const skills = ['shaping-products', 'exploring-design-directions', 'building-interface-systems', 'crafting-interface-motion', 'refining-interface-copy', 'verifying-product-interfaces'];
+    const skillRoot = ['skills', '.agents/skills', '.claude/skills'].map(p => path.join(root, p)).find(p => fs.existsSync(p));
+    const resources = fs.existsSync(path.join(root, 'skills')) ? root : path.join(root, '.ai-design');
+    const actual = skillRoot ? fs.readdirSync(skillRoot).sort() : [];
+    if (JSON.stringify(actual) !== JSON.stringify([...skills].sort())) errors.push('Distribution requires exactly six canonical skills');
+    const required = [
+      ...skills.map(name => path.join(skillRoot || root, name, 'SKILL.md')),
+      ...[
+        'shaping-products/references/state-contracts.md', 'shaping-products/references/scenario-playbooks.md',
+        'exploring-design-directions/references/taste-extraction.md',
+        'building-interface-systems/references/visual-craft.md', 'building-interface-systems/references/token-adherence.md',
+        'crafting-interface-motion/references/interruption-performance.md', 'crafting-interface-motion/references/spatial-continuity.md',
+        'refining-interface-copy/references/chinese-microcopy.md', 'verifying-product-interfaces/references/evidence.md'
+      ].map(p => path.join(skillRoot || root, p)),
+      ...[
+        'templates/acceptance.md', 'templates/reference-study.md', 'integrations/animate-ui.md', 'cheatsheets/motion-patterns.md',
+        'verification/web/contracts.spec.mjs', 'verification/web/package-lock.json', 'verification/web/playwright.config.mjs',
+        'verification/desktop/README.md', 'verification/desktop/wpf/Harness.csproj', 'verification/desktop/wpf/Program.cs',
+        'verification/desktop/make-evidence.ps1', 'verification/mobile/README.md', 'verification/mobile/smoke.yaml'
+      ].map(p => path.join(resources, p))
+    ];
+    for (const file of required) if (!fs.existsSync(file) || !fs.statSync(file).isFile()) errors.push(`Missing distribution resource: ${path.relative(root, file)}`);
+  }
   if (preservation) {
     const manifest = path.join(root, 'archive', 'originals.sha256.json');
     if (!fs.existsSync(manifest)) errors.push('Missing preservation manifest');
-    else for (const item of JSON.parse(fs.readFileSync(manifest, 'utf8'))) {
-      const file = path.join(root, item.preservedAt);
-      if (!fs.existsSync(file) || createHash('sha256').update(fs.readFileSync(file)).digest('hex') !== item.sha256) errors.push(`Original changed/lost: ${item.original}`);
+    else {
+      const bytes = fs.readFileSync(manifest);
+      if (createHash('sha256').update(bytes).digest('hex') !== 'bec3caf6bd0f0aefda5a010765c7c57e1b1f40f58ba364e7a403335b93e7ecb7') errors.push('Preservation manifest changed');
+      try {
+        const entries = JSON.parse(bytes);
+        if (!Array.isArray(entries) || entries.length !== 35 || new Set(entries.map(item => item.preservedAt)).size !== 35) throw new Error('Expected 35 unique originals');
+        for (const item of entries) {
+          const file = path.resolve(root, item.preservedAt);
+          const relative = path.relative(root, file);
+          if (relative.startsWith('..') || path.isAbsolute(relative) || !fs.existsSync(file) || createHash('sha256').update(fs.readFileSync(file)).digest('hex') !== item.sha256) errors.push(`Original changed/lost: ${item.original}`);
+        }
+      } catch (error) { errors.push(`Invalid preservation manifest: ${error.message}`); }
     }
   }
   return { files: files.length, links, errors };

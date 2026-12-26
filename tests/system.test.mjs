@@ -5,6 +5,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { validate } from '../scripts/validate.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -34,7 +35,7 @@ test('copy is dry-run safe, self-contained, idempotent and preserves unrelated f
   assert.ok(fs.existsSync(path.join(dir, '.ai-design/verification/web/contracts.spec.mjs')));
   assert.ok(!fs.existsSync(path.join(dir, '.ai-design/verification/web/node_modules')));
   assert.ok(!fs.existsSync(path.join(dir, '.ai-design/verification/desktop/wpf/bin')));
-  assert.deepEqual(validate(dir, { preservation: false }).errors, []);
+  assert.deepEqual(validate(dir, { preservation: false, distribution: true }).errors, []);
   assert.equal(install('--target', dir, '--agents').status, 0);
   assert.equal(fs.readFileSync(path.join(dir, 'user.txt'), 'utf8'), 'keep');
 });
@@ -115,4 +116,82 @@ test('contrast CLI returns real threshold and argument outcomes', () => {
 test('every original is preserved and distribution links and syntax resolve', () => {
   const result = validate(root);
   assert.deepEqual(result.errors, []);
+});
+
+test('both copy hosts install every pillar and platform recipe into a fresh Git project', t => {
+  const excluded = new Set(['node_modules', 'bin', 'obj', 'test-results', 'playwright-report']);
+  function compare(source, destination) {
+    for (const entry of fs.readdirSync(source, { withFileTypes: true })) {
+      if (excluded.has(entry.name)) { assert.ok(!fs.existsSync(path.join(destination, entry.name))); continue; }
+      const from = path.join(source, entry.name);
+      const to = path.join(destination, entry.name);
+      if (entry.isDirectory()) compare(from, to);
+      else assert.deepEqual(fs.readFileSync(to), fs.readFileSync(from), to);
+    }
+  }
+  for (const host of ['agents', 'claude']) {
+    const dir = project(t);
+    assert.equal(spawnSync('git', ['init', '--quiet', dir]).status, 0);
+    const result = install('--target', dir, '--host', host, '--agents');
+    assert.equal(result.status, 0, result.stderr);
+    compare(path.join(root, 'skills'), path.join(dir, `.${host}/skills`));
+    for (const folder of ['cheatsheets', 'integrations', 'templates', 'verification']) compare(path.join(root, folder), path.join(dir, '.ai-design', folder));
+    assert.deepEqual(validate(dir, { preservation: false, distribution: true }).errors, []);
+    // A removed entrypoint and a deleted but unlinked recipe must both fail.
+    fs.rmSync(path.join(dir, `.${host}/skills/refining-interface-copy`), { recursive: true });
+    fs.rmSync(path.join(dir, '.ai-design/verification/mobile/smoke.yaml'));
+    const errors = validate(dir, { preservation: false, distribution: true }).errors.join('\n');
+    assert.match(errors, /exactly six/);
+    assert.match(errors, /Missing distribution resource: .*smoke.yaml/);
+  }
+});
+
+test('skill frontmatter, trigger and context budgets reject near-valid regressions', t => {
+  const dir = project(t);
+  const folder = path.join(dir, 'skills/testing-contracts');
+  fs.mkdirSync(folder, { recursive: true });
+  const file = path.join(folder, 'SKILL.md');
+  const valid = '---\nname: testing-contracts\ndescription: "Tests contracts. Use when checking skills."\n---\n\n# Check contracts\n';
+  for (const content of [valid, valid.replaceAll('\n', '\r\n'), valid.replace('Use when', 'Use after')]) {
+    fs.writeFileSync(file, content);
+    assert.deepEqual(validate(dir, { preservation: false }).errors, []);
+  }
+  for (const [content, expected] of [
+    [valid.replace('name: testing-contracts\n', ''), /name\/frontmatter/],
+    [valid.replace('testing-contracts', 'testing--contracts'), /name\/frontmatter/],
+    [valid.replace('\n---\n\n#', '\n\n#'), /name\/frontmatter/],
+    [valid.replace('Tests contracts. Use when checking skills.', 'Tests contracts.'), /description\/trigger/],
+    [valid.replace('Tests contracts. Use when checking skills.', `Use when ${'x'.repeat(1024)}`), /description\/trigger/],
+    [valid.replace('Tests contracts.', 'Tests "unescaped" contracts.'), /description\/trigger/],
+    [valid.replace('\n---\n\n#', '\nmcpServers: {}\n---\n\n#'), /name\/frontmatter/],
+    [valid + '\n'.repeat(161), /entrypoint budget/],
+    [valid + 'x'.repeat(12000), /entrypoint budget/]
+  ]) {
+    fs.writeFileSync(file, content);
+    assert.match(validate(dir, { preservation: false }).errors.join('\n'), expected);
+  }
+});
+
+test('preservation cannot pass by dropping manifest entries or altering original bytes', t => {
+  const dir = project(t);
+  const source = fs.readFileSync(path.join(root, 'archive/originals.sha256.json'));
+  assert.equal(createHash('sha256').update(source).digest('hex'), 'bec3caf6bd0f0aefda5a010765c7c57e1b1f40f58ba364e7a403335b93e7ecb7');
+  const entries = JSON.parse(source);
+  assert.equal(entries.length, 35);
+  fs.mkdirSync(path.join(dir, 'archive'));
+  const manifest = path.join(dir, 'archive/originals.sha256.json');
+  fs.writeFileSync(manifest, '[]\n');
+  assert.match(validate(dir, { distribution: false }).errors.join('\n'), /Preservation manifest changed/);
+  fs.writeFileSync(manifest, source);
+  for (const entry of entries) {
+    const file = path.join(dir, entry.preservedAt);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.copyFileSync(path.join(root, entry.preservedAt), file);
+  }
+  // The preserved research doc links to the current policy, outside the preservation set.
+  fs.mkdirSync(path.join(dir, 'templates'), { recursive: true });
+  fs.copyFileSync(path.join(root, 'templates/AGENTS.md'), path.join(dir, 'templates/AGENTS.md'));
+  assert.deepEqual(validate(dir, { distribution: false }).errors, []);
+  fs.appendFileSync(path.join(dir, entries[0].preservedAt), '\nChanged\n');
+  assert.match(validate(dir, { distribution: false }).errors.join('\n'), /Original changed\/lost/);
 });

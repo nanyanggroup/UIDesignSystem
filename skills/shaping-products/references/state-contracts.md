@@ -7,6 +7,14 @@
 - Bulk actions name their scope: selected visible rows, selected across pages, or every result. Show hidden selections and permission exclusions before writing.
 - No data, no match, no selection, missing configuration and every option off need different actions. Do not use one reassuring success illustration for all five.
 
+## Cross-area chain reaction has one business owner
+
+Write trigger → business fact → dependent regions → retained/recoverable state. Removing one export option may remove a worksheet but must keep a shared attachment manifest required by another option. A button's color change alone does not establish that the result preview, count and execution scope agree. Derive these regions from one plan/state; do not synchronize duplicated booleans or animate unrelated regions for spectacle.
+
+Keep query identity, viewed item, selection, execution order, display sort and output order separate. Reordering a document's first page must not change its business identity or history key. Preview, displayed directory and final output should consume the same approved plan; independently assert that plan against the task, since shared code can be consistently wrong.
+
+When batch settings can be overridden, state the precedence (for example one row > checked rows > whole batch) and show the effective rule on each row. Say whether applying a setting affects this batch or becomes the saved default, and which overrides it clears. If automatic matching is ambiguous, mark only that row as needing a decision and let the others continue; recheck the match at execution and stop that row if it changed. Finishing one task must not open or start another, such as printing after an archive.
+
 ## Async and partial work
 
 Use explicit phases, not independent booleans that allow `busy && complete`. Late callbacks from a cancelled or superseded task cannot change the current task. One operation owns its progress and cancellation token; dependent areas derive feedback from it.
@@ -14,6 +22,12 @@ Use explicit phases, not independent booleans that allow `busy && complete`. Lat
 Four items: two successful (one with a warning), one failed, one not executed. That means **three processed, two successful, one failed, one pending**. The warning is metadata on a result, not a fifth result. Expected counts come from the business contract, not a UI helper under test.
 
 On retry, name exactly which work repeats. Do not replay successful exports, payments or archive writes. Check durable artifacts and persisted state; a green label is not proof of a saved file. For uncertain writes, reconcile by operation ID before offering retry.
+
+Separate requested, accepted, running, stopped, delivered and **outcome unknown**. A timeout or closed client cannot prove the server did nothing; cancellation can stop new work without undoing in-flight writes or required recovery. A preview may call a mutating service or switch shared settings: inspect its actual boundary before labeling it read-only. Retain recovery records, reconcile the original operation and protect against late completion before any replay.
+
+For long queues, real progress drives counts; an activity animation only indicates waiting. Show time since last progress rather than filling percentages from a clock. Pause auto-follow when the user scrolls, selects, types or filters; an explicit “Return to active” resumes it. Preserve object/viewport anchors when work ends. Pausing follow does not cancel work, and scheduler order does not silently become the user's chosen sort.
+
+Share expensive reads only with a full context/identity/version key, bounded memory and an explicit lifetime. Recheck permissions and source identity on reuse; failed/cancelled results cannot become successful cache entries. Keep per-output ordering, exclusions and decisions independent. Compare one item alone with the same item inside an asymmetric mixed batch; they must produce the same allowed content without cross-item leakage. A cache hit is not proof of freshness or ownership.
 
 ## Financial/archive desktop example
 

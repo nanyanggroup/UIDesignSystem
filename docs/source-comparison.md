@@ -1,4 +1,41 @@
-# Five inputs contribute different strengths
+# Source contributions stay separate from product authority
+
+## Current hardening: AichaFolio and Animate UI
+
+Read-only snapshot: **2026-12-26**. The original five-input research and later motion survey below retain their original dates. This pass adds current local engineering evidence and Animate UI without rewriting preserved originals or importing upstream code.
+
+### AichaFolio contributes acceptance methods, not another design tree
+
+Compared `D:\Projects\AichaFolio` read-only, including AGENTS.md/CLAUDE.md/MEMORY.md, its active `.agents/skills/` and updated design, cross-machine acceptance, audit handoff, release/testing, maintenance and recovery docs. Active skills were `designing-product-interfaces`, `diagnosing-kingdee` and `releasing-aicha-folio`; no active root `skills/` or `.claude/skills/` was found. Historical copies in ignored scratch trees were not treated as current guidance. The source worktree contains pre-existing uncommitted changes; the comparison includes current working docs as well as committed documentation.
+
+The design skill has **12 files: 10 byte-identical** to this system's preserved optimized tree. Only `SKILL.md` and `reference/verification.md` differ. The entrypoint adds project-specific document routing/read-only boundaries; verification adds work-area/client-size/DPI checks and long-result/hit/scroll acceptance. None warrants overwriting the 35 preserved originals.
+
+Reusable changes were independently summarized into canonical references:
+
+- Record monitor work area, outer versus client bounds, actual OS/design minimums, fractional-DPI transitions, longest error rows, button-center hit tests and final-item reachability. Check language/window rebuild retains context.
+- Pause queue following when the user scrolls/selects/types/filters; resume explicitly. Keep query identity, display sort, execution order and output order separate.
+- State override precedence for batch settings, separate this-batch choices from saved defaults, and hold only the ambiguous row while the rest continue.
+- Treat unknown writes as reconciliation work, not automatic retry. Inspect preview boundaries because some previews mutate shared state. Preserve operation identity through cancellation and late callbacks.
+- Establish must-include, must-exclude and unresolved business rules independently. Historical PDFs, tests and code may agree and still be wrong. Check source identity/range → expected position → actual output content, including exclusions and final pages/rows.
+- Record executable path/hash, launch method, service/dependency versions and packaged startup. Keep first-attempt failures and retry timings separate; a displayed version or a later success cannot erase the original result.
+- Bound shared caches by context/identity/version and lifetime, recheck permissions and compare each output alone versus a mixed batch. Shared reads cannot leak one output's ordering or exclusions into another.
+- Keep source builds, packaged installs, external services and physical printing as separate claims. Preserve an old installation for upgrade/rollback tests; build/upload/release approvals remain distinct.
+
+No project identifiers, production access, account rules, private infrastructure or Kingdee/release automation were copied. AichaFolio was not built, tested or modified in this audit. The current system's six skills own the reusable process; the consuming project's domain docs remain authoritative.
+
+### Animate UI v2 packages primitives and retains selective registry distribution
+
+Inspected the live homepage, `llms.txt`, installation, MCP, accessibility and React docs, plus [source revision 43ac1f4](https://github.com/imskyleen/animate-ui/commit/43ac1f4d356eb0c2fd162a45d0b4e735a948a5fb). Source/npm metadata matched React package **2.5.2** and CLI **2.4.0**. Representative package exports, migration transforms, provider/media handling, control wrappers, icons/effects and reduced-motion tests were read; no upstream suite or migration was executed.
+
+The current architecture separates animated headless Radix/Base UI/React Aria primitives from styled application components, icon files and own effects. React 19 and Motion 14/15 peers apply; Headless UI is v1, not the inspected v2 adapter set. Preserve existing Tailwind/shadcn styling and headless semantic ownership rather than importing another mandatory visual theme. The CLI's import/class migration reads `components.json` and tsconfig aliases, distinguishes Tailwind 3/4 centering, and should begin with one reviewed dry-run.
+
+HTTP registry retrieval returned **200** for `icons-lucide-bell.json` and `buttons-liquid.json`, but **404** for legacy `radix-dialog.json`. MCP docs configure **shadcn MCP**, not a bespoke Animate UI HTTP endpoint. The [integration guide](../integrations/animate-ui.md) owns exact commands, namespace, compatibility and installation cautions; no MCP handshake/client setup was claimed.
+
+The provider defaults to the user preference, responds to media changes and preserves enclosing forced reduction. That mechanism plus upstream accessibility claims does not certify our composed component. Host tests still need focus/closed-content, rapid interruption, touch/keyboard and live reduced-motion cases. Motion remains the general engine; Animate UI is an optional React animated-control layer; affectUI covers selected AI-run presentation. Native WPF/Avalonia/iOS/Android keep native controls and real-host verification; Electron's Web components still need packaged Electron tests.
+
+The actual license is **MIT plus Commons Clause**, restricting sale/redistribution of original components themselves, alone or bundled, while allowing application use under its terms. No separate authenticated Animate UI Pro source tier was found in inspected current docs; future catalog/tier changes remain possible. Do not conflate it with Motion+ or affectUI Pro. No upstream code was vendored.
+
+## Foundational comparison
 
 Research snapshot: **2026-12-16**. Local files and live HTTP/JSON-RPC were inspected on Windows. External Git sources were cloned into ignored research storage and read there; no upstream prompt collection or paid component source is vendored. Revisions below identify the inspected source, not a recommendation to track mutable `main` in a team installation.
 

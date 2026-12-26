@@ -11,6 +11,8 @@ For each open/close, expand, tab swap or drag:
 
 Use a controlled clock/animation time where available to hit boundaries. Real-time waits alone are nondeterministic; also record a normal-speed attempt to judge feel. State tests and motion inspection answer different questions.
 
+When a component wraps animated/headless primitives, keep their focus scope, ARIA relationships and disabled behavior intact. Assert that exiting content becomes unfocusable, Escape returns focus without click-through, and a live reduced-motion change cancels travel without waiting for a missing completion callback. Exercise touch/keyboard without hover and stop hidden icon/background loops. Upstream accessibility claims do not establish these properties in your composed host.
+
 ## Measure the expensive path
 
 60 Hz provides 16.7ms per frame; 120 Hz provides 8.3ms for the entire pipeline. Capture a trace on supported hardware under realistic data/CPU load. Separate scripting, style recalculation, layout, paint and composition. Transform/opacity often avoid layout; they are not a guarantee of GPU acceleration or free rendering.
