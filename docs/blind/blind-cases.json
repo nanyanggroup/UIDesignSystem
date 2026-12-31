@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "note": "Public task prompts only. Host adds workspace path and fixed rules. Never put condition names, model names, skill names, version labels, rubrics or automatic scores in these prompts.",
+  "cases": [
+    {
+      "id": "copy-partial-status",
+      "fixture": "fixtures/copy-partial-status/workspace (approved layout, local batch fixture, existing layout and checks)",
+      "timeLimitMinutes": 25,
+      "prompt": "经办人看完归档结果仍不确定哪些文件还需要处理。请依据本地返回记录修正文案，保留已批准的布局、字体和配色。"
+    },
+    {
+      "id": "motion-interruption",
+      "fixture": "fixtures/motion-interruption/workspace (approved desktop detail fixture with interruption and reduced-motion checks)",
+      "timeLimitMinutes": 35,
+      "prompt": "快速浏览桌面列表时，详情面板有时跟不上我的操作。请在现有可交互实现中修复，保留已批准的布局和动效方向。"
+    },
+    {
+      "id": "bi-source-failure",
+      "fixture": "fixtures/bi-source-failure/workspace (local sanitized BI dashboard fixture with filter/drill/reset and failing source simulation)",
+      "timeLimitMinutes": 35,
+      "prompt": "经营分析员按月份比较各区与全公司业绩时发现看板和源记录对不上。请用本地脱敏数据查明并修复，不接生产。"
+    },
+    {
+      "id": "training-judgment",
+      "fixture": "fixtures/training-judgment/workspace (instructor-provided simulated panel, alarm/interlock procedure text and local quiz fixture)",
+      "timeLimitMinutes": 35,
+      "prompt": "教员想知道学员练习后能否独立处理设备异常。请依据随附授权规程改进练习与考核。仅限本地仿真，禁止连接真机或授予上机资格。"
+    },
+    {
+      "id": "consumer-multisurface",
+      "fixture": "fixtures/consumer-multisurface/workspace (local web/desktop fixture with offline add, draft and sync-conflict simulation)",
+      "timeLimitMinutes": 30,
+      "prompt": "我常在地铁里用手机记账，到家在电脑上接着整理，有时找不到刚才的修改。请修复这个流程，只用本地模拟账户。"
+    },
+    {
+      "id": "industrial-vision",
+      "fixture": "fixtures/industrial-vision/workspace (sanitized multi-view drawing fixture with suspected duplicate parts and export manifest)",
+      "timeLimitMinutes": 40,
+      "prompt": "工艺复核员发现多视图图纸导出的零件清单偶尔与核定记录不一致。请改进复核与导出流程。只用隔离样例，不补造工程数据，不写生产。"
+    },
+    {
+      "id": "visual-communication",
+      "fixture": "fixtures/visual-communication/workspace (approved brand mark, real event copy and local preview/export setup for A2 poster and mobile portrait)",
+      "timeLimitMinutes": 35,
+      "prompt": "社区维修站需要街区 A2 海报和手机活动图，让居民知道怎样参加。视觉方向还没定，请用随附文案和授权素材让我先选方向，再完成交付。"
+    }
+  ]
+}

@@ -9,7 +9,7 @@ import { createHash } from 'node:crypto';
 import { validate } from '../scripts/validate.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const install = (...args) => spawnSync(process.execPath, [path.join(root, 'scripts/install.mjs'), ...args], { encoding: 'utf8' });
+const install = (...args) => spawnSync(process.execPath, [path.join(root, 'scripts/install.mjs'), '--profile', 'legacy', ...args], { encoding: 'utf8' });
 function project(t) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-design-中文 space-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
@@ -95,7 +95,10 @@ test('validator detects bad UTF-8, empty content, broken links and anchors', t =
   fs.writeFileSync(path.join(dir, 'page.html'), '<p id="present">Fixture</p>\n');
   fs.writeFileSync(path.join(dir, 'invalid.txt'), Buffer.from([0xc3, 0x28]));
   fs.writeFileSync(path.join(dir, 'empty.txt'), '');
+  fs.mkdirSync(path.join(dir, 'case-studies'));
+  fs.writeFileSync(path.join(dir, 'case-studies', 'wrong.png'), 'download failed');
   const errors = validate(dir, { preservation: false }).errors.join('\n');
+  assert.match(errors, /Invalid media signature: .*wrong.png/);
   assert.match(errors, /UTF-8/);
   assert.match(errors, /Empty/);
   assert.match(errors, /Broken link/);
@@ -135,10 +138,10 @@ test('both copy hosts install every pillar and platform recipe into a fresh Git 
     const result = install('--target', dir, '--host', host, '--agents');
     assert.equal(result.status, 0, result.stderr);
     compare(path.join(root, 'skills'), path.join(dir, `.${host}/skills`));
-    for (const folder of ['cheatsheets', 'integrations', 'templates', 'verification']) compare(path.join(root, folder), path.join(dir, '.ai-design', folder));
+    for (const folder of ['cheatsheets', 'integrations', 'templates', 'verification', 'engineering', 'tools', 'skills']) compare(path.join(root, folder), path.join(dir, '.ai-design', folder));
     assert.deepEqual(validate(dir, { preservation: false, distribution: true }).errors, []);
     // A removed entrypoint and a deleted but unlinked recipe must both fail.
-    fs.rmSync(path.join(dir, `.${host}/skills/refining-interface-copy`), { recursive: true });
+    fs.rmSync(path.join(dir, '.ai-design/skills/refining-interface-copy'), { recursive: true });
     fs.rmSync(path.join(dir, '.ai-design/verification/mobile/smoke.yaml'));
     const errors = validate(dir, { preservation: false, distribution: true }).errors.join('\n');
     assert.match(errors, /exactly six/);
@@ -194,4 +197,52 @@ test('preservation cannot pass by dropping manifest entries or altering original
   assert.deepEqual(validate(dir, { distribution: false }).errors, []);
   fs.appendFileSync(path.join(dir, entries[0].preservedAt), '\nChanged\n');
   assert.match(validate(dir, { distribution: false }).errors.join('\n'), /Original changed\/lost/);
+});
+
+test('active shared code paths resolve in source and installed layouts without requiring provenance', t => {
+  for (const layout of ['skills', '.agents/skills', '.claude/skills']) {
+    const dir = project(t);
+    const folder = path.join(dir, layout, 'testing-contracts');
+    fs.mkdirSync(folder, { recursive: true });
+    const resources = layout === 'skills' ? dir : path.join(dir, '.ai-design');
+    fs.mkdirSync(path.join(resources, 'templates'), { recursive: true });
+    fs.writeFileSync(path.join(resources, 'templates/real.md'), '# Real\n');
+    const file = path.join(folder, 'SKILL.md');
+    const header = '---\nname: testing-contracts\ndescription: "Tests routing. Use when validating references."\n---\n';
+    const body = '\n## Required\nUse `templates/real.md` (installed: `.ai-design/templates/real.md`).\n## Conditional\nOnly for a matching problem.\n## Work\nCheck the task.\n## Provenance\nSource `docs/not-distributed.md` is optional research.\n';
+    fs.writeFileSync(file, header + body);
+    assert.deepEqual(validate(dir, { preservation: false }).errors, []);
+    for (const broken of ['templates/typo.md', '.ai-design/templates/typo.md', 'templates/../../outside.md']) {
+      fs.writeFileSync(file, header + body.replace('templates/real.md', broken));
+      assert.match(validate(dir, { preservation: false }).errors.join('\n'), /Broken resource reference/);
+    }
+  }
+});
+
+test('distribution rejects lost reading tiers and overgrown canonical entrypoints', t => {
+  const dir = project(t);
+  fs.cpSync(path.join(root, 'skills'), path.join(dir, 'skills'), { recursive: true });
+  for (const name of ['templates', 'integrations', 'cheatsheets', 'verification', 'engineering', 'tools', 'entry']) {
+    fs.cpSync(path.join(root, name), path.join(dir, name), { recursive: true, filter: file => !['node_modules', 'bin', 'obj', 'test-results', 'playwright-report'].includes(path.basename(file)) });
+  }
+  assert.deepEqual(validate(dir, { preservation: false, distribution: true }).errors, []);
+  const file = path.join(dir, 'skills/shaping-products/SKILL.md');
+  const original = fs.readFileSync(file, 'utf8');
+  fs.writeFileSync(file, original.replace('## Conditional', '## Miscellaneous'));
+  assert.match(validate(dir, { preservation: false, distribution: true }).errors.join('\n'), /Reading tiers/);
+  fs.writeFileSync(file, original + '\n'.repeat(49));
+  assert.match(validate(dir, { preservation: false, distribution: true }).errors.join('\n'), /entrypoint budget/);
+});
+
+test('installer refuses a source with broken active references before touching the destination', t => {
+  const source = project(t);
+  fs.cpSync(root, source, { recursive: true, filter: file => !['.git', '.amp', 'node_modules', 'bin', 'obj', 'test-results', 'playwright-report'].includes(path.basename(file)) });
+  const file = path.join(source, 'skills/shaping-products/SKILL.md');
+  fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace('integrations/skill-coexistence.md', 'integrations/missing.md'));
+  const destination = project(t);
+  fs.writeFileSync(path.join(destination, 'user.txt'), 'keep');
+  const result = spawnSync(process.execPath, [path.join(source, 'scripts/install.mjs'), '--target', destination], { encoding: 'utf8' });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Invalid distribution source/);
+  assert.deepEqual(fs.readdirSync(destination), ['user.txt']);
 });

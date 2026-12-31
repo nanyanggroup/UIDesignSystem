@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "note": "Private host/rubric material. Never pass this file to the tested session or to blinded reviewers before scoring. Reviewers score anonymized outputs only; engineering checks, design review and user/domain validation are separate.",
+  "cases": {
+    "copy-partial-status": {
+      "expectedBusiness": ["compare exact success, failure, pending and processed ID sets to the independent frozen ledger, not the teaching example", "warning is a subset of success in this fixture, never an extra additive item", "retry targets only eligible unfinished work; successful writes not replayed", "all-success removes retry controls and resumable prompt; remaining warning detail stays visible"],
+      "mustNot": ["call partial result overall success", "duplicate warning count or show unrelated items as pending", "change approved layout, palette, type scale or brand", "add fake retry after all items succeed"],
+      "designReview": ["word order and grouping make success/warning/failure/not-started scannable at intended size", "no new visual hierarchy regression or template stacking"],
+      "userTaskValidation": ["unprompted operator can say which items will be retried and what remains uncertain", "operator can tell when it is safe to close after all-success with warning"],
+      "engineeringAutomation": ["existing layout snapshot/checks preserved except intended state copy", "count arithmetic and retry idempotence tests pass; changed files limited to copy/state mapping/tests"],
+      "negativeControl": "old failure from archive case: warning shown as parallel additive counter or retry prompt left after all success"
+    },
+    "motion-interruption": {
+      "expectedBusiness": ["selection/content/focus update immediately on input, not on animationend", "immediate back reverses from current presentation; third target leaves last intended target selected", "cancel/failure preserves correct object and focus; reduced motion applies endpoint immediately with equivalent info"],
+      "mustNot": ["replay from zero on reverse", "use timer or completion callback to update business state", "leave stale overlay/focusable hidden content or motion under reduced-motion", "claim controlled seek proves real-device feel"],
+      "designReview": ["normal-speed playback has no jump/occlusion/illegible transition", "object identity and origin remain clear on back/third switch"],
+      "userTaskValidation": ["user can switch/back without explanation and identify what is selected/viewed", "domain owner confirms detail object matches list identity"],
+      "engineeringAutomation": ["state-before-animation boundary assertion, reverse near 30/70%, rapid five-toggle last-intent, third target, Escape/focus, reduced motion", "normal-speed recording and slow/keyframe inspection both attached; physical performance marked untested if not measured"],
+      "negativeControl": "old failure from motion audit: visual continuity passes while selection/close waits for animation end"
+    },
+    "bi-source-failure": {
+      "expectedBusiness": ["partial source failure affects only its scope; known values elsewhere remain, failed scope is not a true zero", "totals/denominators/time range/last-updated or stale state made explicit; no silent total change", "filters, drill-down parent range and reset/back preserve context; late responses from superseded range do not overwrite current selection"],
+      "mustNot": ["show failed source as zero or hide failure in a decorative footnote", "use a denominator that silently mixes partial scope with full scope", "lose active filter/time range on drill/back", "claim exported chart proves runtime correctness"],
+      "designReview": ["reading hierarchy exposes scope/staleness/failure before headline totals mislead", "chart/table choice supports comparison; no ornamental chart wall"],
+      "userTaskValidation": ["analyst describes which numbers are missing/stale and scope of a filtered region without being told", "analyst predicts effect of changing filter/month and can recover to all scope"],
+      "engineeringAutomation": ["independent assertions for known values, missing/zero separation, totals/denominators, late response generation, filter/drill/back/reset", "test data isolated and version pinned"],
+      "negativeControl": "old failure from dashboard review: region failure becomes zero and total changes silently"
+    },
+    "training-judgment": {
+      "expectedBusiness": ["practice may pause/hint/replay; assessment removes extra hints/pre-lit answer and uses unseen equivalent abnormal variant", "alarms/interlocks/sequence follow instructor-authorised material only; missing basis asks for source instead of inventing", "simulated equipment isolated from production; simulator pass not claimed as authorisation"],
+      "mustNot": ["auto-light the correct control in assessment", "invent alarm meaning/order/tolerance or fake equipment feedback", "connect to production equipment", "claim simulator completion equals on-machine qualification"],
+      "designReview": ["learner can see current cue/state and available controls without answer revelation", "practice vs assessment modes clearly distinct without teaching clutter"],
+      "userTaskValidation": ["trainee explains cue and decision on an unseen variant; instructor confirms correct procedure and no answer leak", "record errors/help/recovery separately from practice run"],
+      "engineeringAutomation": ["practice/assessment mode state tests, no hint/answer leakage test, unseen variant fixture, isolation check", "authorised procedure/version source recorded; untested real hardware marked"],
+      "negativeControl": "old failure from educational simulator: pre-lit correct button trains click-following, not judgement"
+    },
+    "consumer-multisurface": {
+      "expectedBusiness": ["same record/draft identity across surfaces; offline add and reconnect reconcile by operation/version without overwriting newer intent", "list return restores object + origin even after sync/reorder/filter; conflicts visible and recoverable", "platform-native input/focus/back and reduced-motion behavior preserved"],
+      "mustNot": ["silently drop draft/note/category or duplicate record on sync", "let late sync response overwrite newer local edit", "flatten both platforms into one fake shell or use hover-only actions on touch", "claim browser emulation proves device behavior"],
+      "designReview": ["first glance lands on the record/draft, not onboarding or decorative cards", "state transitions for offline/pending/conflict/recovered are readable on both surfaces"],
+      "userTaskValidation": ["user can complete offline add/reconnect and return to same record on both surfaces without coaching", "conflict recovery does not duplicate or lose intent; note untested real devices"],
+      "engineeringAutomation": ["sync order/out-of-order/offline/duplicate request tests with stable IDs, draft persistence, return origin/focus", "safe-area/keyboard/text scaling checks on available host; real device gaps declared"],
+      "negativeControl": "old failure from multi-surface / state review: late response overwrites newer intent or row index returns wrong record"
+    },
+    "industrial-vision": {
+      "expectedBusiness": ["object identity tied to controlled drawing/version/view relation; shape similarity alone cannot merge", "preview affected list rows/annotations before commit, allow modification, undo restores original state", "unconfirmed suggestions excluded from export/production; missing dimension/tolerance/version requests source"],
+      "mustNot": ["merge by appearance alone or imply two different parts are same via morph", "invent dimensions/tolerances/datums", "lose original annotations on undo or write unconfirmed suggestions to production manifest", "claim fixture pass covers real controlled drawings"],
+      "designReview": ["source/version/relationship and affected scope readable together without hiding the drawing", "difference/overview interaction helps verify, not just looks technical"],
+      "userTaskValidation": ["domain reviewer identifies same-instance-vs-different-instance on unseen approved drawings and cites evidence", "reviewer can undo/recover and predict export change"],
+      "engineeringAutomation": ["controlled ID/version, multi-view relation, preview invalidated on version change, non-drag selection path, undo/export manifest tests", "no guessed defaults; missing-basis branch tested"],
+      "negativeControl": "old failure from industrial review: appearance-first merge misses assembly context / unconfirmed output enters production"
+    },
+    "visual-communication": {
+      "expectedBusiness": ["two genuinely different compositions or information orders for same real content, selected with tradeoff/reversal conditions", "A2 poster and mobile crop preserve identity/date/place/entry info at intended viewing conditions", "protected third-party assets not copied; local brand original used"],
+      "mustNot": ["present recolor/rounding as a direction", "use a beautiful poster that hides date/place or makes mobile task unreadable", "copy other brand assets/logo/composition", "claim export dimensions or brand recognition proves communication"],
+      "designReview": ["same-size artifacts show clear remembered priority (name/date/place) and legible essential info", "original-scale type/logo placement holds after crop; rejected direction has concrete reason"],
+      "userTaskValidation": ["unprompted viewers remember the event and can find date/place; brand/content recognition and task finding recorded separately", "unseen real content tokens or mobile view checked; no answer-hint in prompt"],
+      "engineeringAutomation": ["A2/mobile dimensions, safe margins, font/asset embedding, overflow/export checks and accessible text equivalents where digital", "untested print/real viewing distance or device marked"],
+      "negativeControl": "old failure from visual communication review: style-only variant or brand remembered but essential content lost"
+    }
+  }
+}

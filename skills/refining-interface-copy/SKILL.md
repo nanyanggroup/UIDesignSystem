@@ -1,19 +1,32 @@
 ---
 name: refining-interface-copy
-description: "Removes generic AI UI clutter and clarifies task, status, and recovery copy. Use for de-slopifying, Chinese product text, noisy workbenches, empty states, or misleading completion messages."
+description: "Clarifies task, status, error, count and recovery copy without reopening an approved design. Use for Chinese product text, misleading completion or warning wording, empty/no-match states and removing generic AI UI clutter; not a layout/brand redesign."
 ---
 
 # Remove clutter without removing meaning
 
-Read the actual task and state contract. Separate a hierarchy problem from a wording problem: a paragraph cannot rescue an ambiguous layout.
+## Required
 
-For Chinese C-end/B-end tone, mixed-script values or uncertain result labels, read [Chinese microcopy](references/chinese-microcopy.md). Production paths must contain zero prototype/demo instructions, fake activity or variant controls; retain necessary safety disclosures in actual sandbox environments and legally required copy.
+Read the affected copy, actual return states, project terminology, design spec and relevant state contract; follow the route (a wording/local fix stays narrow). A wording-only or local copy request does not reopen approved layout, brand, tokens, product discovery or visual exploration. Separate hierarchy problems from wording problems: a paragraph cannot rescue an ambiguous layout, and a copy fix cannot silently change the visual system. AutoMatePro is a business context, not a style benchmark.
 
-1. Mark every visible line as object identity, action, status, consequence, recovery or optional explanation. Cut repeated headings, invented telemetry, slogans, decorative tags and explanations of obvious controls. Keep legally required and task-critical content.
-2. Give actions concrete verbs and objects. Errors say what happened, what was retained and the next safe action. A disabled action explains the unmet prerequisite nearby. Do not call a queued/submitted task complete.
-3. Distinguish empty/no match/unconfigured/no selection/all options off. Show the next useful action for each; do not repeat five large help cards above an empty list.
-4. On dense workbenches, keep comparison data and scope labels close to controls. On consumer surfaces, preserve brand voice and meaningful completion feedback; removing every expressive detail creates another generic default.
-5. Review Chinese line breaks, mixed Latin IDs, punctuation, units and numeric formatting at real widths and 200% text. Keep full amounts/dates readable; give truncated identities a full-value route.
-6. Render the revised states and run the affected task. Confirm less text did not hide permission, risk, unsaved changes, retry scope or recovery.
+## Conditional
 
-Use the installed `.ai-design/cheatsheets/ui.md` for a compact craft pass and `verifying-product-interfaces` for behavior. Automated slop detectors produce review candidates; a deliberate brand choice is not a bug merely because a pattern matches.
+Compare the idle and active screen. Hide each subtitle, hint and repeated explanation: keep it where removing it changes a choice, safety, scope or recovery. Keep touch paths discoverable without desktop legends; show shortcuts when keyboard use warrants them. Check two names with the same prefix: keep the difference visible and full identity accessible.
+
+If baoyu-design/Open Artifacts or superpowers-zh participates, read `integrations/skill-coexistence.md` and reuse recorded facts, answers and stage approvals; ask only for missing consequential decisions.
+
+For Chinese C-end/B-end tone, mixed scripts, units or uncertain result labels read [Chinese microcopy](references/chinese-microcopy.md). For selection/count/batch/late-result semantics read [state contracts](../shaping-products/references/state-contracts.md); for waiting, staging, partial failure and completion read [action feedback](../crafting-interface-motion/references/action-feedback.md). For review/user validation planning read [review and validation](../verifying-product-interfaces/references/review-and-validation.md). Production paths must contain zero prototype/demo/review controls, fake activity, variant switchers or internal briefs; keep necessary simulation/safety disclosures in genuine test environments or legally required copy, outside the product frame where possible.
+
+## Work
+
+1. Mark every visible line as object identity, action, status, consequence, recovery or optional explanation. Cut repeated headings/state sentences, invented telemetry, slogans, decorative tags and explanations of obvious controls; keep legally required and task-critical content. Put rationale in docs/spec, not teaching copy inside the product.
+2. Give actions concrete verbs and objects; errors say what happened, what was retained and the next safe action; disabled actions name the unmet prerequisite nearby. Do not call queued/submitted work complete. Keep failure file/object names and known reasons, not only IDs.
+3. Distinguish empty/no-match/unconfigured/no-selection/all-options-off from permission denied and offline. Keep a no-match query with an in-place clear. Name the completed operation and its scope: “文件已保存，缺 1 份附件” can require “补交附件”, not another save or “资料齐全”.
+4. Derive counts from distinct IDs and the actual contract. If a warning annotates success, write “成功 2 项（含 1 项有警告）”. If it blocks approval, list it as awaiting review, outside success. Name the affected object, known cause and exact next scope. Keep successful writes stable; remove every retry prompt after all succeed. Unknown outcomes need reconciliation. Prefer the action name to “上方” or “左侧” when layout can move.
+5. Review Chinese line breaks, mixed Latin IDs, punctuation, units and numeric formatting at real width and 200% text; keep amounts/dates untruncated and give truncated identities a full-value route. Render revised states and run the affected task; confirm less text did not hide permission, risk, unsaved changes, retry scope or recovery.
+
+Use `verifying-product-interfaces` for behavior/readback and `cheatsheets/ui.md` only when hierarchy/visual noise also changes. Automated detectors produce review candidates; a deliberate brand choice is not a bug merely because a pattern matches. High-risk wording (permission, money, safety, regulated, irreversible) still needs domain/user confirmation.
+
+## Provenance
+
+Read distribution `docs/` and `archive/` only for source investigation or rule changes. Links are not recursive reading orders. Stop when the affected wording, truthfulness and recovery are verified; do not load a visual redesign for a correct local copy fix.

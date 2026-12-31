@@ -36,14 +36,34 @@ internal static class Program
                 var field = (TextBox)window.FindName("AccountId");
                 var action = (Button)window.FindName("SaveSelection");
                 var status = (TextBlock)window.FindName("Result");
+                // Independent selected-design fixture; do not derive expectations from CreateWindow.
+                using var handoff = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "approved-handoff.json")));
+                var selected = handoff.RootElement;
+                var panel = (StackPanel)window.Content;
+                var order = panel.Children.OfType<FrameworkElement>().Where(child => !string.IsNullOrEmpty(child.Name)).Select(child => child.Name);
+                if (window.Width != selected.GetProperty("windowWidth").GetDouble()
+                    || window.Height != selected.GetProperty("windowHeight").GetDouble()
+                    || panel.Margin != new Thickness(selected.GetProperty("contentMargin").GetDouble())
+                    || !order.SequenceEqual(selected.GetProperty("namedControlOrder").EnumerateArray().Select(item => item.GetString()))
+                    || action.Content.ToString() != selected.GetProperty("action").GetString()
+                    || field.Text != selected.GetProperty("initialIdentity").GetString())
+                    throw new InvalidOperationException("Selected desktop handoff changed without approval.");
                 field.Text = "07";
                 action.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 if (status.Text != "Saved 07") throw new InvalidOperationException("Expected exact business ID 07.");
                 await window.Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ApplicationIdle);
                 Capture(window, Path.Combine(output, "saved.png"));
+                // A normalizer that strips a prefix passes 07 but corrupts A07. Check both identities.
+                field.Text = "A07";
+                action.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                if (status.Text != "Saved A07") throw new InvalidOperationException("Expected exact business ID A07.");
+                await window.Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ApplicationIdle);
+                Capture(window, Path.Combine(output, "prefixed.png"));
                 File.WriteAllText(Path.Combine(output, "result.json"), JsonSerializer.Serialize(new
                 {
-                    assertion = "Saved 07", actual = status.Text, passed = true,
+                    assertions = new[] { "Saved 07", "Saved A07" }, actual = status.Text, passed = true,
+                    handoffRevision = selected.GetProperty("selectedRevision").GetString(),
+                    handoffApproval = selected.GetProperty("approval").GetString(),
                     driver = "in-process WPF routed event", inspected = false,
                     limitation = "Fixture only; no OS hit testing, IME, persistence or real product integration."
                 }));

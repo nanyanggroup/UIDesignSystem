@@ -1,0 +1,119 @@
+{
+  "revision": "586a37b6fb2fc2f17dc51e2088a6c35be984f5cb",
+  "worktree": "clean before changes",
+  "scope": "Static entrypoint/reference bytes, not observed model behavior. Runtime results in evolution-audit.md.",
+  "files": [
+    {
+      "path": "scripts/install.mjs",
+      "sha256": "c2886b6fd5c535a52d3fb519d846015be7937aa7939b4839b5f36c0db8dd5d19"
+    },
+    {
+      "path": "scripts/validate.mjs",
+      "sha256": "575e94cb1f1b1ac764945b73143bc76571e8e1ce66afae70bc4807696f6b504e"
+    },
+    {
+      "path": "skills/building-interface-systems/SKILL.md",
+      "sha256": "a0cf55e4a2035c3c972f21c9318e5afbbec12917b697ae7bf18d283b4d1d6652",
+      "lines": 21,
+      "text": "---\nname: building-interface-systems\ndescription: \"Builds cohesive tokens, components, and accessible product layouts in the existing stack. Use for design-system handoffs and consumer or dense enterprise UI across web, desktop, and mobile.\"\n---\n\n# Build from the project's source of truth\n\nRead existing theme resources, components and the approved shape. Extend them before adding parallel tokens or a new component library. Read [platform craft](references/platform-craft.md) for the affected host only.\n\nFor token handoff, cross-platform theme mappings or suspected hard-coded/off-scale styles, use [token adherence](references/token-adherence.md). Inspect candidates before changing them; keep the existing token source authoritative.\n\nFor visual polish, hierarchy, concentric radii, elevation, icons or Chinese/Latin typography, read [visual craft](references/visual-craft.md). For React animated primitives, read `integrations/animate-ui.md` in the distribution or `.ai-design/integrations/animate-ui.md` after installation; preserve the styled component and its semantic owner.\n\n1. Map primitive values → semantic roles → component states. Include text, surfaces, separators, action, focus, success, warning and error; define theme/contrast/material fallbacks. Reuse the project's scales rather than mandating a universal palette or font.\n2. Build the task's reusable parts in the real framework. Use native controls or accessible primitives for complex interaction. A custom select must earn its focus, keyboard, screen-reader and touch maintenance cost.\n3. Keep a component's contract beside its implementation: props/content limits, states, keyboard/pointer/touch actions, tokens, examples and tests. Use the existing preview/story mechanism; avoid a new documentation framework just for this task.\n4. Render realistic long Chinese/Latin text, stable business IDs, empty and partial states. Check shared table columns, amounts/dates, wrapping, 200% text, icon alignment and dense/narrow widths. Make truncated values discoverable; never truncate comparison-critical amounts.\n5. Check contrast on the rendered background, including material fallback. Run `node scripts/contrast.mjs \"#111111\" \"#FFFFFF\" 4.5` from this skill for an opaque sRGB pair; the result does not audit gradients, alpha, text size or semantics.\n\nUse `crafting-interface-motion` for motion changes and `refining-interface-copy` for de-slopifying. Verify in the final host with `verifying-product-interfaces`, including non-default states. Report the token/component decisions that affect future work.\n"
+    },
+    {
+      "path": "skills/building-interface-systems/references/platform-craft.md",
+      "sha256": "b14560db07f0410e60ca58952388a63a2f7ffa37b3b1f427831e14aae5042323"
+    },
+    {
+      "path": "skills/building-interface-systems/references/token-adherence.md",
+      "sha256": "eae3afe2475db089002ec5ff072c7488d65cb6ef2038ce13b1d3d66717b37c1c"
+    },
+    {
+      "path": "skills/building-interface-systems/references/visual-craft.md",
+      "sha256": "18e8fc26954488bc76a70a6a05c55fe31edaebd8b279b15c534cb638ab865ec0"
+    },
+    {
+      "path": "skills/building-interface-systems/scripts/contrast.mjs",
+      "sha256": "df612fa57746d09442fcd588e7828668234abe20ab0d82669bbe9e292640ee96"
+    },
+    {
+      "path": "skills/crafting-interface-motion/SKILL.md",
+      "sha256": "b7f6a2e1dd318c1bf68eee2544ca2eab4da8a90d202a6df21140280fa26de729",
+      "lines": 21,
+      "text": "---\nname: crafting-interface-motion\ndescription: \"Implements purposeful, interruptible motion and diagnoses rendering costs. Use for transitions, gestures, async feedback, animation jank, or reduced-motion behavior on web, desktop, and mobile.\"\n---\n\n# Motion follows state and input\n\nRead existing motion tokens and the runtime/library versions. Name the motion's purpose and frequency before adding it. Repeated workbench navigation and keyboard actions need immediate results; rare consumer completion moments have more room. Treat published timings as starting points, not universal laws.\n\nFor container/page or shared-element changes, read [spatial continuity](references/spatial-continuity.md). For effect/stack selection, open `cheatsheets/motion-patterns.md` from the distribution root, or `.ai-design/cheatsheets/motion-patterns.md` from an installed project's root; it is an on-demand lookup, not another engine to install.\n\nFor React controls already built on Radix/Base UI/React Aria, read `integrations/animate-ui.md` (installed: `.ai-design/integrations/animate-ui.md`) before choosing animated primitives. Keep one semantic/state owner, one animation owner per property, the project's styling and the user's reduced-motion policy. A registry preview cannot authorize a new runtime or replace native controls.\n\n1. Specify input → state → linked visual values → settle/cancel. Keep one progress source per visual object; derive overlay/content effects from it. Do not give each subpart an independent timer.\n2. During direct drag, track the pointer 1:1, capture the active pointer and ignore extra pointers. On release, use the actual velocity and distance, deliberate snap targets and boundary resistance. Retarget from current position and velocity; do not restart from zero.\n3. Use CSS/native transitions for simple states and the installed spring/animation system for continuous input. Keyframes suit predetermined playback, not an assumed interruptible gesture. Keep functional data still while people read it.\n4. Under reduced motion, remove nonessential translation/scale/bounce and delay while retaining comprehensible state feedback. Keep direct manipulation and an accessible non-gesture route. Do not wait for an animation-end event that may never fire.\n5. Run the [interruption and performance checks](references/interruption-performance.md). Record and inspect the transition in its final host, not only in a laboratory HTML file.\n\nDeliver the behavior, the reason for motion kept/removed, the measured cost and the hardware cases still untested. Use `verifying-product-interfaces` for durable outcome assertions.\n"
+    },
+    {
+      "path": "skills/crafting-interface-motion/references/interruption-performance.md",
+      "sha256": "9e66b053772657e85d14d155075c74666940004df0d0a67909ad19d979799472"
+    },
+    {
+      "path": "skills/crafting-interface-motion/references/spatial-continuity.md",
+      "sha256": "ba834d367c944ea1edba0071190e039b773d2268e235186b2c37b91b91a6dc7b"
+    },
+    {
+      "path": "skills/exploring-design-directions/SKILL.md",
+      "sha256": "0cfc702356cfeb05bfb1b29a08378fcc6dafa27107d37db5a9cf4d3fd9933c99",
+      "lines": 19,
+      "text": "---\nname: exploring-design-directions\ndescription: \"Finds from-zero inspiration, extracts measurable reference rules, and explores product UI directions. Use for taste research, reference screenshots, visual language, or layout comparisons; not routine implementation of an approved design.\"\n---\n\n# Explore without contaminating production\n\nRead the shape contract and existing tokens first. Default to **one** direction for an implementation request; build two or three only when comparison resolves a real decision or the user requests variants.\n\nFor a new visual language or a request to learn from another product, read [taste extraction](references/taste-extraction.md): Reference → Measured Rules → Novel Application. Start from shipped task flows, then test the extracted rules on a component absent from the reference. An approved direction needs no new inspiration round.\n\n1. Record what is fixed (content, approved skeleton, brand, platform) and what may vary. Give each direction a named axis and a tradeoff. Recoloring one layout is not a new direction.\n2. Use an isolated route in the existing stack, or a local HTML canvas when no stack exists. Keep realistic content and identical task scope. Show full-size artboards at target viewports; thumbnails help navigation, not quality judgments.\n3. Separate visual comparisons from interactive prototypes. A static direction cannot prove focus, recovery, persistence or motion. An interactive prototype must wire the representative task and label any simulated services.\n4. Render each direction, check console/assets/overflow and personally inspect captures. Compare the baseline at the same size. Ask for a choice when the decision belongs to the user; do not silently integrate your favorite.\n5. Promote only the selected direction. Map tokens, components, states and assets to the real framework; remove temporary selectors, CDN dependencies and demo data from the production path. Recheck the final host.\n\nRead [canvas handoff](references/canvas-handoff.md) for the minimum exploration record and the boundary with oil-ui and baoyu-design. Continue with `building-interface-systems` after selection.\n"
+    },
+    {
+      "path": "skills/exploring-design-directions/references/canvas-handoff.md",
+      "sha256": "ee7d29290c85f25d2b536cec2ef691773637e4d73020d06b37df06829532926f"
+    },
+    {
+      "path": "skills/exploring-design-directions/references/taste-extraction.md",
+      "sha256": "3758f226e6c0bcb7803807a6119dce3eb5eebb71bd57e2a8acb197cdfc83f3a4"
+    },
+    {
+      "path": "skills/refining-interface-copy/SKILL.md",
+      "sha256": "1ae0ddf89804db1fe9888ff6e3d06da3a5035c6f9f3659c487cad049ea060206",
+      "lines": 20,
+      "text": "---\nname: refining-interface-copy\ndescription: \"Removes generic AI UI clutter and clarifies task, status, and recovery copy. Use for de-slopifying, Chinese product text, noisy workbenches, empty states, or misleading completion messages.\"\n---\n\n# Remove clutter without removing meaning\n\nRead the actual task and state contract. Separate a hierarchy problem from a wording problem: a paragraph cannot rescue an ambiguous layout.\n\nFor Chinese C-end/B-end tone, mixed-script values or uncertain result labels, read [Chinese microcopy](references/chinese-microcopy.md). Production paths must contain zero prototype/demo instructions, fake activity or variant controls; retain necessary safety disclosures in actual sandbox environments and legally required copy.\n\n1. Mark every visible line as object identity, action, status, consequence, recovery or optional explanation. Cut repeated headings, invented telemetry, slogans, decorative tags and explanations of obvious controls. Keep legally required and task-critical content.\n2. Give actions concrete verbs and objects. Errors say what happened, what was retained and the next safe action. A disabled action explains the unmet prerequisite nearby. Do not call a queued/submitted task complete.\n3. Distinguish empty/no match/unconfigured/no selection/all options off. Show the next useful action for each; do not repeat five large help cards above an empty list.\n4. On dense workbenches, keep comparison data and scope labels close to controls. On consumer surfaces, preserve brand voice and meaningful completion feedback; removing every expressive detail creates another generic default.\n5. Review Chinese line breaks, mixed Latin IDs, punctuation, units and numeric formatting at real widths and 200% text. Keep full amounts/dates readable; give truncated identities a full-value route.\n6. Render the revised states and run the affected task. Confirm less text did not hide permission, risk, unsaved changes, retry scope or recovery.\n\nUse the installed `.ai-design/cheatsheets/ui.md` for a compact craft pass and `verifying-product-interfaces` for behavior. Automated slop detectors produce review candidates; a deliberate brand choice is not a bug merely because a pattern matches.\n"
+    },
+    {
+      "path": "skills/refining-interface-copy/references/chinese-microcopy.md",
+      "sha256": "c99c669f8271de396b32a6196d31a3a6d8f14b1129844ff449e5d82bcc5d0886"
+    },
+    {
+      "path": "skills/shaping-products/SKILL.md",
+      "sha256": "81166865a211928c9400164d489da927b74f4ad0c62c5c99d35f6ac87ab33da7",
+      "lines": 19,
+      "text": "---\nname: shaping-products\ndescription: \"Shapes product tasks, information hierarchy, and state contracts before UI implementation. Use for new screens, workflow changes, consumer apps, or dense workbenches.\"\n---\n\n# Shape the task before the surface\n\nRead the project's AGENTS.md, product decisions, existing screen and data/write boundaries. Keep the approved layout unless the task requires a new one. Do not load the whole system: use only the next skill that the task needs.\n\nFor BI dashboards, enterprise consoles/中台, customer service/客服端 or mobile/H5, read only the matching [scenario playbook](references/scenario-playbooks.md) before defining acceptance cases.\n\n1. State the user, task, success result, platform and constraints in five lines. Find facts in code and ask only for consequential missing decisions.\n2. Walk the reachable path: entry → action → business mutation → dependent feedback → persistence/readback → recovery. For each step name the object ID, enabled controls and observable result. Read [state contracts](references/state-contracts.md) when selection, async work or batch operations exist.\n3. Choose the density from the task. A consumer/desktop tool can give the main object space and an expressive completion moment. A dense workbench prioritizes scan paths, aligned columns, stable actions, batch scope and efficient keyboard navigation. Neither choice requires gray cards or a hero.\n4. Define empty, unconfigured, unselected, loading, partial, error, cancelled and complete separately where reachable. Specify what is retained on back/retry/reload. Keep selection, keyboard focus and the viewed object separate.\n5. Write the independent acceptance cases **before** editing. Include the successful path, one meaningful failure/recovery path and the most likely wrong interpretation. Use `.ai-design/templates/acceptance.md` if installed.\n\nIf the layout or taste is undecided, continue with `exploring-design-directions`. If the shape is approved, build in the real stack and use `building-interface-systems`. Use `verifying-product-interfaces` for the edit-and-test loop. Deliver a small task/state contract, not a slide deck for an obvious local fix.\n"
+    },
+    {
+      "path": "skills/shaping-products/references/scenario-playbooks.md",
+      "sha256": "f2a329d91193d4102978b23b774292c5c7574edfd67e9040d3a4acffc9f452bf"
+    },
+    {
+      "path": "skills/shaping-products/references/state-contracts.md",
+      "sha256": "ef3d41a1097ce512de0a96a84b3be756d60579d79bbd634074c774ed97e8c1d4"
+    },
+    {
+      "path": "skills/verifying-product-interfaces/SKILL.md",
+      "sha256": "07b6150fc012fec3782494e87e2e6fe7c01d6e38bc3b6ad586aa3fd61463a45f",
+      "lines": 19,
+      "text": "---\nname: verifying-product-interfaces\ndescription: \"Verifies UI changes through real actions, independent outcome assertions, persistence and inspected evidence. Use after editing web, Avalonia/WPF desktop, or Maestro/Expo mobile interfaces.\"\n---\n\n# Prove the reachable task in the final host\n\nBefore editing, write the expected outcome independently of implementation, including must-include, must-exclude and unresolved business facts. Choose a case that a plausible wrong implementation would fail. Use `.ai-design/templates/acceptance.md` when installed; read [evidence rules](references/evidence.md). Keep first-attempt results separate from retries and source/demo checks separate from the packaged product.\n\n1. Reproduce the failing scenario on unchanged code where practical. Record the revision, fixture, runtime, viewport/DPI and result. Use isolated test data and output directories.\n2. Implement one coherent change. Run the same scenario through real controls. Assert affected data and dependent feedback, not only a screenshot or ViewModel command.\n3. Cover the primary path and its affected failure/cancel/retry path, keyboard/IME where relevant, rapid interruption and reduced motion. Check actual artifacts or persisted readback after reload/restart for writes.\n4. Capture affected states. Open and inspect every capture used to support a visual claim. Inspect motion at normal speed and key frames. A screenshot path existing proves no visual result.\n5. After fixing a finding, rerun its full path and nearby regression controls. Separate automated assertions, visual inspection and tests blocked by missing tools/devices.\n\nInstalled recipes live under `.ai-design/verification`: `web/README.md` (Playwright), `desktop/README.md` (in-process WPF/Avalonia and ffmpeg), `mobile/README.md` (Maestro/Expo). They are adapters, not a claim that this project is already integrated. Do not report their example fixture as verification of the user's product.\n\nReport what passed, the evidence inspected, what remains unverified and the delivery state. Do not create another thread or claim independent review unless a separate reviewer actually ran it and the task permits that.\n"
+    },
+    {
+      "path": "skills/verifying-product-interfaces/references/evidence.md",
+      "sha256": "c6489e29aa660bf77c3c9a56867324b5419dc221332c39fab707ba55ac17c599"
+    },
+    {
+      "path": "templates/AGENTS.md",
+      "sha256": "c80980bf262f1fdf176f4598383be2d229dbb9ae59b16d5c3524158f6fd9072b"
+    },
+    {
+      "path": "templates/acceptance.md",
+      "sha256": "3e730c82b095ff8b2ebe4e7e6bd330ace53c2132f8f9f7a6ef923a770b6a9ea6"
+    },
+    {
+      "path": "templates/project-setup.md",
+      "sha256": "67ac1634bbb494a69ed1acb8fe06b5349437d1b69f29ef970d350b9dc47ab205"
+    },
+    {
+      "path": "templates/reference-study.md",
+      "sha256": "eb4448b3204953163c1ffb52d11573d587a433d63f97fcf446f2720a8746c9ab"
+    },
+    {
+      "path": "tests/system.test.mjs",
+      "sha256": "41ebce21beb382c7d95c3c4b7e52bd20688e3660cc3fdf5ab00ab6d4004a03b1"
+    }
+  ]
+}

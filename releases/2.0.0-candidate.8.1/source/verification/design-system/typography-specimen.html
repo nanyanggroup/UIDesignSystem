@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>拾页 · 中文排版与品牌样张</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="specimen.css">
+</head>
+<body data-page="specimen">
+  <main class="specimen">
+    <section class="specimen-stage" aria-labelledby="specimen-title">
+      <div class="specimen-stage__meta">
+        <p class="specimen-kicker">排版与品牌样张 · 候选核对场景</p>
+        <h1 class="specimen-title" id="specimen-title">中文排版与品牌样张</h1>
+        <p class="specimen-lede">真实长度内容、Windows 实际可用字重；第一眼看到待核对资料与资料行，下一步是勾选并归档，或搜索与添加。</p>
+      </div>
+
+      <div class="app-preview" role="group" aria-label="核对场景候选画面">
+        <header class="site-header">
+          <div class="site-header__inner">
+            <a class="brand" href="#specimen-title" aria-label="拾页">
+              <span class="brand__mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M8 4.8h6.4L18 8.4V18a1.7 1.7 0 0 1-1.7 1.7H8A1.7 1.7 0 0 1 6.3 18V6.5A1.7 1.7 0 0 1 8 4.8Z"/>
+                  <path d="M14.4 4.8v3.6H18M9.4 11h5.2M9.4 14.3h5.2M9.4 17.2h3.2"/>
+                </svg>
+              </span>
+              <span class="brand__name">拾页</span>
+            </a>
+            <nav class="site-nav" aria-label="主要导航">
+              <a class="nav-link" href="#specimen-title">资料库</a>
+              <a class="nav-link" href="#specimen-title" aria-current="page">核对</a>
+            </nav>
+          </div>
+        </header>
+
+        <div class="workspace workspace--review">
+          <div class="workspace__head">
+            <div class="workspace__title">
+              <h2 class="section-title">待核对资料</h2>
+              <p class="workspace__scope">全部资料 · 10 项</p>
+            </div>
+            <div class="workspace__actions">
+              <label class="search-field" aria-label="筛选资料">
+                <svg class="search-field__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.2 4.2"/></svg>
+                <input class="input input--search" type="search" placeholder="搜索编号或名称" autocomplete="off">
+              </label>
+              <button class="btn btn--secondary btn--small" type="button">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+                <span>添加资料</span>
+              </button>
+            </div>
+          </div>
+
+          <section class="queue" aria-label="候选待核对资料">
+            <div class="result-banner" data-state="partial">
+              <p class="result-banner__title">部分完成</p>
+              <p class="result-banner__summary">本次归档 2 项：成功 1 项（含 1 项有警告），失败 1 项。</p>
+              <p class="result-banner__note">有警告：A07 差旅补充凭证（缺少盖章页）</p>
+            </div>
+            <ul class="doc-list">
+              <li class="doc-row">
+                <label class="doc-row__check">
+                  <input class="checkbox" type="checkbox">
+                  <span class="doc-row__id numeric">07</span>
+                  <span class="doc-row__body">
+                    <span class="doc-row__name">七月差旅票据</span>
+                    <span class="doc-row__note">票据 · 共 8 页</span>
+                  </span>
+                </label>
+              </li>
+              <li class="doc-row is-archived" data-warning="true">
+                <label class="doc-row__check">
+                  <input class="checkbox" type="checkbox" disabled>
+                  <span class="doc-row__id numeric">A07</span>
+                  <span class="doc-row__body">
+                    <span class="doc-row__name">差旅补充凭证</span>
+                    <span class="doc-row__note">凭证 · 含补充说明</span>
+                  </span>
+                </label>
+                <span class="doc-row__status">已归档 · 缺少盖章页</span>
+              </li>
+              <li class="doc-row is-failed">
+                <label class="doc-row__check">
+                  <input class="checkbox" type="checkbox" checked>
+                  <span class="doc-row__id numeric">08</span>
+                  <span class="doc-row__body">
+                    <span class="doc-row__name">九月报销单</span>
+                    <span class="doc-row__note">报销 · 待核对金额</span>
+                  </span>
+                </label>
+                <span class="doc-row__status">失败：文件被占用 · 可重试</span>
+              </li>
+              <li class="doc-row">
+                <label class="doc-row__check">
+                  <input class="checkbox" type="checkbox">
+                  <span class="doc-row__id numeric">09</span>
+                  <span class="doc-row__body">
+                    <span class="doc-row__name">十月出租车票据</span>
+                    <span class="doc-row__note">票据 · 共 3 页</span>
+                  </span>
+                </label>
+              </li>
+              <li class="doc-row">
+                <label class="doc-row__check">
+                  <input class="checkbox" type="checkbox">
+                  <span class="doc-row__id numeric">10</span>
+                  <span class="doc-row__body">
+                    <span class="doc-row__name">房屋租赁合同（含补充协议与交接清单）</span>
+                    <span class="doc-row__note">合同 · 共 14 页</span>
+                  </span>
+                </label>
+              </li>
+              <li class="doc-row">
+                <label class="doc-row__check">
+                  <input class="checkbox" type="checkbox">
+                  <span class="doc-row__id numeric">11</span>
+                  <span class="doc-row__body">
+                    <span class="doc-row__name">押金收据</span>
+                    <span class="doc-row__note">收据 · 金额 4,800 元</span>
+                  </span>
+                </label>
+              </li>
+              <li class="doc-row">
+                <label class="doc-row__check">
+                  <input class="checkbox" type="checkbox">
+                  <span class="doc-row__id numeric">12</span>
+                  <span class="doc-row__body">
+                    <span class="doc-row__name">空调保修卡</span>
+                    <span class="doc-row__note">保修 · 保修至 2028-06</span>
+                  </span>
+                </label>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <footer class="action-dock" aria-label="归档操作">
+          <div class="action-dock__inner">
+            <div class="action-dock__scope">
+              <p class="action-dock__count">待重试 1 项</p>
+              <p class="action-dock__detail">08 九月报销单</p>
+            </div>
+            <div class="action-dock__actions">
+              <button class="btn btn--primary" type="button">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M5 7l1 12h12l1-12M9 7V4h6v3M10 11h4"/></svg>
+                <span>重试未完成项（1）</span>
+              </button>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <section class="specimen-section" aria-labelledby="scale-title">
+      <div class="specimen-section__head">
+        <p class="specimen-kicker">01 · 字阶与实际字重</p>
+        <h2 class="specimen-heading" id="scale-title">同一无衬线家族，靠字号、字重、颜色和留白分层</h2>
+      </div>
+      <div class="specimen-grid">
+        <article class="specimen-card specimen-card--wide">
+          <p class="specimen-label">实际渲染字体（Edge CDP）</p>
+          <p class="specimen-copy">中文：Noto Sans SC Regular / Medium / Bold；拉丁与数字：Segoe UI Variable Text / Display。正文与辅助文字均使用实际存在的字面，不使用 600 假字重。</p>
+        </article>
+        <article class="specimen-card specimen-type">
+          <p class="type-meta">Display · 28 / 36 · 700</p>
+          <p class="type-display">待核对资料</p>
+          <p class="type-meta">Heading · 20 / 28 · 700</p>
+          <p class="type-heading">添加资料</p>
+          <p class="type-meta">Wordmark · 18 / 24 · 700</p>
+          <p class="type-wordmark">拾页</p>
+          <p class="type-meta">Item · 15 / 22 · 500</p>
+          <p class="type-item">房屋租赁合同（含补充协议与交接清单）</p>
+          <p class="type-meta">Body · 14 / 22 · 400</p>
+          <p class="type-body">本次归档 2 项：成功 1 项（含 1 项有警告），失败 1 项。</p>
+          <p class="type-meta">Label · 13 / 18 · 500</p>
+          <p class="type-label">筛选资料 · 添加资料 · 归档所选（2）</p>
+          <p class="type-meta">Caption · 12 / 17 · 400</p>
+          <p class="type-caption">合同 · 共 14 页 · 2026-12-28</p>
+          <p class="type-meta">Status · 12 / 17 · 500</p>
+          <p class="type-status">失败：文件被占用 · 可重试</p>
+          <p class="type-meta">Numeric · 13 / 18 · 500 · tabular</p>
+          <p class="type-numeric">07 · A07 · 08 · 1111 · 8888 · 4,800</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="specimen-section" aria-labelledby="brand-title">
+      <div class="specimen-section__head">
+        <p class="specimen-kicker">02 · 图形标、字标与对齐</p>
+        <h2 class="specimen-heading" id="brand-title">图形标 28px、字标 18px、间距 8px；品牌安静地待在页头</h2>
+      </div>
+      <div class="specimen-grid">
+        <article class="specimen-card brand-specimen">
+          <div class="brand brand--specimen">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M8 4.8h6.4L18 8.4V18a1.7 1.7 0 0 1-1.7 1.7H8A1.7 1.7 0 0 1 6.3 18V6.5A1.7 1.7 0 0 1 8 4.8Z"/>
+                <path d="M14.4 4.8v3.6H18M9.4 11h5.2M9.4 14.3h5.2M9.4 17.2h3.2"/>
+              </svg>
+            </span>
+            <span class="brand__name">拾页</span>
+          </div>
+          <ul class="specimen-list">
+            <li>图形标 28×28，内形 17px；字标 18/24 700；标记与字标间距 8px。</li>
+            <li>页标题 28/36 700，大于字标 18px，首屏第一眼落在“待核对资料”和资料行。</li>
+            <li>页头导航只用文字与轻背景表示当前页；资料行用单表面与细线分组，不做等权描边卡片。</li>
+            <li>冷灰纸底 #F4F6F3、纯白表面、深墨文字、深松绿主色；状态色只用于状态。</li>
+          </ul>
+        </article>
+        <article class="specimen-card">
+          <p class="specimen-label">第一眼 / 下一步</p>
+          <p class="specimen-big">待核对资料</p>
+          <p class="specimen-copy">第一眼：待核对资料列表与失败的 08 九月报销单；下一步：重试未完成项（1），或勾选其他资料。</p>
+          <p class="specimen-copy specimen-copy--muted">说明：样张使用 10 条真实长度资料、长合同名和真实金额。模拟说明只放在演示外层，不进入产品界面。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

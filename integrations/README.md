@@ -1,11 +1,14 @@
 # Add external tools only for a named job
 
-The six local skills own product decisions, business correctness and final-host acceptance. External tools provide evidence, exploration or specialist implementation help. Install only what the current task needs; never load every upstream methodology into the same prompt.
+ProductCraft routes to six local product capabilities and its independent engineering workflow. External tools provide evidence, exploration or specialist editors. Native project tools come first; install only what the current task needs, never every upstream methodology in the same prompt. Record one phase owner and one maintainer per delivered artifact.
+
+When baoyu-design/Open Artifacts or superpowers-zh participates, use [skill coexistence](skill-coexistence.md) for phase ownership, reused approvals and evidence. The source repository's `docs/skill-coexistence-audit.md` pins actual local and upstream versions; historical baoyu commands below are not the current Open Artifacts protocol. No external skill is required for the six local capabilities.
 
 ## Choose one owner per phase
 
 | Need | Default owner | Optional specialist | Boundary |
 | --- | --- | --- | --- |
+| Plan, TDD, debugging, execution record and review | ProductCraft engineering workflow | Already participating superpowers-zh | Reuse answered decisions and applicable gates; a source checkout does not activate a plugin |
 | Task, state, retry and safety contract | `shaping-products` | Product/domain documentation | A beautiful demo cannot redefine business IDs or replay policy |
 | One design direction or requested alternatives | `exploring-design-directions` | oil-ui offline explorer | Its comparison sandbox disables interaction; promote the chosen candidate to a real prototype |
 | Artboards, interactive HTML, portable design-system handoff | Local exploration skill | baoyu-design / its Open Artifacts successor | Canvas is for comparison; prototype is for actions; upstream prompts have mixed licensing |

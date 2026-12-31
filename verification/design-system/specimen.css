@@ -1,0 +1,200 @@
+/* Specimen sheet annotations only. Product components come from app.css. */
+
+.specimen {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: var(--space-6) var(--density-page-gutter) var(--space-10);
+  display: grid;
+  gap: var(--space-8);
+}
+
+.specimen-stage {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.specimen-stage__meta {
+  max-width: var(--layout-max-width);
+  width: 100%;
+  margin-inline: auto;
+  display: grid;
+  gap: var(--space-1);
+}
+
+.specimen-kicker,
+.specimen-label,
+.type-meta {
+  color: var(--color-text-muted);
+  font-family: var(--type-caption-family);
+  font-size: var(--type-caption-size);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-line-height);
+}
+
+.specimen-title {
+  font-family: var(--type-display-family);
+  font-size: var(--type-display-size);
+  font-weight: var(--type-display-weight);
+  line-height: var(--type-display-line-height);
+}
+
+.specimen-lede,
+.specimen-copy {
+  max-width: 46rem;
+  font-family: var(--type-body-family);
+  font-size: var(--type-body-size);
+  font-weight: var(--type-body-weight);
+  line-height: var(--type-body-line-height);
+}
+
+.specimen-copy--muted {
+  color: var(--color-text-muted);
+}
+
+.app-preview {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  height: 39rem;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-raised);
+}
+
+.specimen-section {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.specimen-section__head {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.specimen-heading {
+  font-family: var(--type-heading-family);
+  font-size: var(--type-heading-size);
+  font-weight: var(--type-heading-weight);
+  line-height: var(--type-heading-line-height);
+}
+
+.specimen-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+@media (max-width: 56rem) {
+  .specimen-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.specimen-card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.specimen-card--wide {
+  grid-column: 1 / -1;
+}
+
+.specimen-type {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(9rem, 0.28fr) minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: var(--space-4);
+  row-gap: var(--space-2);
+}
+
+.type-display,
+.specimen-big {
+  font-family: var(--type-display-family);
+  font-size: var(--type-display-size);
+  font-weight: var(--type-display-weight);
+  line-height: var(--type-display-line-height);
+}
+
+.type-heading {
+  font-family: var(--type-heading-family);
+  font-size: var(--type-heading-size);
+  font-weight: var(--type-heading-weight);
+  line-height: var(--type-heading-line-height);
+}
+
+.type-wordmark {
+  font-family: var(--type-wordmark-family);
+  font-size: var(--type-wordmark-size);
+  font-weight: var(--type-wordmark-weight);
+  line-height: var(--type-wordmark-line-height);
+}
+
+.type-item {
+  font-family: var(--type-item-family);
+  font-size: var(--type-item-size);
+  font-weight: var(--type-item-weight);
+  line-height: var(--type-item-line-height);
+}
+
+.type-body {
+  font-family: var(--type-body-family);
+  font-size: var(--type-body-size);
+  font-weight: var(--type-body-weight);
+  line-height: var(--type-body-line-height);
+}
+
+.type-label {
+  font-family: var(--type-label-family);
+  font-size: var(--type-label-size);
+  font-weight: var(--type-label-weight);
+  line-height: var(--type-label-line-height);
+}
+
+.type-caption {
+  color: var(--color-text-muted);
+  font-family: var(--type-caption-family);
+  font-size: var(--type-caption-size);
+  font-weight: var(--type-caption-weight);
+  line-height: var(--type-caption-line-height);
+}
+
+.type-status {
+  color: var(--color-danger);
+  font-family: var(--type-status-family);
+  font-size: var(--type-status-size);
+  font-weight: var(--type-status-weight);
+  line-height: var(--type-status-line-height);
+}
+
+.type-numeric {
+  font-family: var(--type-numeric-family);
+  font-size: var(--type-numeric-size);
+  font-weight: var(--type-numeric-weight);
+  line-height: var(--type-numeric-line-height);
+  font-variant-numeric: var(--type-numeric-font-variant-numeric);
+}
+
+.brand--specimen {
+  margin-block: var(--space-2);
+}
+
+.specimen-list {
+  margin: 0;
+  padding-inline-start: var(--space-5);
+  color: var(--color-text-muted);
+  display: grid;
+  gap: var(--space-2);
+  font-family: var(--type-body-family);
+  font-size: var(--type-body-size);
+  font-weight: var(--type-body-weight);
+  line-height: var(--type-body-line-height);
+}

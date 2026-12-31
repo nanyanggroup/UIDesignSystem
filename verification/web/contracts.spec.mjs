@@ -15,6 +15,17 @@ test('exact identity, durable readback and reachable dialog dismissal', async ({
   await expect(page.getByLabel('Account ID')).toHaveValue('07');
   await expect(page.getByRole('listitem')).toHaveText(['07']);
   await page.screenshot({ path: testInfo.outputPath('saved.png'), fullPage: true });
+  // Near-miss IDs must not match, and an unsaved query must not replace the saved identity.
+  await page.getByLabel('Account ID').fill('7');
+  await expect(page.getByRole('listitem')).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByLabel('Account ID')).toHaveValue('07');
+  await page.getByLabel('Account ID').fill('A07');
+  await expect(page.getByRole('listitem')).toHaveText(['A07']);
+  await page.getByRole('button', { name: 'Save selection', exact: true }).click();
+  await page.reload();
+  await expect(page.getByLabel('Account ID')).toHaveValue('A07');
+  await expect(page.getByRole('listitem')).toHaveText(['A07']);
   const open = page.getByRole('button', { name: 'Preview selection', exact: true });
   const dialog = page.getByRole('dialog', { name: 'Selection preview' });
   for (let i = 0; i < 5; i++) {
@@ -34,6 +45,29 @@ test('exact identity, durable readback and reachable dialog dismissal', async ({
   await expect(open).toBeFocused();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(errors).toEqual([]);
+});
+
+test('five rapid retargets keep position and the last intent without locking input', async ({ page }, testInfo) => {
+  await page.goto('/');
+  const indicator = page.locator('#indicator');
+  const reduced = testInfo.project.name === 'reduced';
+  for (const name of ['Queue', 'Overview', 'Results', 'Queue', 'Overview']) {
+    const previous = reduced ? null : await indicator.evaluate(node => node.getBoundingClientRect().x);
+    const tab = page.getByRole('tab', { name, exact: true });
+    await tab.click();
+    await expect(tab).toHaveAttribute('aria-selected', 'true');
+    if (!reduced) {
+      const start = await pauseAt(indicator, 0);
+      expect(Math.abs(start.x - previous)).toBeLessThan(0.75);
+      await pauseAt(indicator, 0.4);
+    }
+  }
+  if (!reduced) await indicator.evaluate(node => node.getAnimations().forEach(animation => animation.play()));
+  const overview = page.getByRole('tab', { name: 'Overview', exact: true });
+  await expect(page.getByRole('tab', { selected: true })).toHaveCount(1);
+  await expect(page.getByRole('tabpanel')).toHaveText('Run overview');
+  await expect.poll(async () => Math.abs((await indicator.boundingBox()).x - (await overview.boundingBox()).x)).toBeLessThan(0.75);
+  await expect.poll(() => indicator.evaluate(node => node.getAnimations().length)).toBe(0);
 });
 
 // Seek the browser's real animation, not a fixture-owned imitation clock.

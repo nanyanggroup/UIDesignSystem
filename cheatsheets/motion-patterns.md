@@ -1,6 +1,6 @@
 # Need an effect? Pick one owner and one measurable contract
 
-Start with the existing host engine. This condenses the supplied effect-catalog categories into product lookup rows; it is not a requirement to implement every effect or install every library. For optional setup/licensing use the [ecosystem guide](../integrations/motion-ecosystem.md). For a real change use the [acceptance slice](../templates/acceptance.md).
+Start with the existing host engine. This condenses the supplied effect-catalog categories into product lookup rows; it is not a requirement to implement every effect or install every library. For the original 40 numbered labels and their ownership boundaries see `cheatsheets/motion-index-40.md`. For optional setup/licensing use the [ecosystem guide](../integrations/motion-ecosystem.md). For a real change use the [acceptance slice](../templates/acceptance.md).
 
 ## Twelve product patterns cover recurring work
 

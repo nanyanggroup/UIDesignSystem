@@ -1,6 +1,8 @@
 # Windows: test inside the host, then check the OS boundary
 
-[wpf/Harness.csproj](wpf/Harness.csproj) is a runnable .NET 8 WPF fixture with an STA dispatcher, actual controls, routed Click, result assertion and two rendered PNGs. It writes `inspected: false`. It does not pretend to be an OS mouse driver or a product integration.
+[wpf/Harness.csproj](wpf/Harness.csproj) is a runnable .NET 8 WPF fixture with an STA dispatcher, actual controls, routed Click, exact `07`/`A07` result assertions and three rendered PNGs (default, saved, prefixed). The prefixed case rejects a normalizer that passes `07` but strips the `A`. It writes `inspected: false`; record actual inspection separately. It does not pretend to be an OS mouse driver or a product integration.
+
+[Selected handoff fixture](wpf/approved-handoff.json) independently fixes the selected revision, window size, margin, native-control order, action and initial identity. The actual WPF tree is checked against it before the actions. Its approval is synthetic test input, not a user's real product approval; this establishes mapping invariants, not whether a model repeats questions or reopens an approved design. The existing visual layout is unchanged.
 
 From the system root, choose a **new** private output directory:
 

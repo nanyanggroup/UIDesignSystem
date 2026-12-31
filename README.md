@@ -1,101 +1,74 @@
-# AI Design & Engineering System
+# ProductCraft
 
-An installable, task-scoped skill system for teams designing and coding consumer products, commercial desktop apps and dense B-end workbenches with AI. It connects product decisions and visual exploration to component engineering, motion, copy and tested outcomes across Web, Windows Desktop and Mobile.
+本机已保留 [版本与离线实装入口](releases/index.html) 和 [安装、校验、撤回说明](releases/README.md)。本目录源码仍是 preview.9。试用隔离候选请使用版本目录中的 ZIP，不要把下方源码安装命令当作候选安装命令。
 
-**Start with the installer and one real acceptance slice.** Do not paste the research library into an agent's context or install both historical skills.
+独立的 AI 产品设计与工程研发系统，暂定名 ProductCraft。保留产品定义、设计探索、组件工程、交互动效、文案和验收六项能力，通过一个入口按当前交付意图读取；普通代码工作另有计划、TDD、调试、审查与完成证据流程。不要求安装 Open Artifacts、superpowers-zh 或旧 baoyu，也不包含它们的编辑器、daemon、插件或自动更新器。
 
-## Install into an existing project
+## 一条路径上手
 
-Requires Node.js 22+; the installer has no npm dependencies. Run from this directory in Windows PowerShell. These examples assume the project directories already exist and do not modify their application code:
+需要 Node.js 22+ 和已有 AI 编码宿主。从本目录运行，目标必须是已存在的项目目录：
 
-```powershell
-node scripts/install.mjs --target D:\Projects\AutoMatePro --dry-run
-node scripts/install.mjs --target D:\Projects\AutoMatePro
-node scripts/install.mjs --target D:\Projects\AichaNexus --dry-run
-node scripts/install.mjs --target D:\Projects\AichaNexus
+```powershell copy Copy Install Command
+node scripts/install.mjs --target D:\Projects\YourProduct
 ```
 
-Copy is the portable team default: it writes six directories into `.agents/skills/` and supporting recipes into `.ai-design/`. It excludes node_modules, test evidence and build outputs. Review and commit those copies in the consuming repository when ready. It refuses differing destinations before writing; it never silently overwrites project edits. Repeating an unchanged installation is safe.
+重载宿主技能后，确认它列出 **using-productcraft**，然后发送：
 
-- For Claude Code, add `--host claude` to use `.claude/skills/`.
-- For a **new project with no AGENTS.md**, add `--agents` to install the short policy. For an existing project, merge [templates/AGENTS.md](templates/AGENTS.md) manually and retain its rules and commands. Claude projects may need a CLAUDE.md pointer to AGENTS.md.
-- For local system authors, add `--mode link` to create Windows directory junctions. Changes follow this checkout immediately. Junctions are not portable Git content; teams should use copy mode.
-- `--help` prints the CLI contract. Updates/uninstall and activation are covered in [project setup](templates/project-setup.md).
-
-Installation does not configure MCP, install platform test dependencies or prove that your host discovered skills. Reload the agent and confirm it lists all six skills. No real AutoMatePro/AichaNexus installation was performed during this upgrade.
-
-## Choose the skill for the current decision
-
-| Task | Skill | Output / gate |
-| --- | --- | --- |
-| Define user task, flow, identity, async/batch behavior | [shaping-products](skills/shaping-products/SKILL.md) | Small product/state contract and independent acceptance cases |
-| Find from-zero inspiration, extract taste and compare directions | [exploring-design-directions](skills/exploring-design-directions/SKILL.md) | Reference → Measured Rules → Novel Application; one direction by default |
-| Build components, tokens and platform UI | [building-interface-systems](skills/building-interface-systems/SKILL.md) | Reused semantic system, accessible states and real-host layout |
-| Implement motion, gestures and performance | [crafting-interface-motion](skills/crafting-interface-motion/SKILL.md) | Interruptible transitions and measured expensive paths |
-| Remove redundant copy and visual noise | [refining-interface-copy](skills/refining-interface-copy/SKILL.md) | Clear actions, consequences and recovery without repeated scaffolding |
-| Verify an actual edit | [verifying-product-interfaces](skills/verifying-product-interfaces/SKILL.md) | Real controls, assertions/readback, inspected captures and rerun |
-
-Each entrypoint is short and loads focused references only when relevant. Project facts and approved design tokens stay authoritative. Consumer personality does not require decorative glass, and workbench density does not excuse unreadable text or inaccessible controls.
-
-## Six pillars have an actionable home
-
-| Pillar | Operational resource | Acceptance boundary |
-| --- | --- | --- |
-| 设计 / Design | [Consumer, BI, 中台, 客服 and H5/App playbooks](skills/shaping-products/references/scenario-playbooks.md) | Task, context, commercial consequence and cross-area behavior before decoration |
-| 灵感 / Inspiration | [Curated shipped references and taste extraction](skills/exploring-design-directions/references/taste-extraction.md), [study template](templates/reference-study.md) | Measured facts versus inferred rules; apply to an original component absent from the source |
-| UI | [Visual craft](skills/building-interface-systems/references/visual-craft.md), [token adherence](skills/building-interface-systems/references/token-adherence.md) | Geometry, elevation, Chinese/Latin type and accessible states in the real container |
-| UX | [State and chain-reaction contracts](skills/shaping-products/references/state-contracts.md), [Chinese microcopy](skills/refining-interface-copy/references/chinese-microcopy.md) | Five distinct empty/boundary states, exact batch counts, safe retry, no prototype-copy leakage |
-| 动效 / Motion | [Stack selector](cheatsheets/motion-patterns.md), [spatial continuity](skills/crafting-interface-motion/references/spatial-continuity.md), [Animate UI](integrations/animate-ui.md) | One property owner, interruption, live reduced motion and measured host costs |
-| 验收 / Verification | [Real-host recipes](verification/README.md), [acceptance slice](templates/acceptance.md) | Independent business inclusion/exclusion; assertions, personal inspection and unrun boundaries recorded separately |
-
-The 2026-12-26 hardening incorporates a read-only comparison with AichaFolio's active skills and engineering docs. Its reusable lessons cover client-area/DPI limits, user-controlled queue following, uncertain-write reconciliation, output-content checks and packaged-build identity. No AichaFolio file was edited and no domain-specific operation was imported. Animate UI is optional: its v2 packages differ from old registry tutorials, and its **MIT plus Commons Clause** license is not plain MIT.
-
-Use the [motion-pattern lookup](cheatsheets/motion-patterns.md) for twelve product effects, six stack choices and production restraint rules. Load [spatial continuity](skills/crafting-interface-motion/references/spatial-continuity.md) for shared-element/container navigation, the matching [scenario playbook](skills/shaping-products/references/scenario-playbooks.md) for BI/中台/客服/mobile tasks, and [token adherence](skills/building-interface-systems/references/token-adherence.md) for theme handoffs or style drift. Installation includes these resources automatically; the motion entrypoint names both source and installed lookup paths because the two directory layouts differ.
-
-For the first AutoMatePro task, invoke `shaping-products`, read the actual solution/platform and define the archive slice: exact IDs `07` versus `A07`, two successes (one warning), one failure, one pending, retry without repeating successful writes. Use the [desktop adapter](verification/desktop/README.md) with the real window and isolated output files.
-
-For the first AichaNexus task, inspect its actual framework rather than assuming it is Web or Expo. Define the current task and, if it includes AI generation, draft/queued/streaming/cancel/reconnect ownership. Choose the matching [verification recipe](verification/README.md), connect real locators/fixtures and assert durable readback. The bundled Web fixture is only a tested starting point.
-
-## Repository map
-
-```text
-skills/
-  shaping-products/                 SKILL.md + state contracts + scenario playbooks
-  exploring-design-directions/      SKILL.md + taste extraction + canvas handoff
-  building-interface-systems/       SKILL.md + visual/platform/token craft + contrast CLI
-  crafting-interface-motion/        SKILL.md + interruption/performance + spatial continuity
-  refining-interface-copy/          SKILL.md + Chinese C-end/B-end microcopy
-  verifying-product-interfaces/     SKILL.md + references/evidence.md
-scripts/                            install.mjs, validate.mjs
-tests/                              distribution/installer regression tests
-templates/                          AGENTS.md, project-setup.md, acceptance.md, reference-study.md
-cheatsheets/                        ui.md, performance.md, motion-patterns.md
-integrations/                       ecosystem + Animate UI guides, live Dinggao probe
-verification/
-  web/                              locked Playwright fixture and adapter
-  desktop/                          WPF harness, Avalonia recipe, ffmpeg helper
-  mobile/                           Maestro flow and Expo/device recipe
-docs/                               current audit, comparison, verification results
-archive/                            original-file manifest and replaced baselines
-design/                             untouched optimized and old local skill trees
-case-studies/, prompts/, prototypes/ historical material, excluded from install
+```text copy Copy First Task
+使用 ProductCraft，先读本项目已有决定和代码，继续当前任务；只补未决问题，在真实栈实现并提供测试与未验证边界。
 ```
 
-The original three numbered docs also remain as historical research. [Preservation and history](archive/README.md) explains their status; they are not another policy layer. The [system audit](docs/system-audit.md) records weak spots, and the [source comparison](docs/source-comparison.md) explains the foundational inputs, motion ecosystem, AichaFolio delta and Animate UI decisions. The [integration guide](integrations/README.md) divides optional tools by responsibility instead of installing competing policies.
+安装默认只添加 `.agents/skills/using-productcraft` 一个发现入口，六项能力和工程资源放在 `.ai-design/`。没有后台服务、网络依赖、全局配置修改或业务代码写入。宿主未发现技能时，可以显式让它读 `.agents/skills/using-productcraft/SKILL.md`；文件复制成功不等于已加载或效果通过。
 
-## Run checks before distribution
+- Claude Code 加 `--host claude`，入口放在 `.claude/skills/`。不替用户修改 CLAUDE.md。
+- 先看写入计划加 `--dry-run`；只有空项目需要 `--agents` 添加短规则，已有规则人工合并。
+- 六个旧名称仍可显式指向 `.ai-design/skills/<旧名>/SKILL.md`。旧宿主确需六个发现入口时显式用 `--profile legacy`，与默认单入口二选一，不能叠装。
+- `--mode link` 是本地作者用的 junction 模式，会跟随源目录变化，不适合作为可移植团队安装或自动升级目标。
 
-```powershell
+安装与激活、旧版迁移、冲突和回退见 [项目接入](templates/project-setup.md)。本次只在临时项目验证安装，没有安装到任何业务项目。
+
+## 入口只读取当前决定需要的资源
+
+| 当前交付意图 | 直接资源 | 完成边界 |
+| --- | --- | --- |
+| 代码变更、计划、故障与测试 | [独立工程流程](engineering/workflow.md) | 复用批准范围，按规模拆分，记录红绿测试、根因、审查和真实命令结果 |
+| 设计规范、令牌与页面继承 | [design-spec 模板](templates/design-spec.md)、[检查器](tools/design-spec.mjs) | 用户/任务/证据与分层决定、语义令牌、精确例外；新页面继承一套规范，规范变更跨页验证 |
+| 新任务、流程与业务状态 | [shaping-products](skills/shaping-products/SKILL.md) | 小型任务／状态契约，独立预期与写入边界 |
+| 未定视觉方向、参考研究 | [exploring-design-directions](skills/exploring-design-directions/SKILL.md) | 可测规则与有区别的方向；已批稿不重新探索 |
+| 已批稿、品牌与真实组件 | [building-interface-systems](skills/building-interface-systems/SKILL.md) | 复用原组件与语义令牌，映射到实际平台 |
+| 产品动效、手势和中断 | [crafting-interface-motion](skills/crafting-interface-motion/SKILL.md) | 当前呈现位置接续、最后意图、减弱动效；不是影片制作 |
+| 局部文案与去冗余 | [refining-interface-copy](skills/refining-interface-copy/SKILL.md) | 保持已批布局，准确反映结果与恢复动作 |
+| UI 修改后的验收 | [verifying-product-interfaces](skills/verifying-product-interfaces/SKILL.md) | 真实控件、持久化读回、非默认状态与已检查画面 |
+
+先查项目事实与当前审批，只读匹配的条件参考，溯源文档不加入每次必读。新产品/新页面先 `shaping-products` 定义用户、任务、成功结果、未验证假设与设计表达，视觉未定再 `exploring-design-directions` 查平台标准/真实案例并做代表场景试验，按 [typography-specimen 模板](templates/typography-specimen.md) 用宿主真实字体渲染排版与品牌样张、审过核对场景后再改页面，随后沉淀 `templates/design-spec.md` 规范；已有规范的产品/页面先读规范、令牌和组件并继承，只在相关决定变化时重开讨论，文案或局部动效修复保持窄路径。消费者首页、密集工作台与 BI 采用不同任务密度，不固化字体、玻璃、插画、渐变或三方案模板。参考入口包括 [场景手册](skills/shaping-products/references/scenario-playbooks.md)、[视觉规则提取](skills/exploring-design-directions/references/taste-extraction.md)、[排版与品牌方法](skills/building-interface-systems/references/typography-and-brand.md)、[动效速查](cheatsheets/motion-patterns.md)、[空间连续性](skills/crafting-interface-motion/references/spatial-continuity.md) 和 [中文文案](skills/refining-interface-copy/references/chinese-microcopy.md)。
+
+可运行的 [拾页设计规范示例](verification/design-system/README.md) 演示 [排版与品牌样张](verification/design-system/typography-specimen.html) 以及资料库/核对两页共享同一份 `design-spec.json` 生成的 `tokens.css` 与 `app.css`：主题侧栏带入对应资料范围、同表面对齐的资料行、首屏记录可见且底栏不遮挡、警告保留与安全重试、模拟说明在产品框架外，以及正常速度录制脚本 `record-demo.mjs`。`tools/design-spec.mjs` 只从规范生成共享 CSS，并在检查时拒绝过期 CSS、缺少页面引用、原始样式值与未命中例外；`verify-typography.mjs` 用 Edge CDP 读取真实用于字形的字体并核验字阶、字重、标记/字标/标题比例与名称/元数据分层。静态扫描、令牌数量和行数都不代表审美、品牌契合或真实用户理解。
+
+## 只读盘点能运行，但不冒充组件编译器
+
+内置 [源码盘点工具](engineering/source-inventory.md) 支持显式列出的 JSON／逐行 CSS 令牌和组件来源清单，不执行源码、不改源项目。它产生来源哈希、未解析项和增量差异，遇到本地产物编辑、链接或越界路径时拒绝更新。它不能解析任意 TS／XAML 表达式、证明组件导出可用或代替真实渲染。
+
+原生构建、控件和预览优先。只有需要专用可编辑画布、报告或影片时才使用可用的 OA；记录作品维护者，继续使用其真实组件与绑定，不再开平行访谈。[共存边界](integrations/skill-coexistence.md) 说明三套同时参与时的阶段所有权，[交接模板](templates/design-handoff.md) 保存选定版本、已答问题和审批对象。上游方法和执行运行时是两类能力，不把复制手册当成功能安装。
+
+## 本地验证与证据
+
+```powershell copy Copy Verification Commands
 npm.cmd run check
 npm.cmd test
+node tools/design-spec.mjs check --spec verification/design-system/design-spec.json --root verification/design-system
+node verification/evaluation/verify-typography.mjs --root verification/design-system --page review.html --out .amp/in/artifacts/type-review-01
+node verification/evaluation/verify-product.mjs --root verification/design-system --page browse.html --out .amp/in/artifacts/browse-verify-01
+node verification/evaluation/verify-batch.mjs --root verification/design-system --page review.html --out .amp/in/artifacts/batch-verify-01
+node verification/design-system/record-demo.mjs --out .amp/in/artifacts/demo-verify-01
 npm.cmd --prefix verification/web ci
 npm.cmd --prefix verification/web test
-dotnet run --project verification/desktop/wpf/Harness.csproj -- .amp/in/artifacts/wpf-run-01
-node integrations/probe-dinggao.mjs
+dotnet run --project verification/desktop/wpf/Harness.csproj -- .amp/in/artifacts/wpf-new-run
 ```
 
-Choose a new WPF evidence directory on every run. Web defaults to installed Microsoft Edge; its package has a lockfile. WPF requires Windows, .NET 8 WindowsDesktop and an interactive session. ffmpeg and Maestro are optional platform tools, not hidden installer side effects. [Verification results](docs/verification-results.md) distinguish executed fixture checks from unrun Avalonia, native-mobile and consuming-product tests.
+WPF 输出目录必须全新，需要 Windows、.NET 8 WindowsDesktop 与交互桌面。Web 默认使用已安装 Edge。平台依赖不随 ProductCraft 安装；[验证适配器](verification/README.md) 是示例，不是业务项目已验收。评估验证器区分方向探索与产品交付，并附缺陷副本回归。自动断言、实际查看截图、正常速度动效、设备性能和模型效果分别记录。
 
-`check` verifies strict UTF-8/nonempty text, JSON/JS syntax, current-file whitespace, six complete skill/resource trees, bounded entrypoint frontmatter/triggers, internal relative links/anchors and all 35 original SHA-256 hashes plus the unchanged manifest. The canonical frontmatter intentionally permits only name and quoted description; it does not claim to parse arbitrary YAML or evaluate trigger relevance. Tests byte-compare both Agents and Claude copy installations in fresh temporary Git projects and reject missing recipes, malformed skills, changed originals, unsafe destinations and collisions. Read a screenshot after taking it; no script can automatically certify visual judgment.
+维护文档：[设计规范升级与验证](docs/design-spec-upgrade.md)、[设计规范产品级修订](docs/design-spec-revision.md)、[排版、品牌与渲染核验](docs/typography-brand-revision.md)、[ProductCraft 实施记录](docs/productcraft-implementation.md)、[版本对照](docs/skill-coexistence-audit.md)、[上轮升级证据](docs/evolution-audit.md)、[知识准入与淘汰](docs/knowledge-lifecycle.md)、[匿名盲评材料](verification/evaluation/README.md)。[找件专项试验](docs/lookup-trial.md)使用独立题面，不涉及旧封存评测。
 
-This repository is private/unpublished source material, not an npm package release. No upstream mixed-license prompt corpus, paid source, credentials, telemetry or background updater is bundled. Review original/upstream licensing before redistributing material; provenance is documented rather than replaced by a blanket license assertion.
+源码目录仍为 `D:\Projects\UIDesignSystem`。`entry/` 是单入口，`skills/` 保留六项独立能力，`engineering/` 和 `tools/` 提供工程规程与盘点工具，`templates/` 存交接和执行记录，`verification/` 存可运行示例，`docs/` 存维护证据。`archive/`、`design/`、历史研究与 35 份原件不进入默认安装，也不作为运行时政策全文加载。
+
+这是未发布的私有候选 `1.1.0-preview.9`（上一候选 `1.1.0-preview.8`）。日常按[路由指南](engineering/routing.md)选择当前步骤。复核来源、失败案例和未验证项见[判断覆盖清单](docs/design-coverage.md)。没有复制上游整套提示词或声称取得新的许可；可选 Animate UI 的 MIT plus Commons Clause 也不等于纯 MIT。对外分发前仍需核对来源许可和实际安装闭包。

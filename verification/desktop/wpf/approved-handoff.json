@@ -1,0 +1,14 @@
+{
+  "selectedRevision": "desktop-candidate-B-fixture-v1",
+  "approval": "test-only approved appearance; not a user product approval or release",
+  "maintainer": "ProductCraft verification fixture",
+  "platform": "WPF",
+  "windowWidth": 720,
+  "windowHeight": 400,
+  "contentMargin": 24,
+  "namedControlOrder": ["AccountId", "SaveSelection", "Result"],
+  "action": "Save selection",
+  "initialIdentity": "A07",
+  "fixedDecisions": ["native controls", "single vertical task", "exact business identity"],
+  "notApproved": ["new brand", "alternative layout", "real service", "release"]
+}

@@ -2,6 +2,8 @@
 
 Read only the matching archetype. These are starting contracts, not compulsory screen templates. Keep the approved project layout; combine playbooks only when the task crosses domains. Define the dataset, context, primary action and independent acceptance result before choosing effects.
 
+Additional domain references, loaded only for their deliverable: [multi-end consumer products](consumer-multi-surface.md), [industrial vision and equipment training](industrial-and-training.md), [websites and visual communication](../../exploring-design-directions/references/web-and-visual-communication.md).
+
 ## Commercial consumer and professional desktop: keep the object recognizable
 
 - Define acquisition/onboarding, repeated work and completion separately. Give a first-time user one useful next action and a truthful result preview. Once data exists, let the work object take the space; do not keep a giant onboarding form, empty table headers or decorative zero tiles above it.

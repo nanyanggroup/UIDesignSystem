@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ProductCraft · 本地发行</title>
+<style>
+a[hidden]{display:none}
+*{box-sizing:border-box}body{max-width:1100px;margin:auto;padding:0 clamp(16px,4vw,52px) 60px;background:#f6f6f2;color:#192e31;font:16px/1.7 'Segoe UI','Microsoft YaHei UI',sans-serif}header,nav,section{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 18px}header{padding-block:15px;border-bottom:1px solid #b9c7c5}header b{font-size:21px}h1{font-size:clamp(24px,4vw,36px);margin:26px 0 0}p{margin:8px 0;color:#405657}a{color:#075e55;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}a:focus-visible,summary:focus-visible{outline:3px solid #a24525;outline-offset:2px}nav{justify-content:start}nav a:first-child{padding:0 16px;background:#105c55;color:#fff;text-decoration:none;border-radius:5px}section{border-top:1px solid #c5cfca;margin-top:18px;padding-top:12px;justify-content:start}h2{font-size:19px;margin:0 auto 0 0}small{display:block;color:#526968;overflow-wrap:anywhere;font:14px/1.6 Consolas,monospace}summary{cursor:pointer;padding:12px 0;font-weight:bold}details{border-top:1px solid #c5cfca;margin-top:20px}article{display:flex;align-items:center;flex-wrap:wrap;gap:2px 18px}article b{min-width:58px}article a{font-size:15px}footer{margin-top:18px}footer a{margin-right:18px}
+details article{border-top:1px solid #dbe1dd;padding:4px 0}details article:has(a[href$=".txt"]){background:#e8eeea;padding-inline:6px}details em{font-style:normal;color:#90351e;font-size:14px;flex-basis:100%}
+@media(max-width:570px){details article{column-gap:12px}details article b{align-self:flex-start;padding-top:8px}details article:has(a[href$=".webm"]){display:grid;grid-template-columns:62px auto auto auto;justify-content:start}details article a:nth-of-type(4){grid-column:2}details article em{grid-column:1/-1}}
+</style>
+<header><b>ProductCraft</b><a href="README.md">安装、校验与撤回</a></header>
+<h1>现用 preview.9，2.0 仅供试用</h1>
+<p id="decision">桌面选纸达到预设门槛。工业载盘缺一份实装，另外两份中只有一份通过专业评审并独胜。2.0 不替换现用版。</p>
+<nav><a href="../.amp/in/artifacts/pc2/final9/index.html">查看实装、录像与旧稿 →</a><a href="#trials">本轮验收</a><a href="../.amp/in/artifacts/pc2/final9/history.html">历史实验</a></nav>
+<section><h2>1.1.0-preview.9 · 现用版</h2><a href="1.1.0-preview.9/ProductCraft-1.1.0-preview.9.zip" download>取回原包</a><a href="1.1.0-preview.9/manifest.json">96 个文件</a></section>
+<small>SHA-256　0c07e531f4b686492365c9ff1c2d13c02534507ff0d00125e1034528f850c24f</small>
+<section><h2>2.0.0-candidate.8.1 · 实验包</h2><a href="2.0.0-candidate.8.1/ProductCraft-2.0.0-candidate.8.1.zip" download>取回候选包</a><a href="2.0.0-candidate.8.1/manifest.json">125 个文件</a></section>
+<small>SHA-256　b89341b56815f96f0cbb79d3d06990dfcdb0cb6170197641fb6381e881f16b29</small>
+<p>候选按对象、操作后果和输入方式查找示例。试一次个人收藏，再试一次需要核对的放行：两者都能撤销，但只有后者需要明确授权。</p>
+<article><a href="2.0.0-candidate.8.1/source/design/atlas/mark.html">个人标记</a><a href="2.0.0-candidate.8.1/source/design/atlas/action.html">独立授权</a><a href="2.0.0-candidate.8.1/source/design/atlas/charter.md">设计宪章</a><a href="2.0.0-candidate.8.1/source/design/atlas/ledger.md">知识索引</a><a href="../docs/knowledge-lifecycle.md">演进与回退</a></article>
+<section id="trials"><h2>本轮验收</h2><a href="../.amp/in/artifacts/pc2/closing/study/plan.md">预先固定的标准</a></section>
+<p>18 次独立生成，留下 17 份可回放实装。预先平衡生成和展示顺序。生成不看图，评审只看匿名实装截图和录像抽帧，工程另测。没有真人试用。</p>
+<p>桌面候选：工程无阻断 3/3，首稿前实操 3/3，专业通过且独胜 2/3。工业候选：依次为 2/3、2/3、1/3。工业第二轮 C 会话中断，缺卷不补，不缩小分母。</p>
+<article><a href="RESULTS.md">分组结果与试验偏差</a><a href="../.amp/in/artifacts/pc2/closing/study/result.json">逐卷判定与回执</a></article>
+<div id="sheets"></div>
+<footer><a href="../.amp/in/artifacts/pc2/closing/release-node.log">Node 复验</a><a href="../.amp/in/artifacts/pc2/closing/release-web.log">Web 复验</a><a href="../.amp/in/artifacts/pc2/closing/smoke.log">实操与回退</a><a href="../docs/design-coverage.md">原始资料索引</a></footer>
+<p>原卷、录像和日志仅在原机存档，不随 Git 检出或安装包复制。</p>
+<script>
+const archive = new Image();
+const localLinks = document.querySelectorAll('a[href^="../.amp/"]');
+for (const link of localLinks) link.hidden = true;
+archive.onload = () => {
+for (const link of localLinks) link.hidden = false;
+const root='../.amp/in/artifacts/pc2/closing/study/';
+const groups=['无包,候选,原版','原版,无包,候选','候选,原版,无包','候选,无包,原版','无包,原版,候选','原版,候选,无包'];
+const issues={'3B':'撤销后丢失焦点。','3C':'写出实装后中断，长按后丢失焦点。','4C':'自报超出工具预算一次。','5A':'确认键松开后再按，150 毫秒内的新操作未被受理。'};
+for(const [i,title] of ['桌面选纸','载盘复核'].entries()){
+ const sheet=document.createElement('details');sheet.innerHTML=`<summary>${title} · 原卷与证据</summary>`;document.querySelector('#sheets').append(sheet);
+ for(let j=1;j<=3;j++){
+  const n=i*3+j;sheet.insertAdjacentHTML('beforeend',`<article><b>第 ${j} 轮</b><a href="${root}plates${n}.txt">独立图评</a><a href="${root}engineering${n}.lock.json">工程判定</a></article>`);
+  for(const a of 'ABC'){
+   if(n===5&&a==='C'){sheet.insertAdjacentHTML('beforeend','<article><b>C 候选</b>会话中断，无实装。本轮不计独胜。</article>');continue}
+   const f=root+'run'+n+'/'+a;sheet.insertAdjacentHTML('beforeend',`<article><b>${a} ${groups[n-1].split(',')['ABC'.indexOf(a)]}</b><a href="${root}blind${n}/${a}.html">操作原卷</a><a href="${f}0.png">首屏</a><a href="${f}6.png">窄窗</a><a href="${f}.webm">操作录像</a><a href="${f}.json">状态回读</a>${issues[n+a]?`<em>${issues[n+a]}</em>`:''}</article>`)}
+ }
+}
+};
+archive.src = '../.amp/in/artifacts/pc2/closing/study/run1/A0.png';
+</script></html>

@@ -5,7 +5,8 @@
 - Treat `07` and `A07` as different business IDs. Display names and row indices are not keys.
 - A checked row, the row with keyboard focus and the object in a detail panel can differ. Refresh/reorder/filter must preserve or explicitly clear each by stable ID.
 - Bulk actions name their scope: selected visible rows, selected across pages, or every result. Show hidden selections and permission exclusions before writing.
-- No data, no match, no selection, missing configuration and every option off need different actions. Do not use one reassuring success illustration for all five.
+- No data, no match, no selection, missing configuration and every option off need different actions. Denied access and offline reads do not establish that the collection is empty.
+- Track delivery and completeness independently. A saved file can still lack a required attachment. Read back the file and compare the required manifest separately. A warning may annotate a write yet block approval; remove write retry after confirmation, not the missing-material action.
 
 ## Cross-area chain reaction has one business owner
 
@@ -26,6 +27,12 @@ On retry, name exactly which work repeats. Do not replay successful exports, pay
 Separate requested, accepted, running, stopped, delivered and **outcome unknown**. A timeout or closed client cannot prove the server did nothing; cancellation can stop new work without undoing in-flight writes or required recovery. A preview may call a mutating service or switch shared settings: inspect its actual boundary before labeling it read-only. Retain recovery records, reconcile the original operation and protect against late completion before any replay.
 
 For long queues, real progress drives counts; an activity animation only indicates waiting. Show time since last progress rather than filling percentages from a clock. Pause auto-follow when the user scrolls, selects, types or filters; an explicit “Return to active” resumes it. Preserve object/viewport anchors when work ends. Pausing follow does not cancel work, and scheduler order does not silently become the user's chosen sort.
+
+## Request generations, late results and shared identity
+
+Key every read by object identity plus view/scope (tenant, account set, filters, period, request generation). An older response that arrives after a newer selection or query may never update the current view. The current selection/edit/scope changes synchronously; the old request is marked superseded or its response ignored, not just overwritten later. For side-effecting writes, request generation alone cannot prevent duplicate execution: reconcile by operation ID before retry, and never let a late refusal erase a newer local intent without showing the conflict.
+
+For shared elements or detail return, match stable object ID plus source/origin and role, never row index or title alone. If the original list reorders, filters or disappears, fall back to a stable list and restore focus to the object or its valid container. A source request may carry a preview of affected scope (contained vs intersected, batch scope, target context) before commit; after deletion or version change, invalidate the preview instead of applying stale scope.
 
 Share expensive reads only with a full context/identity/version key, bounded memory and an explicit lifetime. Recheck permissions and source identity on reuse; failed/cancelled results cannot become successful cache entries. Keep per-output ordering, exclusions and decisions independent. Compare one item alone with the same item inside an asymmetric mixed batch; they must produce the same allowed content without cross-item leakage. A cache hit is not proof of freshness or ownership.
 

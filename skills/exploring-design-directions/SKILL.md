@@ -1,18 +1,38 @@
 ---
 name: exploring-design-directions
-description: "Finds from-zero inspiration, extracts measurable reference rules, and explores product UI directions. Use for taste research, reference screenshots, visual language, or layout comparisons; not routine implementation of an approved design."
+description: "Explores unresolved directions, proofs a chosen design, and prepares posters or illustrations. Use for direction choice, representative proofs, visual communication or reference study; not routine UI implementation."
 ---
 
 # Explore without contaminating production
 
-Read the shape contract and existing tokens first. Default to **one** direction for an implementation request; build two or three only when comparison resolves a real decision or the user requests variants.
+## Required
 
-For a new visual language or a request to learn from another product, read [taste extraction](references/taste-extraction.md): Reference → Measured Rules → Novel Application. Start from shipped task flows, then test the extracted rules on a component absent from the reference. An approved direction needs no new inspiration round.
+Inherit the brief, approved decisions and tokens. Follow only the current stage:
 
-1. Record what is fixed (content, approved skeleton, brand, platform) and what may vary. Give each direction a named axis and a tradeoff. Recoloring one layout is not a new direction.
-2. Use an isolated route in the existing stack, or a local HTML canvas when no stack exists. Keep realistic content and identical task scope. Show full-size artboards at target viewports; thumbnails help navigation, not quality judgments.
-3. Separate visual comparisons from interactive prototypes. A static direction cannot prove focus, recovery, persistence or motion. An interactive prototype must wire the representative task and label any simulated services.
-4. Render each direction, check console/assets/overflow and personally inspect captures. Compare the baseline at the same size. Ask for a choice when the decision belongs to the user; do not silently integrate your favorite.
-5. Promote only the selected direction. Map tokens, components, states and assets to the real framework; remove temporary selectors, CDN dependencies and demo data from the production path. Recheck the final host.
+- Poster or illustration: use [visual communication](references/web-and-visual-communication.md) for the routed stage instead of the UI workflow below. Build the chosen composition without reopening exploration.
+- Product `explore`: use [direction exploration](references/direction-exploration.md) and steps 1–4. Compare 2–3 distinct paths on the same task. For lookup, describe how each path gets from the available clue to the first discriminating choice. Layout, order and interaction may change together; do not attribute the result to one variable.
+- Product `proof`: use step 5 on the supplied direction. If it is missing, request the missing decision. Lock data, wording, viewport and state; change one disputed relationship. Then keep both treatments and change the data so the proposed cue stops distinguishing the objects. Record where the choice fails. An untested choice stays a trial.
 
-Read [canvas handoff](references/canvas-handoff.md) for the minimum exploration record and the boundary with oil-ui and baoyu-design. Continue with `building-interface-systems` after selection.
+## Conditional
+
+For product components or image-model concepts, use `skills/building-interface-systems/references/visual-craft.md` before choosing a layout. When image exploration is requested, use the authorized image tool for stills instead of step 2's code. If unavailable, report that gap. Keep the source, rejected drafts and full-frame comparison. Stop before implementation; mark host measurements and interactions pending.
+
+If baoyu-design/Open Artifacts or superpowers-zh participates, read `integrations/skill-coexistence.md` (installed `.ai-design/integrations/skill-coexistence.md`). Reuse recorded answers and stage approvals; do not run a second interview or waive a pending gate.
+
+For learning from a real product read [taste extraction](references/taste-extraction.md): Reference → Measured Rules → Novel Application, with source, missing evidence and non-applicable conditions. For visual/communication deliverables read [websites and visual communication](references/web-and-visual-communication.md). For calibration read [design exercises](references/design-exercises.md). When typography/brand changes, render `templates/typography-specimen.md` and probe actual host fonts/weights before settling a spec; token counts or row counts do not prove first-glance hierarchy. For settling/handoff use `templates/design-spec.md`, `tools/design-spec.mjs`, [canvas handoff](references/canvas-handoff.md) and `templates/design-handoff.md`.
+
+## Work
+
+Match the proof to the costliest error: paper for order, original-size stills for recognition, a storyboard for attention, an interruptible prototype for control. Keep one first pass free of competitors. Hide direction names and narration; have reviewers point to the first object and next move. If both paths collapse to the same decision or both fail, reject both. After selection vary one disputed relation at a time. A horizontal rail can invite discovery; reject it when users must remember hidden values to compare them.
+
+1. Record what is fixed (content, approved skeleton, brand, platform, tokens) and what may vary. Each direction names a real axis and tradeoff; recolouring/rounding/retyping one layout is a variant, not a direction. Keep one route grounded in the task/material and state what a borrowed route must not copy.
+2. Use an isolated route in the existing stack or a local HTML canvas when none exists. Use realistic content and identical task scope; show full-size artboards at target sizes. For each direction note first attention, how the user continues, failure risk and what is sacrificed.
+3. Review before explaining intent: same-size artifacts, observers say what they see/do first, then reveal the idea. Use the axis test; if colour itself carries meaning, test that separately. Keep a useful rejected idea by naming the effect to keep and redesign it in the chosen direction.
+4. Separate visual comparisons from interactive prototypes. A static direction cannot prove focus, recovery, persistence or motion. Label simulations and domain assumptions; do not invent device signals/tolerances. Review/demo controls belong to exploration only, outside the product artboard or explicitly labelled; delivery pages carry none.
+5. Render a representative task at original scale with real-length names/IDs/amounts. Include the hardest choice **before** confirmation, the normal outcome and a wrong turn. Inspect what stays visible together and how the user gets back. Save the accepted and rejected relations, cost and reversal condition for the spec. Proof alone does not approve a standard or authorise production.
+
+If external tools are absent, use the existing stack or local HTML; installation is not a prerequisite.
+
+## Provenance
+
+Distribution `docs/` and `archive/` explain sources, versions and rejected defaults; read only for research or rule changes. Links do not require recursive reading. Stop when the open visual decision, representative proof and acceptance have evidence.

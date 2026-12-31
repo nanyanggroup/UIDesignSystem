@@ -1,0 +1,305 @@
+{
+  "schemaVersion": 2,
+  "project": {
+    "name": "拾页 · 本地资料归档",
+    "version": "1.3.0",
+    "updated": "2026-12-30",
+    "pages": ["browse.html", "review.html", "typography-specimen.html"]
+  },
+  "decisions": [
+    {
+      "id": "U-01",
+      "layer": "universal",
+      "kind": "spec",
+      "tradeoff": "动画只能解释变化，不能用延迟或持续动画换取“更从容”的观感。",
+      "counterexample": "先播完过渡再更新选中/计数，或全部成功后仍提供“可以从上次结果继续”的入口。",
+      "reversal": "若真实业务状态本身未确认，应把它明确表示为不确定状态；不能为动画放宽状态先行的底线。",
+      "decision": "业务状态先于动画：选择、计数、进度阶段与恢复动作在输入或真实阶段结果到达时立即更新；动画只解释变化，不阻塞快路径，也不等待动画结束事件。",
+      "rationale": "用户需要立刻知道输入是否生效、现在可以做什么以及失败后保留了什么；延长或伪造反馈会掩盖真实结果。",
+      "appliesWhen": "任何存在选择、异步工作、错误恢复或过渡的交互界面。",
+      "doesNotApplyWhen": "纯影片或时间线作品；影片的创作时钟不能替代产品输入端的事件与中断。",
+      "status": "approved",
+      "evidence": [
+        { "kind": "local-guideline", "ref": "skills/crafting-interface-motion/SKILL.md", "note": "input → state → linked visuals；reduced motion 不等待完成事件" },
+        { "kind": "official-guidance", "ref": "https://developer.apple.com/design/human-interface-guidelines/progress-indicators", "note": "2026-12-29 查阅：准确描述任务，未知与已知进度分开，进度位置一致" }
+      ]
+    },
+    {
+      "id": "U-02",
+      "layer": "universal",
+      "kind": "spec",
+      "tradeoff": "样张与宿主探针增加前期工作，换取不在整页完成后才发现字体与主次失败。",
+      "counterexample": "CSS 声明无衬线但中文实际回退宋体，或令牌数量和首屏行数通过就宣称排版合格。",
+      "reversal": "纯文案修正且不改版式/字阶时不触发；若目标宿主无法使用 CDP，改用等效实际渲染证据或明确标为未验证。",
+      "decision": "改动界面或品牌前，先在真实长度内容上渲染中文排版与品牌样张并审到合格，再复用到页面；用宿主实际渲染字体/字面与几何核验，不以令牌数量、CSS 声明或首屏行数代替设计验收。",
+      "rationale": "preview.3 的令牌检查与首屏行数全部通过，仍出现整屏宋体、字重不分、字标与页标题同级和等权描边卡片。静态声明与行数不能证明字体实际命中、字重真实存在或主次清楚。",
+      "appliesWhen": "新的界面、视觉重构或品牌/排版规则变化；至少包含核对场景与一个复用页面。",
+      "doesNotApplyWhen": "纯后端、只改文案错别字且不改版式或字阶；也不能用机器检查替代审美与真实用户判断。",
+      "status": "approved",
+      "evidence": [
+        { "kind": "local-measurement", "ref": ".amp/in/artifacts/design-spec-20261229/round3/before/font-render-probe.json", "note": "2026-12-30 实测：标题/字标实际为 Noto Serif SC；YaHei UI 500/600 实际落到 Regular/Bold" },
+        { "kind": "official-guidance", "ref": "https://developer.apple.com/design/human-interface-guidelines/typography", "note": "2026-12-30 查阅：用字重、字号、颜色表达层级；尽量减少字族混用" },
+        { "kind": "official-guidance", "ref": "https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/typography", "note": "2026-12-30 查阅：Windows 字阶与最大/最小尺寸、左对齐与层级原则" }
+      ]
+    },
+    {
+      "id": "P-01",
+      "layer": "platform",
+      "kind": "spec",
+      "tradeoff": "限制页面根部横滚会压缩某些内容密度，需要重新编排而不是依赖横向空间。",
+      "counterexample": "960×640 页面根部横向溢出，或把无任务依据的推荐架挤进首屏。",
+      "reversal": "若某个比较任务确实需要横向查看，可把它限制在有可见线索和键盘/按钮替代的容器内，而不是页面根部。",
+      "decision": "Web 交付使用语义控件、rem 文字规格、可见焦点与可缩放文字；960×640 窗口下页面本身不横向滚动。只有确有任务依据的受限区域可内部横滑，并提供按钮和键盘操作。",
+      "rationale": "平台文本缩放、键盘与窄窗口是桌面浏览器的基础能力；横向溢出若发生在页面根部会遮住操作，无任务依据的推荐架还会浪费首屏。",
+      "appliesWhen": "拾页的 Web 可运行示例与桌面浏览器评审窗口。",
+      "doesNotApplyWhen": "WPF/Avalonia 原生视图应使用其资源字典、系统字体缩放与控件键盘模型，不照搬 CSS 行为或尺寸。",
+      "status": "approved",
+      "evidence": [
+        { "kind": "local-guideline", "ref": "skills/building-interface-systems/references/platform-craft.md", "note": "Web 语义、焦点、文本增长与窄容器" },
+        { "kind": "official-guidance", "ref": "https://developer.apple.com/design/human-interface-guidelines/components/presentation/scroll-views", "note": "2026-12-29 查阅：支持默认滚动与键盘，避免无依据嵌套滚动" },
+        { "kind": "official-guidance", "ref": "https://learn.microsoft.com/en-us/windows/apps/design/controls/lists", "note": "2026-12-29 查阅：ListView 适合文本密集的纵向集合，GridView 适合图像浏览型集合" }
+      ]
+    },
+    {
+      "id": "P-02",
+      "layer": "platform",
+      "kind": "spec",
+      "tradeoff": "依赖宿主实测并保留回退栈会增加平台核对成本，不能把某台机器的字体当通用默认。",
+      "counterexample": "声明 600 字重实际落到 Microsoft YaHei UI Bold，或只用“本机已装雅黑”推断渲染。",
+      "reversal": "目标宿主更换字体或平台时，用实际渲染探针重新核验可用字重与回退，不把 Noto Sans SC 或 Segoe 写死为跨平台结论。",
+      "decision": "Windows Web 示例的中文 UI 使用实际可用的 Noto Sans SC 400/500/700，拉丁与数字优先 Segoe UI Variable；不声明会落到不存在字面的 600 伪粗细。用 Edge CDP CSS.getPlatformFontsForNode 验证实际使用字体与字面，并保留 Microsoft YaHei UI 等降级栈。",
+      "rationale": "2026-12-30 的本机 CDP 实测显示 Noto Sans SC 提供 Light/Regular/Medium/Bold，500 为真实 Medium、700 为真实 Bold；Microsoft YaHei UI 仅 Light/Regular/Bold，500 落到 Regular、600 落到 Bold。把 600 写成层级会造成假字重和设计师不可预测的渲染。",
+      "appliesWhen": "本仓库的 Web 示例与需要在 Windows 桌面浏览器呈现的 ProductCraft 页面夹具。",
+      "doesNotApplyWhen": "其他平台/产品已有系统字体或品牌字体时不强制此栈；不能声称 Noto Sans SC 在所有机器预装，需在目标宿主验证回退。",
+      "status": "approved",
+      "evidence": [
+        { "kind": "official-guidance", "ref": "https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/typography", "note": "2026-12-30 查阅：Microsoft YaHei UI 仅 Regular/Bold/Light；非拉丁脚本使用对应 UI 字体" },
+        { "kind": "official-guidance", "ref": "https://fluent2.microsoft.design/typography", "note": "2026-12-30 查阅：Segoe UI Variable 提供 400–700 权重轴与光学尺寸" },
+        { "kind": "local-measurement", "ref": ".amp/in/artifacts/design-spec-20261229/round3/before/font-probe-results.json", "note": "2026-12-30 本机字体探针：families × 300/400/500/600/700 的实际 postscript 名与回退" }
+      ]
+    },
+    {
+      "id": "PR-01",
+      "layer": "product",
+      "kind": "spec",
+      "tradeoff": "资料库移除横向推荐架，牺牲部分展示性发现入口以换取主题/名称核对路径和更多首屏列表空间。",
+      "counterexample": "主题侧栏只改标题却不把对应队列带入核对页，或横向推荐架没有任务依据并挤占首屏。",
+      "reversal": "若真实任务变成内容发现而非主题核对，可保留有任务依据的横向架，并提供可见线索与非滑动入口。",
+      "decision": "资料库页用主题侧栏直接进入对应资料的核对队列，右侧是全部资料的纵向列表；不再保留无任务依据的横向推荐架。核对页复用同一列表、行组件与底部归档栏。",
+      "rationale": "资料库的任务是按主题或名称找到资料并进入核对，侧栏是范围导航而非推荐内容；纵向列表便于扫描、比较多行和连续勾选，也避免横向架子占用首屏与制造与任务无关的视觉噪音。",
+      "appliesWhen": "拾页的资料库与逐项核对/归档页面。",
+      "doesNotApplyWhen": "真正的内容发现/推荐任务可以有横向架子，但必须有任务依据和继续滚动线索；不把侧栏或纵向列表设为所有产品的默认。",
+      "status": "approved",
+      "evidence": [
+        { "kind": "local-guideline", "ref": "skills/exploring-design-directions/references/taste-extraction.md", "note": "先记录参考与任务，再提取可测规则并说明不适用条件" },
+        { "kind": "local-measurement", "ref": ".amp/in/artifacts/design-spec-20261229/round3/before/review-1280x800.png", "note": "2026-12-30 preview.3 复现：主题旁栏/推荐架与核对任务无直接关系，行内信息拥挤" },
+        { "kind": "official-guidance", "ref": "https://developer.apple.com/design/human-interface-guidelines/lists-and-tables", "note": "2026-12-30 查阅：列表/表格适合文本扫描与比较；选择行需清晰反馈" },
+        { "kind": "product-reference", "ref": "https://bear.app/", "note": "2026-12-30 查阅：官方页面展示嵌套标签侧栏与简洁笔记列表，强调界面不挡内容" },
+        { "kind": "official-guidance", "ref": "https://m3.material.io/components/lists/guidelines", "note": "2026-12-29 查阅：纵向列表是阅读与多选载体，复选框支持多选" }
+      ]
+    },
+    {
+      "id": "PR-02",
+      "layer": "product",
+      "kind": "spec",
+      "tradeoff": "精简底栏与产品文案会减少解释性文字，需要靠准确状态、结果条和恢复入口承载后果。",
+      "counterexample": "失败只给 ID 不给文件名/原因/重试，全部成功后仍保留重试提示或空选择占位，模拟说明放在产品框内。",
+      "reversal": "若真实用户测试显示完成态缺少必要后果说明，应补事实而非编造“不影响使用”；若服务支持撤销，另加显式撤销入口。",
+      "decision": "批量归档主操作位于页面底部操作栏右侧，紧邻实时已选计数；零选中禁用并给出简短前提；局部失败在行内保留失败文件、原因和可重试状态，底栏只显示待重试数量、失败文件与恢复按钮；全成功后移除重试动作与提示，显示完成结果及未消除警告。产品界面不放置教学、重复状态或模拟说明，模拟说明只放在演示外层。",
+      "rationale": "用户刚完成选择，视线在列表下方；底栏与行内各司其职可避免重复状态。保留必要错误原因与恢复动作，删掉「已成功的项不会重复处理」「本地示例」等解释性文案，减少噪音；模拟说明放在产品边界之外以免被误认为产品状态。",
+      "appliesWhen": "拾页的逐项核对与批量归档任务。",
+      "doesNotApplyWhen": "单条记录编辑页、纯资料库页或没有多选范围的动作；移动端底部栏还需单独验证键盘和触摸遮挡。",
+      "status": "approved",
+      "evidence": [
+        { "kind": "local-guideline", "ref": "skills/shaping-products/references/state-contracts.md", "note": "选择、焦点与查看对象分离；重试只处理失败/未开始项；禁用需说明前提" },
+        { "kind": "case-evidence", "ref": "case-studies/finance-archive-retrospective.md", "note": "队列、归档包与底部操作坞示例：取消全选不等于清空队列；错误/恢复保留在行内" },
+        { "kind": "local-measurement", "ref": ".amp/in/artifacts/design-spec-20261229/round3/before/review-1280x800.png", "note": "2026-12-30 preview.3 复现：页头模拟说明与底栏重复解释文案占据视觉层级" }
+      ]
+    },
+    {
+      "id": "PR-03",
+      "layer": "product",
+      "kind": "preference",
+      "tradeoff": "选择克制的无衬线字阶、冷灰纸底与深松绿，牺牲强装饰和强烈品牌表现以换取桌面核对工作的清楚与耐看。",
+      "counterexample": "把拾页的松绿、冷灰或字号当通用默认；或标题与字标同为 24/600 伪粗且中文实际回退衬线。",
+      "reversal": "品牌方提供获批视觉系统时按其原件重审色彩与字体；若用户任务测试显示层级仍不清楚，先修层级再调审美偏好。",
+      "decision": "拾页采用一套无衬线中文/拉丁 UI 字体与明确字阶：页标题 28/36 700，分区与弹窗标题 20/28 700，字标 18/24 700，资料名 15/22 500，正文 14/22 400，按钮/标签 13/18 500，按钮强调 13/18 700，辅助元数据 12/17 400，状态 12/17 500，编号/数字 13/18 500 并启用 tabular-nums。色彩为冷灰纸底、纯白表面、深墨文字、深松绿品牌/主操作色与单一状态色族；不再使用暖米色底、陶土橙、衬线标题或全站胶囊按钮。",
+      "rationale": "preview.3 的标题与字标实际为 Noto Serif SC，字重只有 400/700 且页标题、字标、弹窗同为 24/600，导致满屏宋体、主次不分和第一眼不对。改为真实可用的 400/500/700 与 12/13/14/15/18/20/28 字阶，配合冷灰/白表面与克制的深松绿，建立桌面工具的清晰、耐看与编辑感，同时不依赖某个产品的审美模板。",
+      "appliesWhen": "拾页 Web 示例的产品界面与排版样张。",
+      "doesNotApplyWhen": "已有品牌、行业规范或高密度后台的产品；不得把拾页的松绿色、冷灰、字号或字体名称作为通用默认。",
+      "status": "approved",
+      "evidence": [
+        { "kind": "official-guidance", "ref": "https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/typography", "note": "2026-12-30 查阅：Windows 字阶 Caption 12/16、Body 14/20、Title 28/36，左对齐，少量字重" },
+        { "kind": "official-guidance", "ref": "https://developer.apple.com/design/human-interface-guidelines/typography", "note": "2026-12-30 查阅：用字重/字号/颜色表达层级；避免混用多套字族；系统字体支持光学尺寸" },
+        { "kind": "official-guidance", "ref": "https://fluent2.microsoft.design/typography", "note": "2026-12-30 查阅：Segoe UI Variable 字阶与基线对齐，正文/辅助/标题语义角色" },
+        { "kind": "local-measurement", "ref": ".amp/in/artifacts/design-spec-20261229/round3/before/font-render-probe.json", "note": "2026-12-30 CDP 复现：标题/字标 Noto Serif SC；YaHei UI 500/600 落到 Regular/Bold；字标与页标题同为 24px 600" },
+        { "kind": "product-reference", "ref": "https://culturedcode.com/things/", "note": "2026-12-30 查阅：官方页面与截图展示克制列表、清晰任务行和强主次，不让界面抢内容" }
+      ]
+    },
+    {
+      "id": "PR-04",
+      "layer": "product",
+      "kind": "spec",
+      "tradeoff": "单一表面列表减少独立卡片的视觉分组表现，需要靠间距、分隔线和对齐维持分组。",
+      "counterexample": "每行等权描边卡片、名称与元数据挤在同一基线、字标与页标题同号或图形标压过页标题。",
+      "reversal": "当卡片本身是独立可操作对象（如图像集合）时可用独立卡片；日常列表若分组仍不清，先修间距与对齐再考虑边界。",
+      "decision": "内容分组用单一表面、细分隔线与留白完成：纵向资料列表是单一圆角表面，行间用 1px 细线分隔而不是每行等权描边卡片；资料名与元数据上下分层，编号/勾选/名称/状态共享对齐列；全站只用一处主按钮，其余为次级或文字按钮；图形标 28px、字标 18px、间距 8px，字标不得与页标题同号，图形标高度不超过页标题字号。",
+      "rationale": "preview.3 的每条资料都是相同描边卡片，全部 600 字重 + 16px 名称与 13px 元数据挤在同一基线，造成等权、拥挤、无质感；字标与页标题同为 24px、图形标内文字仅 13px，导致标志与主标题主次不分。单表面列表、分层文本、光学比例和清晰对齐线让首屏先看到资料与下一步动作。",
+      "appliesWhen": "拾页资料库与核对的列表、页头品牌和操作区。",
+      "doesNotApplyWhen": "卡片本身就是独立可操作对象的场景（例如图像集合）可使用独立卡片；不将拾页的圆角、字号或间距固定为通用规则。",
+      "status": "approved",
+      "evidence": [
+        { "kind": "official-guidance", "ref": "https://developer.apple.com/design/human-interface-guidelines/lists-and-tables", "note": "2026-12-30 查阅：行式布局适合文本扫描与比较，使用分组和清晰选择反馈" },
+        { "kind": "local-guideline", "ref": "skills/building-interface-systems/references/visual-craft.md", "note": "先移除卡片临时检查分组；共享列定义；比较最长失败行与真实身份" },
+        { "kind": "local-measurement", "ref": ".amp/in/artifacts/design-spec-20261229/round3/before/font-render-probe.json", "note": "2026-12-30 CDP 复现：brand__mark 40px 盒内文字 13px；brand__name 与 section-title 均 24px/600 Noto Serif SC；行名称 16/600" }
+      ]
+    },
+    {
+      "id": "EX-01",
+      "layer": "experimental",
+      "kind": "assumption",
+      "tradeoff": "用本地模拟阶段验证反馈节奏，暂未接入真实服务与真实耗时。",
+      "counterexample": "把 560ms 本地模拟当成生产性能或用户耐心，或在总量未知时显示伪造百分比。",
+      "reversal": "接入真实服务后以真实阶段事件与耗时替换模拟；若阶段不可知，只显示已确认阶段与不确定性并重做验收。",
+      "decision": "归档任务的未知进度阶段使用不定性线段与文字阶段名，不显示百分比；阶段延迟当前用本地模拟服务的 560ms/阶段。",
+      "rationale": "真实附件检查的剩余时间不可知，显示假百分比会误导；先用可重复的本地延迟验证反馈节奏和恢复，再在真实服务上测量。",
+      "appliesWhen": "仅用于本地演示与评审的可复核阶段反馈。",
+      "doesNotApplyWhen": "不能作为真实生产延迟、服务性能或用户耐心结论；接入真实服务后应替换为真实阶段事件与测量。",
+      "status": "trial",
+      "evidence": [
+        { "kind": "official-guidance", "ref": "https://developer.apple.com/design/human-interface-guidelines/progress-indicators", "note": "2026-12-29 查阅：确定/不确定进度分开，避免不准确百分比" },
+        { "kind": "local-example", "ref": "verification/design-system/README.md", "note": "本地模拟阶段、失败与重试的可复现实验配置" }
+      ]
+    }
+  ],
+  "components": {
+    "button": {
+      "placement": "批量主操作位于底部操作栏右侧，紧邻已选计数与范围摘要；资料库页把添加与进入核对放在工具栏右侧。每个视图只出现一个主色实心按钮，行项不放主按钮。",
+      "states": ["default", "hover", "active", "focus-visible", "disabled", "busy"]
+    }
+  },
+  "tokens": {
+    "color": {
+      "surface": "#F4F6F3",
+      "surfaceRaised": "#FFFFFF",
+      "surfaceSunken": "#E9EEEA",
+      "surfaceHover": "#F2F6F3",
+      "surfaceSelected": "#E3F0EB",
+      "surfaceDanger": "#FBF0ED",
+      "surfaceWarning": "#FBF5E8",
+      "surfaceSuccess": "#ECF5F0",
+      "text": "#1B2521",
+      "textMuted": "#56645E",
+      "border": "#DDE3DE",
+      "borderSubtle": "#E9EDE9",
+      "borderStrong": "#C5CEC8",
+      "brand": "#1D5B4E",
+      "onBrand": "#FFFFFF",
+      "action": "#1F5A4E",
+      "actionHover": "#17483E",
+      "onAction": "#FFFFFF",
+      "focus": "#2B6F95",
+      "selection": "#DCEBE5",
+      "success": "#23684B",
+      "warning": "#84560F",
+      "danger": "#AF3C30"
+    },
+    "font": {
+      "ui": "\"Segoe UI Variable Text\", \"Segoe UI\", \"Noto Sans SC\", \"Microsoft YaHei UI\", \"PingFang SC\", sans-serif",
+      "display": "\"Segoe UI Variable Display\", \"Segoe UI Variable Text\", \"Noto Sans SC\", \"Microsoft YaHei UI\", \"PingFang SC\", sans-serif",
+      "numeric": "\"Segoe UI Variable Text\", \"Segoe UI\", \"Noto Sans SC\", \"Microsoft YaHei UI\", \"PingFang SC\", sans-serif"
+    },
+    "type": {
+      "display": { "family": "display", "size": "1.75rem", "weight": 700, "lineHeight": 1.2857 },
+      "heading": { "family": "display", "size": "1.25rem", "weight": 700, "lineHeight": 1.4 },
+      "wordmark": { "family": "display", "size": "1.125rem", "weight": 700, "lineHeight": 1.3333 },
+      "item": { "family": "ui", "size": "0.9375rem", "weight": 500, "lineHeight": 1.4667 },
+      "body": { "family": "ui", "size": "0.875rem", "weight": 400, "lineHeight": 1.5714 },
+      "label": { "family": "ui", "size": "0.8125rem", "weight": 500, "lineHeight": 1.3846 },
+      "labelStrong": { "family": "ui", "size": "0.8125rem", "weight": 700, "lineHeight": 1.3846 },
+      "caption": { "family": "ui", "size": "0.75rem", "weight": 400, "lineHeight": 1.4167 },
+      "status": { "family": "ui", "size": "0.75rem", "weight": 500, "lineHeight": 1.4167 },
+      "numeric": { "family": "numeric", "size": "0.8125rem", "weight": 500, "lineHeight": 1.3846, "fontVariantNumeric": "tabular-nums" },
+      "numericStrong": { "family": "numeric", "size": "0.8125rem", "weight": 700, "lineHeight": 1.3846, "fontVariantNumeric": "tabular-nums" }
+    },
+    "space": {
+      "1": "0.25rem",
+      "2": "0.5rem",
+      "3": "0.75rem",
+      "4": "1rem",
+      "5": "1.25rem",
+      "6": "1.5rem",
+      "7": "2rem",
+      "8": "2.5rem",
+      "9": "3rem",
+      "10": "4rem"
+    },
+    "density": {
+      "pageGutter": "clamp(1.5rem, 4vw, 2.5rem)",
+      "sectionGap": "var(--space-5)",
+      "cardPadding": "var(--space-5)",
+      "rowGap": "var(--space-2)",
+      "controlGap": "var(--space-3)"
+    },
+    "layout": {
+      "maxWidth": "72rem",
+      "asideWidth": "22rem",
+      "topicsWidth": "13.5rem",
+      "dialogWidth": "28rem",
+      "filterWidth": "14rem",
+      "narrowBreakpoint": "62rem",
+      "headerHeight": "3.5rem"
+    },
+    "radius": {
+      "sm": "0.375rem",
+      "md": "0.625rem",
+      "lg": "0.875rem",
+      "pill": "999px"
+    },
+    "shadow": {
+      "low": "0 1px 2px rgba(27, 37, 33, 0.05)",
+      "raised": "0 18px 44px rgba(27, 37, 33, 0.16)"
+    },
+    "zIndex": {
+      "base": 1,
+      "sticky": 20,
+      "overlay": 50
+    },
+    "motion": {
+      "durationFast": "120ms",
+      "durationBase": "200ms",
+      "durationSlow": "320ms",
+      "durationStage": "560ms",
+      "durationLoop": "1100ms",
+      "easeStandard": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+      "easeEmphasis": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+      "easeLinear": "linear"
+    },
+    "icon": {
+      "sizeSm": "1rem",
+      "sizeMd": "1.125rem",
+      "sizeLg": "1.5rem",
+      "strokeWidth": 1.75
+    },
+    "action": {
+      "height": "2.5rem",
+      "heightSmall": "2.25rem",
+      "paddingInline": "1rem",
+      "paddingInlineSmall": "0.75rem",
+      "iconGap": "0.5rem"
+    },
+    "interaction": {
+      "focusRingWidth": "2px",
+      "focusRingOffset": "2px",
+      "hitAreaMin": "2.5rem",
+      "checkboxSize": "1.125rem"
+    },
+    "brand": {
+      "markSize": "1.75rem",
+      "markInnerSize": "1.0625rem",
+      "markRadius": "0.5rem",
+      "gap": "0.5rem"
+    }
+  },
+  "exceptions": []
+}

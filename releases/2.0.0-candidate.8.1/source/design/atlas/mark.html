@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>回潮 · 随听手记</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#163844;background:#dfe5e2;font:16px/1.5 'Segoe UI','Microsoft YaHei UI',sans-serif}
+main{max-width:32rem;margin:auto;padding:26px clamp(16px,5vw,28px);min-height:100svh;background:#faf8ef}
+header,nav,h1,article,button{display:flex;align-items:center}header{gap:9px;color:#2d5c66;font-size:15px;letter-spacing:.1em}svg{width:32px;height:30px}
+h1{font:600 28px/1.4 'Microsoft YaHei UI',sans-serif;margin:20px 0 16px;justify-content:space-between;flex-wrap:wrap}
+output{font:400 16px/1.5 'Microsoft YaHei UI',sans-serif;color:#365967}
+button{background:none;border:none;border-radius:0;color:inherit;font:inherit;cursor:pointer;min-height:46px;padding:0;justify-content:center;touch-action:manipulation}
+nav{gap:10px;justify-content:space-between;border-bottom:1px solid #9baaa9;color:#51656b;flex-wrap:wrap}nav button{border-bottom:3px solid transparent;padding:0 3px;gap:6px}nav span+span{font:400 15px 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
+nav [aria-pressed=true]{color:#174d59;border-color:#b7552d;font-weight:600}
+article{position:relative;display:grid;grid-template-columns:1fr 4em;column-gap:6px;border-bottom:1px solid #c9d0c9;padding:16px 0;min-height:98px}
+.record,.passive{display:grid;grid-template-columns:4.15em 1fr;gap:3px 10px;align-items:baseline;text-align:left;min-height:56px;align-content:center}
+time{font:600 21px/1.4 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+strong{font-size:18px;font-weight:500}small{color:#52676c;font-size:14px;margin-left:10px;white-space:nowrap}.verb{color:#075972;font-size:15px;text-align:center;line-height:28px;white-space:nowrap;border:1px solid currentColor;border-radius:5px}
+[aria-pressed=true] .verb{color:#07604f;border-color:transparent}[aria-pressed=true] .verb:before{content:'✓ '}
+.undo{color:#215f6a;text-decoration:underline;text-underline-offset:5px;font-size:15px;min-width:48px}
+.passive{grid-column:1/-1}.passive .verb{color:#904022;border-color:transparent}.passive .verb:before{content:'— '}
+button:focus-visible{outline:3px solid #13668b;outline-offset:2px}button:active{background:#dcebe8}
+[hidden]{display:none}p{margin:16px 0;font-size:15px;color:#52676c}[role=alert]{color:#903919}
+@media(max-width:22em){article{grid-template-columns:1fr 3em}.record,.passive{grid-template-columns:3.8em 1fr;column-gap:6px}time{font-size:19px}strong{font-size:17px}}
+@media(max-resolution:1.25dppx){main{filter:opacity(1)}}
+@media(prefers-reduced-motion:no-preference){[aria-pressed=true] .verb{animation:ink .16s ease-out}@keyframes ink{from{transform:translateY(2px);opacity:.6}}}
+</style>
+<main><header><svg aria-hidden="true" viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M2 16v6m6-12v10m6-17v13m6-14v9m6-4v5m6 1v4M2 28c12 1 18-17 32-5M14 30q10-9 18-3"/></svg>回潮 · 海岸听音节</header>
+<h1>随听手记<output></output></h1><nav aria-label="播放单"></nav><section></section><p role="alert"></p></main>
+<script>
+const records=[
+ ['r17','17:35','晚潮','沙洲厅',['潮汐','现场']],['r71','17:35','晚潮','岛台厅',['潮汐']],
+ ['r19','17:53','晚钟','旧灯塔',['现场']],['r91','17:53','晚钟','沙洲厅',['潮汐','现场'],'停演']
+];
+const key='coast-notebook-v1',list=document.querySelector('section'),nav=document.querySelector('nav'),error=document.querySelector('[role=alert]');
+function add(parent,tag,text=''){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
+function init(){
+ let marked,scope='全部';
+ try{const value=JSON.parse(localStorage.getItem(key)??'[]');if(!Array.isArray(value)||value.some(id=>!records.some(r=>id===r[0]&&!r[5])))throw Error();marked=new Set(value)}
+ catch{error.textContent='无法读取手记，请检查本机存储后刷新。';return}
+ function paint(){
+  let left=0;
+  for(const tab of nav.children){
+   const group=tab.dataset.group;
+   const items=records.filter(([, , , ,groups,blocked])=>!blocked&&(group==='全部'||groups.includes(group)));
+   const done=items.filter(([id])=>marked.has(id)).length;
+   tab.setAttribute('aria-pressed',group===scope);
+   tab.setAttribute('aria-label',`${group}，共 ${items.length} 场，已听 ${done} 场`);
+   tab.lastElementChild.textContent=`${done}/${items.length}`;
+  }
+  records.forEach(([id,,,,groups,blocked],i)=>{
+   const row=list.children[i];row.hidden=scope!=='全部'&&!groups.includes(scope);if(blocked)return;
+   const [set,undo]=row.children,active=marked.has(id);
+   set.setAttribute('aria-pressed',active);set.querySelector('.verb').textContent=active?'已听':'标已听';undo.hidden=!active;
+   if(!row.hidden&&!active)left++;
+  });document.querySelector('output').textContent=left?`还剩 ${left} 场`:'已听完';
+ }
+ for(const name of ['全部',...new Set(records.flatMap(r=>r[4]))]){
+  const tab=add(nav,'button');tab.dataset.group=name;add(tab,'span',name);add(tab,'span');
+  tab.onclick=()=>{scope=name;paint()};
+ }
+ for(const [id,time,title,site,groups,blocked] of records){
+  const row=add(list,'article');row.dataset.id=id;
+  const set=add(row,blocked?'div':'button');set.className=blocked?'passive':'record';
+  add(set,'time',time);add(set,'strong',site);add(set,'span',blocked).className='verb';
+  const name=add(set,'span',title);if(groups.length>1&&!blocked)add(name,'small','两单共用');
+  if(blocked)continue;
+  const undo=add(row,'button','撤销');undo.className='undo';undo.id='undo-'+id;set.id='set-'+id;
+  undo.setAttribute('aria-label',`撤销 ${time} ${site} ${title}`);
+  function write(on){
+   if(row.hidden||marked.has(id)===on)return;
+   const next=new Set(marked);if(on)next.add(id);else next.delete(id);
+   try{localStorage.setItem(key,JSON.stringify([...next]))}catch{error.textContent='未能保存，请检查本机存储后重试。';return}
+   marked=next;error.textContent='';paint();if(!on)set.focus({preventScroll:true});
+  }
+  set.onclick=()=>write(true);undo.onclick=()=>write(false);
+ }
+ paint();
+}
+init();
+</script></html>

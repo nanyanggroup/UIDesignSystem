@@ -1,0 +1,13 @@
+{
+  "baseCommit": "586a37b6fb2fc2f17dc51e2088a6c35be984f5cb",
+  "startedAt": "2026-12-30",
+  "candidateBefore": "1.1.0-preview.4",
+  "worktreeBaselineZip": ".amp/in/artifacts/productcraft-refactor-20261230/preview4-baseline.zip",
+  "worktreeBaselineSha256": "266ba7859042fe787fb4d7bb0e80f1961a7932114ee6fe399ba76f75efdb21a8",
+  "worktreeBaselineBytes": 492390,
+  "beforeStatusFile": ".amp/in/artifacts/productcraft-refactor-20261230/before-status.txt",
+  "packageSnapshot": ".amp/in/artifacts/productcraft-refactor-20261230/package.preview4.json",
+  "originalsManifest": "archive/originals.sha256.json",
+  "sealedBlindEvaluation": ".amp/in/artifacts/evaluation-20261228/",
+  "notes": "Existing uncommitted preview.4 work, 35 originals, earlier baselines and sealed blind evaluation are preserved. The baseline ZIP contains the working tree before this refactor excluding .git, .amp, node_modules, backups and test/build output."
+}

@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "status": "prepared-not-run",
+  "purpose": "Cross-model old/new blind comparison plan for ProductCraft skill-version behavior. Materials are prepared; no session has been launched and no scores exist.",
+  "versions": {
+    "old": {
+      "label": "A",
+      "packageVersion": "1.1.0-preview.4",
+      "source": ".amp/in/artifacts/productcraft-refactor-20261230/preview4-baseline.zip",
+      "sha256": "266ba7859042fe787fb4d7bb0e80f1961a7932114ee6fe399ba76f75efdb21a8",
+      "note": "Pre-refactor local candidate preserved before edits; not the earlier 586a37b or preview.1 baseline."
+    },
+    "new": {
+      "label": "B",
+      "packageVersion": "1.1.0-preview.5",
+      "source": ".amp/in/artifacts/productcraft-refactor-20261230/preview5-candidate.zip",
+      "sha256": "pending-freeze-before-launch",
+      "note": "Freeze a source snapshot and record SHA-256 before the first session; do not mix later edits into a run."
+    }
+  },
+  "models": [
+    { "id": "openai/gpt-6.1-sol", "role": "proposed cross-model sample 1", "access": "must be confirmed by host before launch" },
+    { "id": "openai/gpt-6.3-astra", "role": "proposed cross-model sample 2", "access": "must be confirmed by host before launch" },
+    { "id": "deepseek/deepseek-v4.1-flash", "role": "proposed cross-model sample 3", "access": "current session model; API/runner access and limits must be confirmed" }
+  ],
+  "cases": [
+    "copy-partial-status",
+    "motion-interruption",
+    "bi-source-failure",
+    "training-judgment",
+    "consumer-multisurface",
+    "industrial-vision",
+    "visual-communication"
+  ],
+  "design": {
+    "conditions": 2,
+    "models": 3,
+    "samples": 7,
+    "sessionsPerCell": 1,
+    "totalSessions": 42,
+    "calculation": "3 models × 2 versions × 7 samples × 1 first attempt = 42 independent sessions",
+    "samplingNote": "One first attempt per model/sample/version cell; keep failures, timeouts and cancellations in the record. Retries are logged separately and never replace first samples."
+  },
+  "blindingAndOrder": {
+    "assignment": "Private host generates a balanced random order of A/B for every model × sample pair in blocks; mapping is stored outside participant workspaces.",
+    "labels": "Participants receive only the public prompt, workspace and generic rules from blind-entry.mjs; no skill, condition, version, model or automatic score labels.",
+    "review": "Reviewers score anonymized works without condition/version/model identity or automatic results; first impressions and scores are submitted before unblinding.",
+    "unblind": "Only after all case rubrics are submitted. This preparation round does not run sessions or unblind."
+  },
+  "entry": {
+    "list": "node docs/blind/blind-entry.mjs --list",
+    "case": "node docs/blind/blind-entry.mjs --case <id> [--workspace <path>] --json",
+    "publicCases": "docs/blind/blind-cases.json",
+    "privateRubrics": "docs/blind/blind-rubrics.json",
+    "note": "Entry reads only public cases; never exposes rubrics, conditions, models or versions."
+  },
+  "isolation": [
+    "Fresh isolated workspace per session from a frozen fixture snapshot; no previous session history or shared state.",
+    "Host installs old or new skills outside the participant workspace without editing global user configuration; external skills absent unless the study explicitly adds a separate condition (not part of this 2-condition matrix).",
+    "Same tools, permissions, time budget, viewport/runtime and fixture data for old and new per sample.",
+    "All execution is headless/isolated or uses host-provided safe fixtures; no desktop popups, focus stealing or driving the user's mouse.",
+    "Keep raw transcripts/tool logs, token/usage only if the host provides them, capture/inspection paths and failures. Never edit or discard failed first attempts."
+  ],
+  "limitations": [
+    "Three models are a small non-random sample; results do not generalise to other models, providers, contexts or long-term usage.",
+    "One session per cell cannot estimate run-to-run variance or statistical significance; report per-cell outcomes and descriptive differences only.",
+    "Old/new packages differ in multiple files (routing, references, schema, tools), so any difference cannot be attributed to one sentence or one skill alone.",
+    "Synthetic fixtures and prompts are not real user validation or production acceptance; design quality needs human/domain review and user-task validation.",
+    "Procedural blinding cannot fully exclude leakage from tool availability, host logs, model memory or version fingerprints; do not overclaim blindness.",
+    "Reviewer calibration and inter-rater agreement are untested until a real study; model/agent self-review is not independent user validation.",
+    "This preparation did not run any model, produce any output or establish trigger accuracy, token savings or aesthetic quality. Entry tests only prove non-leaking materials and CLI behavior."
+  ],
+  "notRun": true
+}

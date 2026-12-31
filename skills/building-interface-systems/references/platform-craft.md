@@ -1,5 +1,7 @@
 # Read the platform you are changing
 
+Separate the primary task, selection, text caret and keyboard focus. On cold entry avoid lighting a secondary search field like a second primary action. Inspect the actual focused control and default-button styling independently. Explicit search may focus the input; return restores the originating row by ID or a logical neighbour. Exercise Tab/Shift+Tab, keyboard activation, pointer, IME composition and forced colours. Keep an unobscured focus indicator; never globally suppress outlines or blur on focus. On H5 verify the embedded browser's keyboard, back stack, safe areas and interrupted resume on device.
+
 ## Web
 
 Use semantic controls, visible `:focus-visible`, labels, names and announced async feedback. Keep focus visible without confusing it with selection; pointer activation need not add a keyboard-only ring. Dialogs trap focus, close by the supported dismissal keys and return focus to a useful trigger. Closing an overlay must not forward the same click into a destructive control beneath it.

@@ -12,6 +12,8 @@ Use the existing theme/token source, compiler and linter. This lightweight hando
 
 ## Review candidates in changed components first
 
+When the project keeps a versionable design spec, run `node tools/design-spec.mjs check --spec <design-spec.json> --root <project-dir>` first (source checkout `node tools/design-spec.mjs`; installed `node .ai-design/tools/design-spec.mjs`). It validates semantic token roles, rejects stale generated CSS and missing page links, and scans declared CSS/pages for raw colors, type, spacing/density, radius, shadow, z-index, motion timing, icon and focus values. Exceptions must name exact file + selector + property + value plus reason/scope/reviewAfter; unused or mismatched exceptions fail. The tool does not see JS styles, unlisted pages, computed contrast or whether a semantic role was used for the right purpose; add those checks manually. See [project spec](project-spec.md) for inheritance, propagation and change control.
+
 | Find | Check against | Smallest correct fix |
 | --- | --- | --- |
 | Literal hex, `rgb()`/`rgba()`, `hsl()`, named colors or native color constructors | Semantic roles across light/dark/high contrast | Reference the existing role. A numerically matching primitive may still have the wrong semantic purpose. |
@@ -32,5 +34,5 @@ Exit 0 means matches, 1 means none, and greater than 1 means a command failure. 
 ## Accept the rendered result and a reviewable handoff
 
 - Render an affected component in default, selected, focus, disabled/error and supported theme/material-fallback states. Inspect computed values/resource resolution and representative narrow/dense/large-text layouts. Check contrast against the actual background; the bundled opaque contrast CLI does not certify alpha/materials.
-- For a semantic token change, include at least two different consumers or the shared component preview to catch accidental role coupling. Run the existing theme/style checks; if a generated mapping is part of the contract, check that regenerating it leaves no unexpected diff.
+- For a semantic token change, include at least two different consumers or the shared component preview to catch accidental role coupling. Run the existing theme/style checks; if a generated mapping is part of the contract, check that regenerating it leaves no unexpected diff. When a shared token changes in the project spec, regenerate and prove propagation on at least two declared pages in the real host.
 - Record source path/owner, changed semantic roles, mapping/generation command, deliberate exceptions with reason, and inspected states. Keep exceptions scoped to a component or platform with a removal condition. Screenshots support the review; neither a clean literal scan nor a token manifest certifies accessibility or behavior.

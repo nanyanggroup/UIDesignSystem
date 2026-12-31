@@ -1,0 +1,302 @@
+{
+  "version": 1,
+  "allowed": {
+    "deliverable": [
+      "consumer-product",
+      "enterprise-console",
+      "bi",
+      "customer-service",
+      "industrial-vision",
+      "equipment-training",
+      "website",
+      "visual-communication",
+      "poster",
+      "illustration",
+      "engineering-drawing",
+      "design-system",
+      "copy-fix",
+      "motion",
+      "film",
+      "code",
+      "bug"
+    ],
+    "platform": [
+      "web",
+      "h5",
+      "windows-desktop",
+      "macos-desktop",
+      "ios",
+      "android",
+      "cross-platform",
+      "print",
+      "display",
+      "service"
+    ],
+    "stage": ["brief", "explore", "proof", "spec", "build", "verify", "change"],
+    "risk": ["low", "medium", "high"],
+    "change": ["local-fix", "new-page", "new-feature", "new-product", "redesign", "bugfix", "refactor"],
+    "flags": [
+      "affectsState",
+      "affectsProgress",
+      "affectsBatch",
+      "sharedElement",
+      "containerTransition",
+      "effectSelection",
+      "newEffect",
+      "reactAnimatedPrimitives",
+      "sourceInventory",
+      "objectLookup",
+      "usesReference",
+      "needsExercises"
+    ],
+    "known": ["user", "task", "business-consequence", "unknowns", "audience", "platform", "acceptance"],
+    "externalSkills": ["baoyu-design", "open-artifacts", "superpowers-zh", "native-host"]
+  },
+  "stageOrder": ["brief", "explore", "proof", "spec", "build", "verify"],
+  "stageSteps": {
+    "brief": {
+      "output": "一页任务简报：使用者与情境、主要任务、业务后果与不可接受结果、平台与数据/写入边界、设计表达方向、未知点与推翻条件的候选；可验证项先写独立验收。",
+      "gate": "先看上一次任务如何完成；分清观察、解释与假设。无法确认对象、口径、授权、范围或错误后果时先停，不靠界面补猜业务规则。"
+    },
+    "explore": {
+      "output": "两到三个真正不同的方向：同一份真实内容，说明各自先让人注意什么、如何继续、靠什么识别；保留一条从任务和原始素材出发的路径。",
+      "gate": "只换配色、字形、圆角或装饰仍算一个方向。先并排看草图与取舍，评审者先说第一眼看到什么，再听设计意图；不先抛光第一稿。"
+    },
+    "proof": {
+      "output": "代表性场景校样：正常、最密、错误/失败状态，使用真实长度中文、编码、金额和数量；涉及界面/品牌时先做排版与品牌样张，并用宿主实际字体与几何核验。",
+      "gate": "固定同一状态的数据、文案、尺寸和任务，只改变一项争议关系。先校准组件，再放回整窗，核对易混对象的差异、操作前仍须看见的证据和提交后果。局部改图要查整图漂移。概念稿不证明实装。"
+    },
+    "spec": {
+      "output": "版本化项目设计规范：每项决定写明 kind（spec/preference/assumption）、适用/不适用、取舍、反例、推翻条件、证据、状态与负责人；令牌与组件写回项目已有权威源。",
+      "gate": "运行设计规范检查；共享令牌变化至少在两个声明页面证明传播；用一项未见过的新页面/新状态做继承测试；例外必须精确到范围与复核时机。"
+    },
+    "build": {
+      "output": "在现有栈中实现真实组件、状态与令牌继承：对象身份、主次、真实进度、取消/恢复、键盘与减弱动效一致；产品页面不含评审/演示控件。",
+      "gate": "新页面继承项目规范，不按页重选风格；原型运行时、演示数据和评审控件不进入生产；无法建立真实组件或读取真实数据时标为阻塞或假设。"
+    },
+    "verify": {
+      "output": "分别留存三类证据：设计评审（人工看真实尺寸的画面与层级）、用户任务验证（无泄题任务与真实使用者/领域人员）、工程自动化（行为、身份、读回、回归、边界）。",
+      "gate": "三类证据不得互相替代；脚本、令牌检查或示例通过不能宣称审美、品牌契合或真实用户理解通过；缺真实用户/领域验证时明确写未验证。"
+    }
+  },
+  "visualSteps": {
+    "brief": {"output":"受众、观看距离、渠道、原件授权与必须读懂的关系。", "gate":"先确认素材、输出尺寸与误读代价。"},
+    "proof": {"output":"原尺寸、缩略和裁切校样。", "gate":"同一输出条件下固定内容、隔离变量。分别记第一眼、允许晚发现的细节和不能误读的信息。"},
+    "build": {"output":"按已选方向制作目标媒介成稿与输出文件。", "gate":"核对版次、素材授权、尺寸、裁切与色彩。"},
+    "verify": {"output":"分别记录专业评图、受众辨认与导出回读。", "gate":"文件可打开不代表受众读懂或记住。"}
+  },
+  "procedures": {
+    "copy": {
+      "skills": ["refining-interface-copy", "verifying-product-interfaces"],
+      "steps": [
+        {
+          "id": "change",
+          "skills": ["refining-interface-copy"],
+          "output": "只修真实返回状态对应的文案、标签或恢复提示；保持已批布局、品牌、令牌与视觉方向。",
+          "gate": "先核对真实返回状态和集合关系，只有契约规定警告包含在成功内时才写其中；部分失败、未开始、全部成功各有准确措辞，不重开产品定义或视觉探索。"
+        },
+        {
+          "id": "verify",
+          "skills": ["verifying-product-interfaces"],
+          "output": "覆盖语义相关状态、计数、恢复入口与回归；确认没有把布局或视觉层级当作文案修复的替代品。",
+          "gate": "高风险措辞（不可逆、权限、金额、合规）仍需领域/使用者确认；自动文案检查不能替代真实理解。"
+        }
+      ]
+    },
+    "motion": {
+      "skills": ["crafting-interface-motion", "verifying-product-interfaces"],
+      "steps": [
+        {
+          "id": "change",
+          "skills": ["crafting-interface-motion"],
+          "output": "明确对象身份、状态所有者、真实进度来源、触发→状态→视觉派生、取消与恢复；需要空间连续性时记录来源与终点。",
+          "gate": "业务状态先于动画；快速反向按当前呈现位置/速度接续；未知进度不伪造百分比；减弱动效即时生效并保留等价信息。"
+        },
+        {
+          "id": "verify",
+          "skills": ["verifying-product-interfaces"],
+          "output": "在最终宿主验证即时状态、晚到响应、第三目标、焦点/取消、减弱动效与正常速度录屏；记录实际帧/手感边界。",
+          "gate": "受控时钟/seek 只证明状态与位置连续，不能证明真实输入延迟、弹簧手感或用户理解；桌面/移动真实设备与 OS 行为另记未验证。"
+        }
+      ]
+    },
+    "engineering": {
+      "skills": [],
+      "steps": {
+        "implement": {
+          "id": "implement",
+          "skills": [],
+          "output": "按现有工程流程实现变更与契约测试；记录根因（若为缺陷）、文件边界、实际命令与退出码。",
+          "gate": "测试优先/回归覆盖真实边界；行为保持的重构先用现有测试；无失败证据不宣称 TDD。"
+        },
+        "debug": {
+          "id": "debug",
+          "skills": [],
+          "output": "先复现并定位根因，再用区分性输入验证假设；保留首次失败、实际命令/版本/夹具与修复后的同一检查。",
+          "gate": "不能复现时只写假设与缺证；不堆叠猜测修复，不把源码检查称为运行验证。"
+        },
+        "verify": {
+          "id": "verify",
+          "skills": [],
+          "output": "记录受影响测试、读回/持久化、边界与回归；清楚说明哪些行为未被测试。",
+          "gate": "退出码 0 不等于产品验收；若只涉及代码，不要自动扩展为视觉探索或用户访谈。"
+        }
+      }
+    },
+    "film": {
+      "external": true,
+      "skills": [],
+      "note": "独立影片/时间轴/视频导出交由可用的影片工作流；本库不提供影片引擎，也不因它提及动效而触发产品交互动效规则。若只有产品动效能力，先确认影片工具或明确标为外部依赖。",
+      "steps": [
+        {
+          "id": "handoff",
+          "skills": [],
+          "output": "把分镜/节奏/导出交付给可用的影片工作流；标明任何模拟成功画面不是业务写入证明。",
+          "gate": "影片的导演时间轴不能证明产品输入中断、可撤销或持久化；若任务实际交付可交互界面，请改选相应产品/动效交付物。"
+        },
+        {
+          "id": "verify",
+          "skills": [],
+          "output": "在目标媒介按正常速度观看，回读导出文件，复核时间基、首尾帧、同步、遮挡和循环接缝。",
+          "gate": "分开记录节奏、受众理解与导出正确性；不推断交互或业务结果。"
+        }
+      ]
+    }
+  },
+  "deliverables": {
+    "consumer-product": {
+      "kind": "product",
+      "label": "多端消费产品",
+      "includeShaping": true,
+      "includeBuilding": true,
+      "domainReferences": ["skills/shaping-products/references/consumer-multi-surface.md"],
+      "gate": "保持同一对象与已保存意图跨端一致；分开首次使用、重复使用和中断返回；平台控件、单位和术语不自作主张照搬。",
+      "acceptance": "用一个真实任务覆盖首次进入、重复处理和中断返回；核对对象身份、草稿/位置恢复与业务结果，并在目标端验证手势/键盘/网络边界。"
+    },
+    "enterprise-console": {
+      "kind": "product",
+      "label": "企业后台/中台工作台",
+      "includeShaping": true,
+      "includeBuilding": true,
+      "domainReferences": ["skills/shaping-products/references/scenario-playbooks.md"],
+      "gate": "租户/环境/账套上下文与权限在写入前后可见；批处理范围、审计与危险操作确认明确；不把后台默认表格/卡片套给任务。",
+      "acceptance": "选中不同上下文对象、切换范围、触发部分失败与恢复；核对后端/清单/审计与成功的写入只发生一次；禁止在无权限时展示受限数据。"
+    },
+    "bi": {
+      "kind": "product",
+      "label": "BI/数据看板",
+      "includeShaping": true,
+      "includeBuilding": true,
+      "domainReferences": ["skills/shaping-products/references/scenario-playbooks.md"],
+      "gate": "先定比较问题与数据口径：分母、时间窗、单位、缺失≠0、真实零、stale/部分来源分开；筛选/钻取/重置范围可见且可返回。",
+      "acceptance": "选一个区域/时间段钻取，刷新时让一个来源失败再恢复；独立核对总数、分母、单位、时间边界和筛选范围；不允许把失败显示为 0 或用全区分母掩盖缺失。"
+    },
+    "customer-service": {
+      "kind": "product",
+      "label": "客服工作台",
+      "includeShaping": true,
+      "includeBuilding": true,
+      "domainReferences": ["skills/shaping-products/references/scenario-playbooks.md"],
+      "gate": "草稿/收件人/会话身份绑定；未读与滚动锚点分开；输入法与快捷键不抢焦点；不确定发送按操作 ID 对账。",
+      "acceptance": "写草稿、切会话、回滚历史、离线重连与不确定发送；核对收件人、草稿、滚动位置、未读状态和只送达一次。"
+    },
+    "industrial-vision": {
+      "kind": "product",
+      "label": "工业识图/工艺工具",
+      "includeShaping": true,
+      "includeBuilding": true,
+      "domainReferences": ["skills/shaping-products/references/industrial-and-training.md"],
+      "gate": "对象身份来自受控图纸/版本/视图关系，不靠外观相似合并；缺尺寸/公差/基准不得补猜；确认前可预判影响范围并撤销，不把未确认结果写入生产。",
+      "acceptance": "用已验收的陌生图纸核对漏件、重复计件、误拆、版本追溯和撤销。框选分别核对命中、锁定、可改与实际变更的对象；换版后旧预览失效，免拖动指针与键盘分别验证。现场签认不可省略。"
+    },
+    "equipment-training": {
+      "kind": "product",
+      "label": "设备培训/仿真",
+      "includeShaping": true,
+      "includeBuilding": true,
+      "domainReferences": ["skills/shaping-products/references/industrial-and-training.md"],
+      "gate": "练习保留学员必须亲自完成的判断；练习可提示/暂停/回放，考核撤掉额外提示与真机信号分离；告警/联锁/动作顺序须由教员与授权规程确认。",
+      "acceptance": "让学员在未见过的异常变体上独立判断与操作；核对提示未泄露答案、错误不进入生产、复盘记录依据；不把仿真通过当作上机资格。"
+    },
+    "website": {
+      "kind": "product",
+      "label": "网站/品牌站点",
+      "includeShaping": true,
+      "includeBuilding": true,
+      "domainReferences": ["skills/exploring-design-directions/references/web-and-visual-communication.md"],
+      "gate": "真实文案/资产/渠道尺寸与实际阅读条件先于构图；任务达成与品牌记忆分开记录；不把只换标志也成立或只有动画记忆的稿当通用方案。",
+      "acceptance": "在真实观看/使用条件审正常、窄屏和弱网；去掉品牌标志看是否仍能认出内容，再在真实任务中找入口/完成动作；两者分开评分。"
+    },
+    "engineering-drawing": {
+      "kind": "drawing",
+      "label": "受控工程图",
+      "domainReferences": ["skills/shaping-products/references/industrial-and-training.md"],
+      "gate": "核对受控原件、图号版次、投影、比例、单位、基准、尺寸和公差。缺依据只标待确认，不补猜、不签发。",
+      "acceptance": "按目标图幅输出并回读图层、视图对应与标注；由授权工程师独立校审并签认版本，导出成功不等于可制造。"
+    },
+    "poster": {
+      "kind": "visual", "label": "海报", "includeShaping": true, "includeBuilding": false,
+      "domainReferences": ["skills/exploring-design-directions/references/web-and-visual-communication.md"],
+      "gate": "按路过距离与停留时间确定先记住的内容和近看行动入口。",
+      "acceptance": "在目标图幅远看复述主题，近看找到时间地点和行动；另验出血、色域与手机裁切。"
+    },
+    "illustration": {
+      "kind": "visual", "label": "插图", "includeShaping": true, "includeBuilding": false,
+      "domainReferences": ["skills/exploring-design-directions/references/web-and-visual-communication.md"],
+      "gate": "先确定主体关系、叙事瞬间、不可误读的细节与文字留位。",
+      "acceptance": "遮住说明让人复述角色与动作，检查缩略轮廓、实际裁切和授权；不强加活动标题和日期。"
+    },
+    "visual-communication": {
+      "kind": "visual",
+      "label": "视觉传播/海报/插图",
+      "includeShaping": true,
+      "includeBuilding": false,
+      "domainReferences": ["skills/exploring-design-directions/references/web-and-visual-communication.md"],
+      "gate": "先确定媒介、观看距离/尺寸、受众与要记住的一句话；内容可辨认与情绪/风格取舍分别记录；不拿其他品牌资产充当本地证据。",
+      "acceptance": "同信息至少两种不同构图或信息顺序的小样；在原尺寸与实际观看条件下检查标题/日期/地点/识别线索，记录记住了什么、能否找到必要信息与允许晚发现的细节。"
+    },
+    "design-system": {
+      "kind": "product",
+      "label": "设计系统/组件库",
+      "includeShaping": true,
+      "includeBuilding": true,
+      "domainReferences": ["skills/building-interface-systems/references/project-spec.md"],
+      "gate": "一个权威源管语义角色/令牌/组件契约；不把某个产品的外观常量当成通用默认；每个规范配代表校样、退回反例与适用条件。",
+      "acceptance": "让另一位设计者/新会话只用规范完成一项未见过的新页面/状态，不给成品截图；检查是否保留对象身份、状态与例外理由；共享令牌修改至少传播到两个页面。"
+    },
+    "copy-fix": {
+      "kind": "copy",
+      "label": "局部文案/状态措辞修订"
+    },
+    "motion": {
+      "kind": "motion",
+      "label": "产品交互动效/过渡/中断"
+    },
+    "film": {
+      "kind": "film",
+      "label": "独立影片/时间轴动画"
+    },
+    "code": {
+      "kind": "engineering",
+      "label": "代码实现/重构"
+    },
+    "bug": {
+      "kind": "engineering",
+      "label": "缺陷复现与修复"
+    }
+  },
+  "risk": {
+    "low": {
+      "label": "低风险局部",
+      "rule": "只改局部且无不可逆/高风险业务后果；保留已批布局与规范，验证受影响路径即可；不触发全套方向探索。"
+    },
+    "medium": {
+      "label": "中风险任务",
+      "rule": "涉及新页面/新功能/跨组件或用户可见行为变化；补齐代表场景校样、设计评审与用户任务验证；共享规范变更须证明传播。"
+    },
+    "high": {
+      "label": "高风险/不可逆或受监管",
+      "rule": "涉及权限、金额、生产写入、安全、设备/培训考核、合规或不可逆操作；即使范围很小也要保留领域/用户验证、回退/恢复和明确审批；无法确认后果时先停。"
+    }
+  }
+}

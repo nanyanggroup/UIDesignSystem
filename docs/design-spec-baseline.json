@@ -1,0 +1,22 @@
+{
+  "entry/using-productcraft/SKILL.md": "761c2bf598b8c4998ae78c67e684b0ffff5d77cb9d09eb83d6d36a373f8d740d",
+  "skills/shaping-products/SKILL.md": "b346af577f59f229265480ba0f747bfb4c584a9485c50f31d98e0ebd4e2a1d90",
+  "skills/exploring-design-directions/SKILL.md": "07f948d5215c16ad0b9bc58fd6ab6c0ce92d6e9ae969f64b5087a32a2bd5a55c",
+  "skills/building-interface-systems/SKILL.md": "75d5b06da3975bde42e2551d5d49c7ea6b1088816b26a057a10becc14601f6be",
+  "skills/crafting-interface-motion/SKILL.md": "cbf3d225e17e49f48b571b6d4b5932eaee16d6cdaf8d53993bcd531c456b15b5",
+  "skills/refining-interface-copy/SKILL.md": "974d812fe08c6146010d83b27bd2bab8df58b6846fb178532d2f2aee11320b50",
+  "skills/verifying-product-interfaces/SKILL.md": "92650b61b6e18d15e232f1d53c0dc228ed696e0c85c3858bd65ba58217f4b892",
+  "templates/project-setup.md": "d5156b6174e832ba36bbd97cbd5b4eb37bdb03b1ee37c7464e75c94124270aab",
+  "templates/AGENTS.md": "c86c8ef0f250f1b66d094284e00eafd9d2969192ee0d389b9b7e61f48f335bea",
+  "templates/design-handoff.md": "3eacf95495a1f8337f1c3fa65b57e4fb4744b3fc9a9ce40f99d6ed14e0b4d182",
+  "scripts/validate.mjs": "8ed1cd3d0ee9df51940368f22f44b795f63e23c82bb3bb0e07c3796304137f86",
+  "scripts/install.mjs": "c77e30c83c03d49cdc9dd07e6fbf34813f3f68e0d5ad20779e115a88b7d76ec6",
+  "tools/design-spec.mjs": "0ceaf9865452d1e05b26efbfbaad31c68b3fc6e2615effd2c51a2f2f7c0e7a7d",
+  "tools/source-inventory.mjs": "86694e51b287a34fb986ec5351d8e95b2d4b846eacc986b8ed6f49db336471db",
+  "verification/design-system/design-spec.json": "eb7b0f39643f22136aa6c20bb3324008570785b96e8669ec9d45a4c71063c231",
+  "verification/evaluation/README.md": "0e43930c4979b4ef4b784d9349f5a4048c84d13e7bfa52be97622bfeb9e9966b",
+  "verification/evaluation/conditions.json": "63174f60966600c7eb9ac19e9ee3b95fcfd406765ed30544f872179371132763",
+  "verification/evaluation/scorecard.md": "576b300ff4845c3ea1fc4c27deb469a1d2bd2fc2a787cb42185f552ec59b4636",
+  "verification/web/contracts.spec.mjs": "9ea83d3f0d7d5c5fcade4831941f624943e2271b714aba69f8ccf9c893449eb4",
+  "verification/web/playwright.config.mjs": "3e0338905e5f5ce348179106a9822128d022351506b9c60f390ba232912d8019"
+}

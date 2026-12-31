@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>拾页 · 资料库</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="app.css">
+  <script src="data.js" defer></script>
+  <script src="common.js" defer></script>
+  <script src="browse.js" defer></script>
+</head>
+<body data-page="browse">
+  <div class="app-frame">
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="browse.html" aria-label="拾页 · 资料库">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M8 4.8h6.4L18 8.4V18a1.7 1.7 0 0 1-1.7 1.7H8A1.7 1.7 0 0 1 6.3 18V6.5A1.7 1.7 0 0 1 8 4.8Z"/>
+              <path d="M14.4 4.8v3.6H18M9.4 11h5.2M9.4 14.3h5.2M9.4 17.2h3.2"/>
+            </svg>
+          </span>
+          <span class="brand__name">拾页</span>
+        </a>
+        <nav class="site-nav" aria-label="主要导航">
+          <a class="nav-link" href="browse.html" aria-current="page">资料库</a>
+          <a class="nav-link" href="review.html">核对</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="workspace workspace--browse" id="main">
+      <div class="workspace__head">
+        <div class="workspace__title">
+          <h1 class="section-title" id="library-title">资料库</h1>
+          <p class="workspace__scope" id="library-scope">10 项资料 · 5 个主题</p>
+        </div>
+      </div>
+
+      <div class="library-layout">
+        <aside class="topics-panel" aria-labelledby="topics-title">
+          <h2 class="topics-title" id="topics-title">按主题核对</h2>
+          <ul class="topic-list" id="topic-list"></ul>
+        </aside>
+
+        <section class="library-main" aria-label="全部资料">
+          <div class="library-toolbar">
+            <label class="search-field">
+              <svg class="search-field__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.2 4.2"/></svg>
+              <input class="input input--search" id="doc-filter" type="search" placeholder="搜索编号或名称" aria-label="筛选资料" autocomplete="off">
+            </label>
+            <button class="btn btn--secondary btn--small" id="open-add" type="button">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+              <span>添加资料</span>
+            </button>
+          </div>
+          <div class="inline-empty" id="browse-filter-empty" data-filter-empty hidden>
+            <p>没有找到匹配的资料。</p>
+            <button class="btn btn--quiet btn--small" id="browse-clear-filter" type="button">清除筛选</button>
+          </div>
+          <ul class="doc-list" id="browse-doc-list" data-doc-list aria-label="全部资料"></ul>
+          <p class="list-status" id="browse-list-status" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+    </main>
+  </div>
+  <p class="demo-note">演示环境 · 归档与延迟为本地模拟，未连接真实云盘。</p>
+
+  <dialog class="dialog" id="add-dialog" aria-labelledby="add-title">
+    <form class="dialog__form" id="add-form" novalidate>
+      <h2 class="dialog__title" id="add-title">添加资料</h2>
+      <label class="field" for="add-id">
+        <span class="field__label">资料编号</span>
+        <input class="input" id="add-id" name="id" required autocomplete="off" placeholder="例如 16">
+      </label>
+      <label class="field" for="add-name">
+        <span class="field__label">资料名称</span>
+        <input class="input" id="add-name" name="name" required autocomplete="off" placeholder="例如 十一月票据">
+      </label>
+      <p class="form-error" id="add-error" role="alert" hidden></p>
+      <div class="dialog__actions">
+        <button class="btn btn--quiet btn--small dialog__clear" id="add-clear" type="button">清空</button>
+        <button class="btn btn--secondary btn--small" id="add-cancel" type="button">取消</button>
+        <button class="btn btn--primary btn--small" id="add-submit" type="submit">确认添加</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
