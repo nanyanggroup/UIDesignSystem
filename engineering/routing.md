@@ -4,7 +4,9 @@ Use `node tools/route.mjs` (installed: `node .ai-design/tools/route.mjs`) or thi
 
 ## Inputs
 
-Add `--flags objectLookup` when people must find, distinguish or act on a particular object among similar records. Combine with `affectsState` for a write or `sharedElement` for a transfer. Read `templates/lookup-proof.md` at the first applicable proof, implementation or review. For Web keyboard lookup followed by submission, run `verification/evaluation/verify-input.mjs` with the [scenario contract](../verification/web/README.md#keyboard-lookup-followed-by-a-write). No extra discovery for a local repair. Ordinary navigation, a standalone illustration and a spelling correction do not need this flag.
+Add `--flags objectLookup` when people must find, distinguish or act on a particular object among similar records. Combine with `affectsState` for a write or `sharedElement` for a transfer. Read `templates/lookup-proof.md` at the first applicable exploration, proof, implementation or review. Use the arrival clue and near match during exploration; measure the selected direction at proof. For Web keyboard lookup followed by submission, run `verification/evaluation/verify-input.mjs` with the [scenario contract](../verification/web/README.md#keyboard-lookup-followed-by-a-write). No extra discovery for a local repair. Ordinary navigation, a standalone illustration and a spelling correction do not need this flag.
+
+Scope and risk are separate. A medium- or high-risk product, copy or motion change still needs user or domain verification of the affected outcome. If unavailable, record that gap. A low-risk typo does not need a new user study.
 
 `poster` and `illustration` have separate recognition and export checks. Use `engineering-drawing` for controlled sheets (independent sign-off), `industrial-vision` for recognition software, `equipment-training` for chip-equipment simulations. `h5` uses the Web recipe plus embedded-browser checks. Use `native-host` in `--external-skills` for overlapping host capabilities.
 

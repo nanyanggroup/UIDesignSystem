@@ -1,0 +1,5 @@
+## 按需读取
+
+- 首次接入项目读 `templates/project-setup.md`；需要合并项目指引时才参考 `templates/AGENTS.md`。分配外部工具职责时读 `integrations/README.md`。
+- 选择验收方法读 `verification/README.md`。桌面示例只适用于 Windows WPF；macOS 读 `skills/building-interface-systems/references/platform-craft.md` 的 macOS 节。批次部分失败或重试时读 `verification/batch/README.md`。
+- 排查卡顿、加载或布局偏移时读 `cheatsheets/performance.md`。

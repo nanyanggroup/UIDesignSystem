@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "product": "ProductCraft",
+  "sourceVersion": "2.0.0-candidate.8.1",
+  "host": "agents",
+  "profile": "single",
+  "items": {
+    ".agents/skills/using-productcraft": "bf0ce65ffaedf3bccfe5ae52de3ba956899230db51b3a8826f142f1a0592d156",
+    ".ai-design/cheatsheets": "4daa48d891888b2f7981399851c424d75a5d991a59ce1aa0b4f3a11678f8a717",
+    ".ai-design/integrations": "3f095b7fcfa91608c8333720dd387b476c5b882be54b9565290335a71fcef041",
+    ".ai-design/templates": "dfeeea36f83efb250cdf5c6f86b4ff2e2bbcd6b1c2053beb1e1cd0ee26ff48ba",
+    ".ai-design/verification": "69122fec6b4ff38e4ca76dd9b6da8c9c0dc44ad48d39d92f708faae0765a4906",
+    ".ai-design/engineering": "1ae2429d76afef6ab11e45848feab3c9a1faebbe30a523651b747a89eb823fae",
+    ".ai-design/tools": "ce70f1e7220b39fd553942e026a892c8d2d3f60662771503b563f182f2a6c1b9",
+    ".ai-design/skills": "5215bf6b0d85c7fb9658892b3f2271e7fc60c9e210beb91673854e4895c228f8",
+    ".ai-design/design/atlas": "b95c61de8da61b07e9b9ce866b704012d4da3efa598ab51f9ad3ce0da656d235"
+  }
+}

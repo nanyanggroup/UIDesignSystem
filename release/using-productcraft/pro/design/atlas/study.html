@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>潮汐暗房 · 选印台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 30% 30%,#faf8f1,transparent 78%),#dedbd1;color:#292924;font:14px/1.5 'Microsoft YaHei UI',sans-serif;--red:#a93118;--line:#4138273b;min-height:100vh}body:after{content:'';position:fixed;inset:0;pointer-events:none;background:var(--grain);opacity:.052;mix-blend-mode:multiply;z-index:9}
+button,select{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:6px 10px;border-radius:4px}button:hover,select:hover{background:#4024000c}button:active{box-shadow:inset 0 1px 4px #0002}button:disabled{opacity:.52;cursor:not-allowed}:focus-visible{outline:3px solid #287488;outline-offset:2px}svg{width:18px;height:18px;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}button svg{margin-right:6px}header,footer,.line,nav,label,.controls,.tools,.identity{display:flex;align-items:center;gap:10px}header,footer{padding:0 4vw;justify-content:space-between}header{border-bottom:1px solid var(--line);min-height:68px}strong{font-size:17px;letter-spacing:.09em}.identity svg{color:var(--red);width:31px;height:31px}.tools,label{font-size:13px;gap:5px}input{accent-color:var(--red);cursor:pointer}label{cursor:pointer;padding:5px}nav{gap:3px;border-radius:7px;background:#51402e12;box-shadow:inset 0 1px 3px #0001;padding:3px}nav [aria-pressed=true]{background:linear-gradient(#fffef9,#f8f6ef);box-shadow:0 1px 4px #362b1838;font-weight:bold}
+main{width:min(91%,1360px);margin:auto;display:grid;grid-template-columns:1.6fr 1fr;gap:5vw;padding:clamp(20px,4vh,56px) 0 110px}.line{justify-content:space-between}h1{font:700 clamp(25px,2.3vw,38px)/1.4 STSong,SimSun,serif;letter-spacing:.08em;margin:0}small,.meta{font:13px/1.6 Consolas,monospace;color:#666257;letter-spacing:.055em}.meta{margin-top:3px}.steps button{padding:10px}.steps svg{margin:0;width:21px;height:21px}
+#proof{min-width:0;position:sticky;top:18px;align-self:start;width:min(100%,max(460px,calc((100vh - 342px)*1.46)));justify-self:center}figure{margin:20px 0 18px;padding:4.1% 4.1% 5.7%;background:linear-gradient(155deg,#fffffb,#faf9f4 55%,#f4f2ed);box-shadow:0 1px 2px #36291445,0 5px 9px -5px #35291655,1px 18px 24px -16px #412d1054;position:relative}#print{display:block;width:100%;aspect-ratio:1.5;object-fit:cover;background:#2b2924}figcaption{position:absolute;bottom:0;height:7.8%;left:4.1%;right:4.1%;display:flex;align-items:center;justify-content:space-between;font:12px Consolas,monospace;letter-spacing:.08em}#mark{color:var(--red);font-weight:bold}#err{position:absolute;inset:0;place-content:center;text-align:center;color:#fff;line-height:2;display:grid}#err:empty{display:none}.controls{gap:14px}.controls label{font-size:14px}.controls output{width:68px;font:15px Consolas,monospace}.controls button{font-size:13px;border:1px solid var(--line)}#ev{width:50px;flex:1;appearance:none;height:36px;background:linear-gradient(#443d32,#443d32) center/100% 1px no-repeat,repeating-linear-gradient(90deg,#463f36 0 1px,transparent 1px 25%) center/100% 16px no-repeat,repeating-linear-gradient(90deg,#817b70 0 1px,transparent 1px 6.25%) center/100% 7px no-repeat;margin:0}#ev::-webkit-slider-thumb{appearance:none;background:linear-gradient(90deg,#20211f,#625f58 40%,#e66337 40% 60%,#33312d 60%,#171715);width:14px;height:27px;border-radius:3px;box-shadow:0 2px 4px #0004}
+aside{min-width:0}h2{font-size:18px;margin:0;font-weight:600}h3{display:flex;align-items:baseline;justify-content:space-between;font-size:14px;margin:0 0 7px;gap:8px}section{margin-top:19px;break-inside:avoid}.strip{background:linear-gradient(120deg,#373631,#191a17 55%,#292823);border-radius:2px;box-shadow:0 1px 2px #0003;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:7px}.shot{position:relative;color:#ded4b6;padding:0;min-width:0;border-radius:0;font:12px/22px Consolas,monospace;letter-spacing:.09em}.shot img{display:block;width:100%;aspect-ratio:1.5;object-fit:cover}.shot:hover img{filter:brightness(1.18)}.shot:focus-visible{outline-color:#8fe6fa}.shot[aria-current=true]:after{content:'';position:absolute;inset:-2px -2px 20px;border:2px solid #fffbee;box-shadow:0 0 0 1px #221e18}.shot[aria-current=true] span:before{content:'▸ ';color:#fff}.shot i{position:absolute;right:0;top:-4px;color:#ff5425;filter:drop-shadow(0 1px 1px #26150c);z-index:1}.shot i svg{height:39px;width:45px;margin:0;stroke-width:3}.shot[aria-pressed=false] i{display:none}.shot.fault{background:repeating-linear-gradient(-45deg,#2e2d29 0 2px,#242321 2px 6px);color:#ffccb0}.fault img{opacity:0}.fault:before{content:'缺片';position:absolute;top:30%;left:0;right:0}.fault span{background:#222;display:block}.legend{display:flex;gap:16px;color:#5a554b;font-size:13px}.legend b{color:var(--red)}#roll{max-height:none}footer{background:#f8f6eef7;position:fixed;bottom:0;left:0;right:0;border-top:1px solid var(--line);height:78px;z-index:4;box-shadow:0 -6px 22px #46311608}#order{flex:1;overflow:auto;white-space:nowrap;margin-right:12px;scrollbar-width:thin}#order button{margin:3px;font:15px Consolas,monospace;color:var(--red);border:1px solid #a9311844}#order [aria-current=true]{border-color:currentColor;background:#aa381310}#pick{background:var(--red);color:#fffaf1;font-weight:bold;padding:12px 18px;min-width:150px}#pick:hover{background:#8a210d}#pick[aria-pressed=true]{background:#423e36}#save{border:1px solid var(--line);padding:11px 16px}#count{font:24px Georgia,serif;color:var(--red)}
+.sheet main{display:block}.sheet #proof{display:contents}.sheet figure,.sheet .meta{display:none}.sheet #proof>.line{border-bottom:1px solid var(--line);padding-bottom:12px}.sheet .controls{margin:15px 0;max-width:530px}.sheet #roll{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2.6vw}.sheet .strip{grid-template-columns:1fr;padding:10px;gap:9px}.sheet .shot img{max-height:32vh;object-fit:contain;background:#151513}.sheet .shot{background:#181817}.sheet .shot.fault:before{top:45%}.sheet .shot i svg{width:66px;height:58px}.bad .shot:is([aria-current=true],[aria-pressed=true]){background:#ffbb85;color:#281808}.bad .shot[aria-current=true]:after,.bad .shot i,.bad .shot[aria-current=true] span:before{display:none}.bad .legend{color:var(--red);font-weight:bold}
+@media(max-width:980px){header{flex-wrap:wrap;padding:12px 3%}.tools{width:100%;justify-content:center}main{gap:3vw;grid-template-columns:1.2fr 1fr}.controls{gap:5px}.sheet #roll{grid-template-columns:repeat(2,minmax(0,1fr))}#proof{position:static}footer{padding:0 2%}}
+@media(max-width:740px){main{display:block;width:92%;padding:18px 0 132px}aside{margin-top:22px}figure{margin-top:10px}#proof{width:100%}footer{flex-wrap:wrap;height:auto;padding:8px 4%;gap:5px}#order{flex-basis:60%;min-height:36px}#pick,#save{width:49%;padding:10px;min-width:0}.sheet #roll{display:block}.sheet .strip{grid-template-columns:repeat(2,1fr)}.sheet .shot:first-child{grid-column:1/-1}.sheet .shot img{max-height:none}.tools{gap:0}header{gap:6px}.identity strong{font-size:15px}nav button{padding:5px 7px;font-size:13px}small,.meta{font-size:12px}.controls output{width:61px;font-size:14px}figcaption{font-size:10px}.steps button{padding:6px}.legend{gap:7px}}
+@media(prefers-reduced-motion:no-preference){body:not(.still) #print{transition:filter .21s ease-out}body:not(.still) .shot[aria-pressed=true] i path{stroke-dasharray:120;animation:ink .32s ease-out}body.drag #print{transition:none}@keyframes ink{from{stroke-dashoffset:120}}}
+body:after{opacity:.032}.sheet .shot img{max-height:none}.shot{scroll-margin-bottom:125px}
+@media(min-width:981px) and (max-height:800px){main{padding-top:20px}section{margin-top:14px}aside{max-width:410px;width:100%;justify-self:center}}
+@media(min-width:741px){.sheet #proof>.line{padding-right:48%}.sheet .controls{width:42%;margin:-57px 0 22px auto}}
+@media(max-width:740px){.sheet .controls{margin:8px 0}.steps{white-space:nowrap}}
+.sheet main{max-width:clamp(780px,110vh,1200px)}.sheet aside{max-width:none;padding-top:13px}
+.shot span{display:flex;align-items:center;justify-content:center;height:25px;font-size:14px}
+body:not(.bad) .shot[aria-current=true]:after{inset:-3px;border:3px solid #fff5d7;pointer-events:none}
+body:not(.bad) .shot[aria-current=true] span{background:#fff5d7;color:#201e19;font-weight:bold}
+body:not(.bad) .shot[aria-current=true] span:before{content:'';border:6px solid transparent;border-left:9px solid #201e19;margin-right:2px}
+.shot i{top:auto;bottom:0;right:3px;height:24px;color:#ff8055;filter:none}
+.shot i svg,.sheet .shot i svg{width:27px;height:24px;vertical-align:top;stroke-width:4}
+.shot[aria-current=true] i{color:#ad2c12}footer>span{display:flex;align-items:center;gap:9px;white-space:nowrap}
+#count{font:600 21px/1.2 Consolas,monospace}.legend span{color:#292924;font-weight:bold}
+@media(max-width:740px){.shot i{right:0}.shot i svg,.sheet .shot i svg{width:22px}#order{margin:0;flex-basis:52%}}
+@media(min-width:981px){
+ .sheet main{max-width:clamp(566px,calc(150vh - 500px),1110px);padding:14px 0 86px}
+ .sheet #proof>.line{padding:0 53% 8px 0}.sheet h1{font-size:24px}.sheet .steps button{padding:7px}
+ .sheet .controls{width:52%;margin:-47px 0 12px auto;gap:8px}
+ .sheet aside{padding:0}.sheet aside>.line{margin-top:16px}.sheet h2{font-size:16px}
+ .sheet #roll{column-gap:18px}.sheet section{margin-top:7px}.sheet h3{margin-bottom:5px}
+ .sheet .strip{padding:7px;gap:7px}.sheet .shot span{height:23px}.sheet .shot i svg,.sheet .shot i{height:22px}
+}
+#print:not([src]){background:linear-gradient(145deg,#b1c3bd,#e6dec6 54%,#a6b7b2)}
+#print:not([src])+#err{color:#313d39;letter-spacing:.15em;font-weight:600}
+#transfer{position:fixed;pointer-events:none;z-index:3;transform-origin:0 0;box-shadow:0 5px 16px #28180535}
+</style>
+<body inert>
+<header><div class="identity"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14"/><path d="M3 18h26M5 22h22M9 26h14M9 15a7 7 0 0 1 14 0Z" fill="currentColor"/></svg><strong>潮汐暗房</strong></div>
+<nav aria-label="构图"><button id="single" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M2 4h14v16H2zM20 4h2v6h-2zM20 14h2v6h-2z"/></svg>放大台</button><button id="sheet" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 4h8v6H2zm12 0h8v6h-8zM2 14h8v6H2zm12 0h8v6h-8z"/></svg>接触印样</button></nav>
+<div class="tools"><select id="mode" aria-label="样卷"><option value="9">常规 · 9 帧</option><option value="36">密集 · 36 帧</option><option value="missing">异常 · 缺片</option></select><label><input type="checkbox" id="bad">反例</label><label><input type="checkbox" id="still">减弱动态</label></div></header>
+<main><article id="proof"><div class="line"><div><h1 id="title"></h1><div class="meta">示例卷 04　/　135 · 36 × 24 mm</div></div><div class="steps"><button id="prev" aria-label="上一帧"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button id="next" aria-label="下一帧"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div></div>
+<figure><img id="print" alt=""><div id="err" role="status">底片显影中…</div><figcaption><span id="info">卷 04　帧 02</span><span id="mark"></span></figcaption></figure>
+<div class="controls"><label for="ev">曝光</label><input id="ev" type="range" min="-2" max="2" step=".25"><output id="value" for="ev"></output><button id="reset">归零</button></div></article>
+<aside><div class="line"><h2>海岸手记</h2><div class="legend" id="legend"></div></div><div id="roll"></div></aside></main>
+<footer><span>选印 <b id="count"></b> 帧</span><div id="order" aria-label="选印清单"></div><button id="save"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>导出清单</button><button id="pick" aria-pressed="false"></button></footer>
+<script>
+const $=id=>document.getElementById(id),num=i=>String(i).padStart(2,'0');
+const grain=document.createElement('canvas');grain.width=grain.height=160;const ctx=grain.getContext('2d'),pixels=ctx.createImageData(160,160);
+for(let i=0;i<pixels.data.length;i+=4){pixels.data[i+3]=Math.random()*255}ctx.putImageData(pixels,0,0);document.body.style.setProperty('--grain',`url(${grain.toDataURL()})`);
+// 稳定的帧种子。用分形山脊、风纹与染料颗粒合成虚构海景。
+const cache=[];
+function coast(n){
+ if(cache[n])return cache[n];let seed=179*n+411;const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+ const canvas=document.createElement('canvas'),w=1080,h=720;canvas.width=w;canvas.height=h;const c=canvas.getContext('2d');
+ const band=Math.floor((n-1)/3)%3,pal=[['#527681','#f7d8ab','#ffe4c0','#47787b','#0b2a32'],['#77909a','#ebcdb0','#bed3c7','#447071','#10282c'],['#595268','#ff935f','#f3a875','#35364a','#191827']][band];
+ const y=380+rand()*112,sx=230+rand()*630,sy=124+rand()*145;
+ function wash(top,bottom,a,b){let g=c.createLinearGradient(0,top,0,bottom);g.addColorStop(0,a);g.addColorStop(1,b);c.fillStyle=g;c.fillRect(0,top,w,bottom-top)}
+ function line(color,width,...p){c.beginPath();c.strokeStyle=color;c.lineWidth=width;c.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.stroke()}
+ wash(0,y,pal[0],pal[1]);c.fillStyle='#fff6cf';c.shadowColor='#ffcb88';c.shadowBlur=70;c.beginPath();c.arc(sx,sy,30+rand()*43,0,7);c.fill();c.shadowBlur=0;
+ for(let i=0;i<550;i++){let x=rand()*w,v=rand()*y;c.fillStyle='#ffe9d509';c.fillRect(x,v,rand()*320,rand()*6)}
+ wash(y,h,pal[2],pal[3]);for(let i=0;i<9600;i++){let v=rand(),x=rand()*w;c.fillStyle=rand()>.5?'#ffffef28':'#1a364328';c.fillRect(x,y+v*(h-y),rand()*(5+v*54),.5+v*rand()*2)}
+ for(let i=0;i<980;i++){let v=rand();c.fillStyle='#fff2b978';c.fillRect(sx+(rand()+rand()-1)*(64+150*v),y+(h-y)*v,2+rand()*25,rand()*2)}
+ for(let j=0;j<5;j++){
+ let side=(n+j)%2,span=(1.14-j*.185+rand()*.12)*w,base=y+j*j*5,phase=rand()*8,rough=0;
+ c.save();if(side){c.translate(w,0);c.scale(-1,1)}c.globalAlpha=.21+j*.185;c.fillStyle=pal[4];
+ for(let x=0;x<span;x++){rough=rough*.96+rand()*7-3.5;let z=x/span,peak=Math.max(0,(1-z)**.67*(181+72*Math.sin(11*z+phase)+19*Math.cos(29*z+phase)+rough+(j===4?rand()*22:0)));c.fillRect(x,base-peak,1,peak+1);if(rand()>.27){c.globalAlpha*=.32;c.fillRect(x,base+rand()*peak*.24,rand()*32,1.3);c.globalAlpha=.21+j*.185}}c.restore()}
+ let x=370+rand()*336,b=y+70+rand()*80;c.save();c.translate(x,b);let k=n%3===0?.55:1;c.scale(k,k);
+ line('#262626',2,0,5,0,-108);c.fillStyle=band===2?'#241c24':'#ba3d1f';c.beginPath();c.moveTo(4,-103);c.quadraticCurveTo(41,-58,45,-12);c.lineTo(4,-9);c.fill();c.fillStyle='#fff0c8';c.beginPath();c.moveTo(-4,-88);c.lineTo(-39,-9);c.lineTo(-4,-10);c.fill();line('#171e21',5,-50,0,-41,7,39,7,49,0,-50,0);
+ for(let i=0;i<80;i++){c.fillStyle=i%2?'#a8341666':'#191d2138';c.fillRect(rand()*40-10,10+rand()*75,rand()*24,1.5)}c.restore();
+ for(let i=0;i<n%5+3;i++){let u=180+rand()*550,t=74+rand()*157,a=rand()*12+4;line('#192728',1.8,u-a,t-4,u,t,u+a,t-6)}
+ let img=c.getImageData(0,0,w,h),d=img.data;for(let i=0;i<d.length;i+=4){let r=(rand()+rand()-1)*35;d[i]+=r;d[i+1]+=r;d[i+2]+=r}c.putImageData(img,0,0);return cache[n]=canvas.toDataURL('image/jpeg',.89)
+}
+const names=['日出时','过海峡','落潮后'],nameOf=i=>names[Math.floor((i-1)/3)%3];
+let current=2,total=9,picks=new Set([1,6]),levels={},missing=false;
+const fault=i=>missing&&i===5,level=i=>levels[i]||0,filter=i=>`brightness(${2**(level(i)*.6)})`,sign=i=>(level(i)>0?'+':'')+level(i).toFixed(2);
+function build(){let html='';for(let i=1;i<=total;i+=3){html+=`<section><h3>${nameOf(i)}<small>${num(i)} — ${num(i+2)}</small></h3><div class="strip">`;for(let j=i;j<i+3;j++)html+=`<button class="shot ${fault(j)?'fault':''}" data-frame="${j}"><img alt="" ${fault(j)?'':`src="${coast(j)}"`}><span>${num(j)}</span><i><svg viewBox="0 0 48 40"><path d="M40 5C27 2 2 11 5 25S37 36 42 19C45 7 31 7 23 10M14 21l6 6L43 3"/></svg></i></button>`;html+='</div></section>'}$('roll').innerHTML=html;render()}
+function render(){let i=current,off=fault(i),chosen=picks.has(i);$('title').textContent=`${num(i)}　${nameOf(i)}${off?' · 缺片':''}`;$('print').src=off?'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg"/>':coast(i);$('print').alt=off?'':'山间海面上的帆船，'+nameOf(i);$('err').textContent=off?'05 号底片缺失，请换一帧':'';$('info').textContent=`卷 04　帧 ${num(i)}　　${off?'—':sign(i)+' EV'}`;$('mark').textContent=chosen?'✓ 已选印':'';
+ $('prev').disabled=i===1;$('next').disabled=i===total;$('ev').disabled=$('reset').disabled=$('pick').disabled=off;$('ev').value=level(i);$('value').textContent=off?'—':sign(i)+' EV';$('print').style.filter=filter(i);
+ for(const el of document.querySelectorAll('.shot')){let j=+el.dataset.frame;el.setAttribute('aria-current',j===i);el.setAttribute('aria-pressed',picks.has(j));el.setAttribute('aria-label',`定位 ${num(j)} ${nameOf(j)}${fault(j)?' 缺片':picks.has(j)?' 已选印':''}`);el.firstChild.style.filter=filter(j)}
+ $('count').textContent=picks.size;$('pick').setAttribute('aria-pressed',chosen);$('pick').textContent=off?'缺片，无法选印':(chosen?'取消选印 ':'＋ 选印 ')+num(i);$('save').disabled=!picks.size;
+ let order=[...picks].sort((a,b)=>a-b);if($('order').dataset.ids!==order.join()){ $('order').dataset.ids=order.join();$('order').innerHTML=order.map(j=>`<button data-frame="${j}" aria-label="查看已选 ${num(j)}">${num(j)}</button>`).join('')||'尚未选片'}
+ for(const b of $('order').children)b.setAttribute('aria-current',+b.dataset.frame===i);
+ $('legend').innerHTML=$('bad').checked?'反例：同色，分不清定位与选印':'<span>▸ 当前帧</span><b>✓ 已选印</b>';
+}
+function locate(i,reveal=true){current=Math.min(total,Math.max(1,i));render();if(reveal){let target=document.querySelector(`.shot[data-frame="${current}"]`),r=target.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight-$('pick').parentNode.offsetHeight)target.scrollIntoView({block:'center'})}}
+$('roll').onclick=$('order').onclick=e=>{let b=e.target.closest('button');if(b)locate(+b.dataset.frame)};
+$('prev').onclick=()=>locate(current-1);$('next').onclick=()=>locate(current+1);
+document.onkeydown=e=>{if(e.target.matches('input,select')||e.altKey||e.ctrlKey||e.metaKey)return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();locate(current+(e.key==='ArrowLeft'?-1:1))}};
+$('pick').onclick=()=>{picks.has(current)?picks.delete(current):picks.add(current);render()};
+const hiddenPicks=new Set();
+$('mode').onchange=()=>{missing=$('mode').value==='missing';total=+$('mode').value||9;current=missing?5:Math.min(current,total);for(const i of [...hiddenPicks,...picks]){if(i>total||fault(i)){hiddenPicks.add(i);picks.delete(i)}else{hiddenPicks.delete(i);picks.add(i)}}build()};
+// 反向切换时从上一段飞行的实际画面接手，只有最新的动画可以释放目标。
+let flight;
+function stopFlight(){if(!flight)return;flight.effect.cancel();flight.node.remove();flight.target.style.visibility='';flight=null}
+function frameImage(){return document.body.classList.contains('sheet')?document.querySelector('.shot[aria-current=true] img'):$('print')}
+for(const id of ['single','sheet'])$(id).onclick=()=>{
+ if($(id).getAttribute('aria-pressed')==='true')return;
+ const from=(flight?.node||frameImage()).getBoundingClientRect();stopFlight();
+ document.body.classList.toggle('sheet',id==='sheet');
+ for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.id===id);
+ if(total===9&&innerWidth>=981)scrollTo(0,0);
+ locate(current);
+ if($('still').checked||fault(current)||from.top<0||from.bottom>innerHeight)return;
+ const target=frameImage(),to=target.getBoundingClientRect(),node=target.cloneNode();
+ node.id='transfer';node.alt='';Object.assign(node.style,{left:to.x+'px',top:to.y+'px',width:to.width+'px',height:to.height+'px'});
+ document.body.append(node);target.style.visibility='hidden';
+ const effect=node.animate([{transform:`translate(${from.x-to.x}px,${from.y-to.y}px) scale(${from.width/to.width})`},{transform:'none'}],{duration:350,easing:'cubic-bezier(.24,.68,.23,1)'});
+ flight={node,target,effect};effect.onfinish=()=>{if(flight?.effect===effect)stopFlight()};
+};
+document.addEventListener('click',e=>{if(!e.target.closest('nav'))stopFlight()},true);
+for(const event of ['keydown','input','change','scroll','resize','blur'])window.addEventListener(event,stopFlight);
+for(let id of ['bad','still'])$(id).onchange=()=>{document.body.classList.toggle(id,$(id).checked);render()};
+const motion=matchMedia('(prefers-reduced-motion: reduce)');motion.onchange=()=>{stopFlight();$('still').checked=$('still').disabled=motion.matches;$('still').onchange()};
+$('ev').oninput=e=>{levels[current]=+e.target.value;render()};$('ev').onpointerdown=()=>document.body.classList.add('drag');window.onpointerup=window.onpointercancel=window.onblur=()=>document.body.classList.remove('drag');$('reset').onclick=()=>{levels[current]=0;render()};
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff卷号,帧号,组名,曝光补偿(EV)\r\n'+[...picks].sort((a,b)=>a-b).map(i=>`04,${num(i)},${nameOf(i)},${level(i)}`).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='海岸手记-选印.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)};
+$('title').textContent='02　日出时';$('value').textContent='0.00 EV';$('count').textContent='2';$('pick').textContent='＋ 选印 02';
+requestAnimationFrame(()=>requestAnimationFrame(()=>{build();motion.onchange();document.body.inert=false}));
+</script></html>

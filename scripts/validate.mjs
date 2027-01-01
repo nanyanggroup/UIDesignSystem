@@ -7,16 +7,16 @@ import { spawnSync } from 'node:child_process';
 import { checkDesignSpec } from '../tools/design-spec.mjs';
 import { validateRoutingConfig } from '../tools/route.mjs';
 
-export function validate(root, { preservation = true, distribution = preservation } = {}) {
+export function validate(root, { portable = false, preservation = !portable, distribution = preservation } = {}) {
   const errors = [];
   const files = [];
   const installed = fs.existsSync(path.join(root, '.ai-design/skills'));
   const ownedNames = new Set(['using-productcraft', 'shaping-products', 'exploring-design-directions', 'building-interface-systems', 'crafting-interface-motion', 'refining-interface-copy', 'verifying-product-interfaces']);
   function walk(dir) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (['.git', '.amp', '.productcraft-backups', 'node_modules', 'test-results', 'playwright-report', 'bin', 'obj'].includes(entry.name)) continue;
+      if (!portable && ['.git', '.amp', '.productcraft-backups', 'node_modules', 'test-results', 'playwright-report', 'bin', 'obj'].includes(entry.name)) continue;
       // Local release archives have their own byte manifests and clean-install checks.
-      if (dir === root && entry.name === 'releases' && entry.isDirectory()) continue;
+      if (!portable && dir === root && ['release', 'release-history'].includes(entry.name) && entry.isDirectory()) continue;
       const file = path.join(dir, entry.name);
       // An installed-distribution check owns no rules or syntax in another tool's skill.
       if (installed && /^\.(agents|claude)[\\/]skills$/.test(path.relative(root, dir)) && !ownedNames.has(entry.name)) continue;
@@ -25,13 +25,15 @@ export function validate(root, { preservation = true, distribution = preservatio
     }
   }
   walk(root);
+  const packaged = new Set(files);
+  if (portable && !packaged.has(path.join(root, 'SKILL.md'))) errors.push('Missing SKILL.md');
   const texts = new Map();
   for (const file of files) {
     const rel = path.relative(root, file);
     const bytes = fs.readFileSync(file);
     if (!bytes.length) { errors.push(`Empty: ${rel}`); continue; }
     const normalizedRel = rel.replaceAll('\\', '/');
-    if (/^case-studies\/.*\.(png|mp4)$/.test(normalizedRel)) {
+    if ((portable && rel.endsWith('.png')) || /^case-studies\/.*\.(png|mp4)$/.test(normalizedRel)) {
       const valid = rel.endsWith('.png')
         ? bytes.subarray(0, 8).toString('hex') === '89504e470d0a1a0a'
         : bytes.subarray(4, 8).toString('latin1') === 'ftyp';
@@ -40,6 +42,11 @@ export function validate(root, { preservation = true, distribution = preservatio
     }
     try {
       const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+      if (portable) {
+        if (path.basename(file).toLowerCase() === 'skill.md' && rel !== 'SKILL.md') errors.push(`Nested entry: ${rel}`);
+        if (/(?:ampcode\.com|onamp\.dev)\b|\.amp[\\/]in[\\/]|file:\/\/|\b[a-z]:[\\/]|\/(?:Users|home)\/[^/\s]+\//i.test(text)) errors.push(`Nonportable reference: ${rel}`);
+        if (rel === 'SKILL.md' && /\]\(|^ {0,3}\[[^\]]+\]:/m.test(text)) errors.push('Use local file instructions, not clickable links in SKILL.md');
+      }
       if (!text.trim()) errors.push(`Whitespace-only: ${rel}`);
       if (text.includes('\u0000') || text.includes('\uFFFD')) errors.push(`NUL or replacement character: ${rel}`);
       if (!/^(?:docs|archive|design|case-studies)\//.test(normalizedRel) && /https?:\/\/(?:ampcode\.com\/(?:artifacts|threads)|[^\s)]*static\.ampcode\.com)|user-content\/temporary-files/i.test(text)) errors.push(`Private runtime link: ${normalizedRel}`);
@@ -51,7 +58,7 @@ export function validate(root, { preservation = true, distribution = preservatio
       }
       // Historical source bytes are immutable; formatting applies to current files.
       if (!/^(design|archive)[\\/]/.test(rel) && /[\t ]+\r?$/m.test(text)) errors.push(`Trailing whitespace: ${rel}`);
-      if (/(?:skills|entry)[\\/][^\\/]+[\\/]SKILL\.md$/.test(file) && !/^(design|archive)[\\/]/.test(rel)) {
+      if ((portable && rel === 'SKILL.md') || (/(?:skills|entry)[\\/][^\\/]+[\\/]SKILL\.md$/.test(file) && !/^(design|archive)[\\/]/.test(rel))) {
         // Canonical entrypoints deliberately use this small YAML subset, with no executable MCP config.
         const normalized = text.replace(/\r\n/g, '\n');
         const header = normalized.match(/^---\nname: ([a-z0-9]+(?:-[a-z0-9]+)*)\ndescription: ("[^\n]+")\n---\n/);
@@ -69,6 +76,23 @@ export function validate(root, { preservation = true, distribution = preservatio
   let links = 0;
   let resourceReferences = 0;
   for (const [file, original] of texts) {
+    const rel = path.relative(root, file).replaceAll('\\', '/');
+    const modeRoot = /^(core|pro)\//.test(rel) ? path.join(root, rel.split('/')[0]) : root;
+    if (portable) {
+      const refs = [];
+      if (rel.endsWith('.md')) {
+        for (const m of original.matchAll(/`(?:node )?((?:core|pro|references|tools|verification|design|engineering|skills|cheatsheets|templates|integrations)\/[^`\s<>]+\.(?:md|mjs|js|html|json|png|yaml|ps1))(?=`| )/g)) refs.push(m[1]);
+      } else if (rel.endsWith('/design-spec.json')) {
+        try {
+          for (const d of JSON.parse(original).decisions) for (const e of d.evidence) if (!/^https?:\/\//i.test(e.ref)) refs.push(e.ref);
+        } catch { errors.push(`Invalid design evidence: ${rel}`); }
+      }
+      for (const ref of refs) {
+        resourceReferences++;
+        const target = path.resolve(modeRoot, ref);
+        if (!target.startsWith(modeRoot + path.sep) || !packaged.has(target)) errors.push(`Broken package resource: ${rel} -> ${ref}`);
+      }
+    }
     if (!/\.(md|html)$/.test(file)) continue;
     const text = original.replace(/^(`{3,}|~{3,})[^\n]*\n[\s\S]*?^\1[^\n]*$/gm, '');
     const targets = [];
@@ -95,13 +119,15 @@ export function validate(root, { preservation = true, distribution = preservatio
     }
     for (const match of text.matchAll(/(?:href|src)=["']([^"']+)["']/g)) targets.push(match[1]);
     for (const raw of targets) {
+      if (portable && /^(?:[a-z]:[\\/]|[\\/]|file:)/i.test(raw)) { errors.push(`Absolute link: ${rel} -> ${raw}`); continue; }
       if (/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(raw) || raw.includes('${')) continue;
       let decoded;
       try { decoded = decodeURIComponent(raw); } catch { errors.push(`Bad URL: ${file}: ${raw}`); continue; }
       const [pathname, anchor] = decoded.split('#');
       const target = path.resolve(path.dirname(file), pathname.split('?')[0] || path.basename(file));
       links++;
-      if (!fs.existsSync(target)) errors.push(`Broken link: ${path.relative(root, file)} -> ${raw}`);
+      if (portable && (!target.startsWith(modeRoot + path.sep) || !packaged.has(target))) errors.push(`Broken package link: ${rel} -> ${raw}`);
+      else if (!fs.existsSync(target)) errors.push(`Broken link: ${path.relative(root, file)} -> ${raw}`);
       else if (anchor && /\.(md|html)$/.test(target)) {
         const body = texts.get(target) || fs.readFileSync(target, 'utf8');
         const ids = new Set([...body.matchAll(/^#{1,6}\s+(.+)$/gm)].map(m => m[1].toLowerCase().replace(/<[^>]+>/g, '').replace(/[^\p{L}\p{N}\s_-]/gu, '').trim().replace(/\s/g, '-')));
@@ -209,7 +235,7 @@ export function validate(root, { preservation = true, distribution = preservatio
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   if (process.argv.includes('--help')) console.log('node scripts/validate.mjs [repository]\nChecks strict UTF-8, nonempty files, JSON, JS syntax, skill contracts, local links and preserved originals. Exit 1 on any error.');
   else {
-    const result = validate(path.resolve(process.argv[2] || fileURLToPath(new URL('../', import.meta.url))));
+    const result = validate(path.resolve(process.argv[2] || fileURLToPath(new URL('../', import.meta.url))), { portable: process.argv.includes('--portable') });
     console.log(JSON.stringify(result, null, 2));
     process.exitCode = result.errors.length ? 1 : 0;
   }

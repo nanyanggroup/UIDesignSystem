@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>回潮 · 入场放行</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132f3d;--paper:#faf8f0;--line:#b7bbb3;--green:#07604f;--rust:#963418}
+body{margin:0;background:#dee3e0;color:var(--ink);font:16px/1.5 'Segoe UI','Microsoft YaHei UI',sans-serif}
+main{max-width:34rem;min-height:100svh;margin:auto;background:var(--paper);padding:0 20px 24px}
+header{margin:0 -20px;padding:24px 20px 19px;color:#fffdf2;background:var(--ink)}
+header,nav,h2,article,.actions,footer{display:flex;align-items:center;gap:12px}
+svg{width:48px;flex:none;color:#ffb46a}
+h1,h2,h3,p{margin:0}h1{font-size:23px;letter-spacing:.08em}header p{font-size:15px;color:#d6e6e9}
+output{margin-left:auto;display:flex;gap:14px;text-align:center;white-space:nowrap;font-size:14px;color:#d6e6e9}output b{display:block;font:600 24px/1.2 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums;color:#fffdf2}
+button{color:inherit;min-height:46px;font:inherit;cursor:pointer;border:none;background:transparent;padding:7px 12px;border-radius:6px;touch-action:manipulation}
+button{-webkit-tap-highlight-color:transparent}button:active{box-shadow:inset 0 0 0 3px #ed9a53}
+:focus-visible{outline:3px solid #126779;outline-offset:3px}
+nav{gap:6px;margin:16px 0 22px;flex-wrap:wrap}nav button{flex:1;white-space:nowrap;border:1px solid var(--line)}
+nav [aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+/* 在低像素密度的 Edge 上让字形单独合成，避免彩色子像素进入截图。 */
+@media(max-resolution:1.25dppx){header,nav,section,dialog{filter:opacity(1)}}
+section{margin-bottom:30px}
+h2{padding:0 0 10px;font-size:24px;letter-spacing:.06em;justify-content:space-between;flex-wrap:wrap}
+time{font:600 26px/1.3 'Segoe UI',sans-serif;letter-spacing:.035em;font-variant-numeric:tabular-nums}
+time b{color:#13556a;font-weight:inherit}
+article{border-top:1px solid var(--line);min-height:76px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:11px 0}
+article strong{display:block;font-size:18px;font-weight:500}article span{display:block;color:#526066;font-size:16px}
+article[data-state=done] span{color:var(--green);font-weight:600}
+article[data-state=blocked] span{color:var(--rust);font-weight:600}
+article[data-state=blocked] span:before{content:'';display:inline-block;width:.68em;height:.68em;background:linear-gradient(-45deg,transparent 44%,currentColor 45% 55%,transparent 56%);border:2px solid;border-radius:50%;margin-right:6px;vertical-align:-1px}
+article button{background:#13556a;color:white;min-width:10.5em;font-variant-numeric:tabular-nums;letter-spacing:.025em}
+#failure{margin-bottom:18px;color:var(--rust)}#failure:empty{display:none}
+#approve{color:white;background:var(--ink);font-weight:600;padding-inline:6px}
+dialog[data-reverse=true] #approve{background:var(--rust)}
+article[data-state=done] button{background:transparent;color:var(--green);border:1px solid currentColor}
+article[hidden],section[hidden]{display:none}
+footer{font-size:16px;color:var(--rust)}footer:not([data-error]){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+footer[data-error]{align-items:flex-start;flex-direction:column;gap:18px;padding-top:12px}
+footer button{background:var(--ink);color:white;min-width:7em;white-space:nowrap}
+dialog{width:min(29rem,calc(100% - 28px));border:none;border-radius:14px;padding:24px;background:var(--paper);color:var(--ink);box-shadow:0 16px 60px #001a2640}
+dialog::backdrop{background:#061923aa}h3{font-size:24px}#summary{font-size:19px;margin:12px 0 24px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-top:1px solid var(--line);padding-top:19px}
+#approve{min-width:0}#cancel{border:1px solid var(--line)}
+@media(hover:hover){button:hover{box-shadow:inset 0 0 0 2px #56959e}}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:show .18s ease-out}@keyframes show{from{transform:translateY(12px)}}}
+@media(max-width:22em){main{padding-inline:14px}header{margin-inline:-14px;padding:16px 14px;gap:8px}svg{width:32px}output{gap:10px}nav button{padding-inline:6px}article button{min-width:0}h1{font-size:20px}dialog{padding:20px}.actions{grid-template-columns:1.3fr 1fr}}
+</style></head><body>
+<main>
+<header><svg viewBox="0 0 52 46" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M4 22v6m7-13v13m7-21v18m7-21v15m7-12v8m7-1v4m7 2v4M4 36c18 4 22-24 42-4M11 43c15 0 19-18 31-4"/></svg><div><h1>回潮</h1><p>海岸听音节</p></div><output id="count"></output></header>
+<nav aria-label="按厅筛选"></nav>
+<div id="list"></div>
+<footer role="status"></footer>
+</main>
+<dialog aria-labelledby="question" aria-describedby="summary">
+ <h3 id="question"></h3><p id="summary"></p><p role="alert" id="failure"></p>
+ <div class="actions"><button id="approve"></button><button id="cancel" autofocus>取消</button></div>
+</dialog>
+<script>
+// 一行代表一次独立授权。共享对象用一行和多个 scopes，绝不按标题合并。
+const data = [
+ {id:'p32',title:'晚潮',time:'17:35',site:'沙洲厅',scopes:['沙洲厅']},
+ {id:'p23',title:'晚潮',time:'17:35',site:'岛台厅',scopes:['岛台厅']},
+ {id:'p35',title:'晚钟',time:'17:53',site:'沙洲厅',scopes:['沙洲厅']},
+ {id:'p53',title:'晚钟',time:'17:53',site:'岛台厅',scopes:['岛台厅'],blocked:'停演'}
+];
+const copy={start:'放行',done:'已放行',idle:'待放行',undo:'撤销',key:'coast-pass-v1'};
+const $=s=>document.querySelector(s),dialog=$('dialog'),statusLine=$('footer');
+const ids=new Set(data.map(item=>item.id));
+if(ids.size!==data.length||data.some(x=>!x.id||!x.scopes.length))throw Error('请检查独立对象和检索入口');
+let done=new Set(),scope=null,pending=null;
+const available=data.filter(x=>!x.blocked);
+function start(){
+try{
+ const saved=JSON.parse(localStorage.getItem(copy.key)??'[]');
+ if(!Array.isArray(saved)||saved.some(id=>!available.some(x=>x.id===id)))throw Error('无效记录');
+ done=new Set(saved);
+}catch{
+ statusLine.dataset.error='';statusLine.textContent='无法读取放行记录，请检查本地存储。';
+ const retry=element(statusLine,'button','重新读取');retry.onclick=()=>location.reload();return;
+}
+function element(parent,tag,text){const node=document.createElement(tag);node.textContent=text;parent.append(node);return node}
+const inView=item=>scope===null||item.scopes.includes(scope);
+const label=item=>[item.title,item.time,item.site].join(' · ');
+const groups=new Map(),rows=new Map();
+for(const item of data){
+ const key=JSON.stringify([item.title,item.time]);
+ if(!groups.has(key)){
+  const section=element($('#list'),'section','');groups.set(key,section);
+  const time=element(element(section,'h2',item.title),'time',item.time.slice(0,-2));
+  element(time,'b',item.time.slice(-2));
+ }
+ const row=element(groups.get(key),'article','');row.dataset.id=item.id;
+ const info=element(row,'div','');element(info,'strong',item.site);
+ const state=element(info,'span','');const button=item.blocked?null:element(row,'button','');
+ rows.set(item.id,{row,state,button});
+ if(button)button.onclick=()=>{
+  if(!inView(item)||dialog.open)return;
+  pending={item,undo:done.has(item.id)};statusLine.textContent='';$('#failure').textContent='';
+  $('#approve').dataset.id=item.id;
+  $('#question').textContent=(pending.undo?copy.undo+copy.start:copy.start)+item.site+'？';
+  dialog.dataset.reverse=pending.undo;
+  $('#summary').textContent=label(item);$('#approve').textContent=(pending.undo?copy.undo:copy.start)+item.site;
+  dialog.showModal();
+ };
+}
+function paint(){
+ for(const item of data){
+  const {row,state,button}=rows.get(item.id),active=done.has(item.id);
+  row.hidden=!inView(item);row.dataset.state=item.blocked?'blocked':active?'done':'idle';
+  state.textContent=item.blocked||(active?'✓ '+copy.done:copy.idle);
+  if(button){button.textContent=(active?copy.undo:copy.start)+item.site+' · '+item.time;button.setAttribute('aria-label',button.textContent+' '+item.title)}
+ }
+ for(const section of groups.values())section.hidden=!section.querySelector('article:not([hidden])');
+ const visible=available.filter(inView);
+ const count=$('#count');count.textContent='';count.setAttribute('aria-label',scope??'全场');
+ const released=visible.filter(x=>done.has(x.id)).length;
+ for(const [name,value] of [[copy.idle,visible.length-released],[copy.done,released],['停演',data.filter(x=>inView(x)&&x.blocked).length]]){
+  element(element(count,'span',name),'b',value);
+ }
+}
+for(const value of [null,...new Set(data.flatMap(x=>x.scopes))]){
+ const filter=element($('nav'),'button',value??'全部');filter.setAttribute('aria-pressed',value===scope);
+ filter.onclick=()=>{
+  if(dialog.open)dialog.close();pending=null;scope=value;statusLine.textContent='';
+  for(const b of $('nav').children)b.setAttribute('aria-pressed',b===filter);
+  paint();filter.focus({preventScroll:true});
+ };
+}
+$('#cancel').onclick=()=>{pending=null;dialog.close()};
+dialog.oncancel=()=>{pending=null};
+document.addEventListener('keydown',e=>{
+ if(e.repeat&&(e.key==='Enter'||e.key===' ')&&e.target.matches('button'))e.preventDefault();
+ if(!dialog.open||e.key!=='Tab')return;
+ e.preventDefault();(document.activeElement===$('#cancel')?$('#approve'):$('#cancel')).focus();
+},true);
+$('#approve').onclick=()=>{
+ if(!pending||!dialog.open)return;
+ const {item,undo}=pending;pending=null;
+ if(!inView(item)||item.blocked||done.has(item.id)!==undo){dialog.close();return}
+ const next=new Set(done);if(undo)next.delete(item.id);else next.add(item.id);
+ try{localStorage.setItem(copy.key,JSON.stringify([...next]));done=next}
+ catch{pending={item,undo};$('#failure').textContent='未保存，请检查本地存储。';$('#approve').textContent='重试'+(undo?copy.undo:copy.start);$('#cancel').focus();return}
+ dialog.close();paint();
+ rows.get(item.id).button.focus({preventScroll:true});
+ delete statusLine.dataset.error;
+ statusLine.textContent=label(item)+' · '+(undo?'已'+copy.undo:copy.done);
+};
+paint();
+}
+start();
+</script></body></html>

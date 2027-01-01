@@ -1,0 +1,24 @@
+{
+  "status": "prepared-not-run",
+  "proposedModel": "GPT-6.1 Sol",
+  "tasks": [
+    "partial-result-copy",
+    "interruptible-desktop-detail",
+    "consumer-desktop-home-explore",
+    "consumer-desktop-home-delivery"
+  ],
+  "conditions": [
+    { "id": "no-extra-skills", "skills": [], "source": "same-host-system-and-tools" },
+    { "id": "old-candidate", "source": "candidate-before.zip", "sha256": "38544565f63977ade6231a636154798f56a40eb74cd61c6d25f2253384128b58" },
+    { "id": "productcraft", "source": "freeze-before-evaluation", "sha256": null },
+    { "id": "productcraft-oa-on-demand", "source": "same-productcraft-snapshot", "oaRelease": "v0.40.0", "oaCommit": "a0f0cc295a23f579b816c02f9a4c2087f225ddff", "oaPackageSha256": null }
+  ],
+  "proposedSessions": 16,
+  "directionExplorationSeparateFromProductDelivery": true,
+  "host": null,
+  "fixtureSha256": null,
+  "timeLimit": null,
+  "budget": null,
+  "privateRandomizationMap": null,
+  "requiresSeparateApproval": true
+}

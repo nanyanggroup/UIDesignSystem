@@ -7,4 +7,4 @@
 - Profile production bundles and loading waterfalls before adding lazy loading. Record gzip initial JS and LCP under the same conditions when load performance is in scope; use field p75 LCP/INP/CLS when available. Do not fabricate field measurements from a lab run.
 - Desktop: move expensive work off the UI dispatcher, virtualize when data size warrants it and test GPU/material fallbacks. Browser compositing rules do not describe every XAML renderer.
 - Native mobile: check SDK/library architecture, UI-runtime gesture work and release builds on the slowest supported device. Emulation/Expo Go cannot establish device smoothness.
-- Run `crafting-interface-motion/references/interruption-performance.md` from the installed skills for affected transitions. Capture traces and report exact limits of the test.
+- For affected transitions, read `skills/crafting-interface-motion/references/interruption-performance.md`. Capture traces and report exact limits of the test.

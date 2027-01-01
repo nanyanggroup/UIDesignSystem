@@ -1,0 +1,683 @@
+{
+  "version": "1.1.0-preview.9",
+  "originalZip": "0c07e531f4b686492365c9ff1c2d13c02534507ff0d00125e1034528f850c24f",
+  "zip": "495e6b550a5390763d7d54657e262671fac5e8a90aad1e89bc1c83baaba684b0",
+  "mapping": [
+    {
+      "source": ".agents/skills/using-productcraft/SKILL.md",
+      "before": "780c590ecdb2d42083b0ea2d4b14087710bc62be8fa37e3659e8bb20f41141ed",
+      "target": "SKILL.md",
+      "after": "8fafc398630e30730417c12edaa04b473eb44f7523fa2ca07e81fda4ed0ec0c7",
+      "changed": true
+    },
+    {
+      "source": ".ai-design/cheatsheets/motion-index-40.md",
+      "before": "d9003efc1f0b9e0cb020d5489b52e941de525f226a704a556d81ef0e84c041ed",
+      "target": "cheatsheets/motion-index-40.md",
+      "after": "d9003efc1f0b9e0cb020d5489b52e941de525f226a704a556d81ef0e84c041ed",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/cheatsheets/motion-patterns.md",
+      "before": "127625c8a6caec4ec1ddcab9b5bf52b118138b82450ea5af47d3086e652bc328",
+      "target": "cheatsheets/motion-patterns.md",
+      "after": "127625c8a6caec4ec1ddcab9b5bf52b118138b82450ea5af47d3086e652bc328",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/cheatsheets/performance.md",
+      "before": "b1ca76e6eb406ef81ba3415f7f767c6c00465aea4fe2c2437bc0e84bebda575b",
+      "target": "cheatsheets/performance.md",
+      "after": "b1ca76e6eb406ef81ba3415f7f767c6c00465aea4fe2c2437bc0e84bebda575b",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/cheatsheets/ui.md",
+      "before": "d7334062ed92051fae3efe27c8734fd626495b70a30bffee0e724575fadeedd5",
+      "target": "cheatsheets/ui.md",
+      "after": "d7334062ed92051fae3efe27c8734fd626495b70a30bffee0e724575fadeedd5",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/engineering/routing.json",
+      "before": "6ae52ccef024df1394e66a38d70bfc5fc6ad4bee92ac372ea0d806360c7f7113",
+      "target": "engineering/routing.json",
+      "after": "6ae52ccef024df1394e66a38d70bfc5fc6ad4bee92ac372ea0d806360c7f7113",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/engineering/routing.md",
+      "before": "58948e39bd245e013c49dab559c3b1130dfa614f6aaad95256cad19043cf40c3",
+      "target": "engineering/routing.md",
+      "after": "d8672862c5d23be029bff5a2815ce804d7069433a67807061c92f5dd91ac5b8f",
+      "changed": true
+    },
+    {
+      "source": ".ai-design/engineering/source-inventory.md",
+      "before": "a2fc41f813c91ee2f09f84892c24b0ba9d8698e2549467b355b21efd2715e615",
+      "target": "engineering/source-inventory.md",
+      "after": "748b15f15168bbcd8d5b08c88227d51eb0904b480ee3c127f8173507f2c68b27",
+      "changed": true
+    },
+    {
+      "source": ".ai-design/engineering/workflow.md",
+      "before": "932a3b34599104bc234dded641bb11edc2d50a8f47a8ae70bf18ef5a443ea726",
+      "target": "engineering/workflow.md",
+      "after": "2c90d0eca6c0727a7c302fb4b8815cf0c06426fe90a82fd1c526432c89ac7a14",
+      "changed": true
+    },
+    {
+      "source": ".ai-design/install-manifest.json",
+      "before": "a43ca724e259a5eda8112139a3ded911551a37057f56aa1ade65791d4a203745",
+      "target": "provenance/original-install.json",
+      "after": "a43ca724e259a5eda8112139a3ded911551a37057f56aa1ade65791d4a203745",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/integrations/README.md",
+      "before": "847d7f0940e9dc247d79e06fb1dae3631580702ebbcee278663b1961adb7e300",
+      "target": "integrations/README.md",
+      "after": "847d7f0940e9dc247d79e06fb1dae3631580702ebbcee278663b1961adb7e300",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/integrations/animate-ui.md",
+      "before": "26c0097dd7b61dfcf922fdcd539159f208dbb5aded92db77d0dad7c55d16986e",
+      "target": "integrations/animate-ui.md",
+      "after": "26c0097dd7b61dfcf922fdcd539159f208dbb5aded92db77d0dad7c55d16986e",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/integrations/motion-ecosystem.md",
+      "before": "3f16ae23d3e3a91b9790a5242cbbb2a69060b950dda1f91d2eb58f5a5acfd313",
+      "target": "integrations/motion-ecosystem.md",
+      "after": "3f16ae23d3e3a91b9790a5242cbbb2a69060b950dda1f91d2eb58f5a5acfd313",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/integrations/probe-dinggao.mjs",
+      "before": "fbf8169b18aaf7f23ce9dbb7cd7b122578250d535623b797b3fa33a97099ead6",
+      "target": "integrations/probe-dinggao.mjs",
+      "after": "fbf8169b18aaf7f23ce9dbb7cd7b122578250d535623b797b3fa33a97099ead6",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/integrations/skill-coexistence.md",
+      "before": "31f2c69fb93394a4a4942ebdec3ca471aa41a4efbbc5c60f7c8edef1d7b16199",
+      "target": "integrations/skill-coexistence.md",
+      "after": "83fec24c7c06f12705235472b5079d8b494dd5c459b4bdd534ace6572fe9e1d5",
+      "changed": true
+    },
+    {
+      "source": ".ai-design/skills/building-interface-systems/SKILL.md",
+      "before": "df2802fea0862e56b4f6095e32550d67f84aef7c26a59dfcb21ff3010b0b84fc",
+      "target": "skills/building-interface-systems/guide.md",
+      "after": "919e320cf93b1ecfdc4df30e00e93db965a4f75b7fcee291badcb91e01e781dc",
+      "changed": true
+    },
+    {
+      "source": ".ai-design/skills/building-interface-systems/references/platform-craft.md",
+      "before": "1664a79edf576418277ce35ceab4f95aa8fff292112434542cff0f2f55dadac7",
+      "target": "skills/building-interface-systems/references/platform-craft.md",
+      "after": "1664a79edf576418277ce35ceab4f95aa8fff292112434542cff0f2f55dadac7",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/skills/building-interface-systems/references/project-spec.md",
+      "before": "770f31f76217a7e5c9d310ddfac13ea480f29cd2bcfcc24800dd2c917cef9546",
+      "target": "skills/building-interface-systems/references/project-spec.md",
+      "after": "770f31f76217a7e5c9d310ddfac13ea480f29cd2bcfcc24800dd2c917cef9546",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/skills/building-interface-systems/references/token-adherence.md",
+      "before": "4dd20dff30cd54884366b1e8a73bf989f741046d303202af9dea34140ee1a2ca",
+      "target": "skills/building-interface-systems/references/token-adherence.md",
+      "after": "80765cce8497e16b70dc3c881a77032a5dabe9ed0e80d87dd8b9185fbb7a403d",
+      "changed": true
+    },
+    {
+      "source": ".ai-design/skills/building-interface-systems/references/typography-and-brand.md",
+      "before": "17bfb5a7c8dc6dc5dd6a5ad49a711da4172e193f93c8d2cf6ba1438ca472273a",
+      "target": "skills/building-interface-systems/references/typography-and-brand.md",
+      "after": "17bfb5a7c8dc6dc5dd6a5ad49a711da4172e193f93c8d2cf6ba1438ca472273a",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/skills/building-interface-systems/references/visual-craft.md",
+      "before": "4a7b25a2e164119e1ad9100fb8137440e00fd985220ad28bcf4ad19b3d2637fb",
+      "target": "skills/building-interface-systems/references/visual-craft.md",
+      "after": "4a7b25a2e164119e1ad9100fb8137440e00fd985220ad28bcf4ad19b3d2637fb",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/skills/building-interface-systems/scripts/contrast.mjs",
+      "before": "df612fa57746d09442fcd588e7828668234abe20ab0d82669bbe9e292640ee96",
+      "target": "skills/building-interface-systems/scripts/contrast.mjs",
+      "after": "df612fa57746d09442fcd588e7828668234abe20ab0d82669bbe9e292640ee96",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/skills/crafting-interface-motion/SKILL.md",
+      "before": "6dd1c7c7d09ceb424c8ddd22096246aafba4ea5747fe4fe7b0db011fbf353a23",
+      "target": "skills/crafting-interface-motion/guide.md",
+      "after": "ddd087e07f87898112f33ea48593b938ba1da17ca77688c38db08f7ea2a83abe",
+      "changed": true
+    },
+    {
+      "source": ".ai-design/skills/crafting-interface-motion/references/action-feedback.md",
+      "before": "1b29cc1a06b484071121963f89056f2129a7ad29f5beee5012dbced5c6c4cbaf",
+      "target": "skills/crafting-interface-motion/references/action-feedback.md",
+      "after": "1b29cc1a06b484071121963f89056f2129a7ad29f5beee5012dbced5c6c4cbaf",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/skills/crafting-interface-motion/references/interruption-performance.md",
+      "before": "9e66b053772657e85d14d155075c74666940004df0d0a67909ad19d979799472",
+      "target": "skills/crafting-interface-motion/references/interruption-performance.md",
+      "after": "9e66b053772657e85d14d155075c74666940004df0d0a67909ad19d979799472",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/skills/crafting-interface-motion/references/motion-choreography.md",
+      "before": "e8bce788ecf2b2bd15558bf33f3bb2c82012927fc3e525b8895968fef5c36924",
+      "target": "skills/crafting-interface-motion/references/motion-choreography.md",
+      "after": "e8bce788ecf2b2bd15558bf33f3bb2c82012927fc3e525b8895968fef5c36924",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/skills/crafting-interface-motion/references/spatial-continuity.md",
+      "before": "ba834d367c944ea1edba0071190e039b773d2268e235186b2c37b91b91a6dc7b",
+      "target": "skills/crafting-interface-motion/references/spatial-continuity.md",
+      "after": "ba834d367c944ea1edba0071190e039b773d2268e235186b2c37b91b91a6dc7b",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/skills/exploring-design-directions/SKILL.md",
+      "before": "5980ac1a04fada1f24f12c87adf82124090f368f9ca1c1f8fb9f733ab4817ffd",
+      "target": "skills/exploring-design-directions/guide.md",
+      "after": "7435c897ab863007288a4f8f57516ac0e58edf57e2b327b031c87d42e4afa1a2",
+      "changed": true
+    },
+    {
+      "source": ".ai-design/skills/exploring-design-directions/references/canvas-handoff.md",
+      "before": "153d3b5e50141d897dac7656cbf78a306c1809c08533dcc1783d5acc5cd961ed",
+      "target": "skills/exploring-design-directions/references/canvas-handoff.md",
+      "after": "61e44203e923eaf73208c1e511404108950efbd689005166c56d757a9980c978",
+      "changed": true
+    },
+    {
+      "source": ".ai-design/skills/exploring-design-directions/references/design-exercises.md",
+      "before": "a4897d63451d4cb4c33163e364c32df71ab4c40237a7cb674be2a5dde20cae83",
+      "target": "skills/exploring-design-directions/references/design-exercises.md",
+      "after": "a4897d63451d4cb4c33163e364c32df71ab4c40237a7cb674be2a5dde20cae83",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/skills/exploring-design-directions/references/direction-exploration.md",
+      "before": "7f57e17901d6b0c68bbd0b72f1378ac083d955992ba5c65a0948d8c7ae232751",
+      "target": "skills/exploring-design-directions/references/direction-exploration.md",
+      "after": "7f57e17901d6b0c68bbd0b72f1378ac083d955992ba5c65a0948d8c7ae232751",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/skills/exploring-design-directions/references/taste-extraction.md",
+      "before": "c8e538e22b30b5bca7339bd807ff954bebdbda503df0da52deaaacfdc4b831f0",
+      "target": "skills/exploring-design-directions/references/taste-extraction.md",
+      "after": "e8f1a44d3a1196ad7dab4a516285226916152116a33cf3ac82bb71420062020c",
+      "changed": true
+    },
+    {
+      "source": ".ai-design/skills/exploring-design-directions/references/web-and-visual-communication.md",
+      "before": "8dda26a836f4a54257917a5d02be01a90a6dfb87c42bb36c5da024aac0991889",
+      "target": "skills/exploring-design-directions/references/web-and-visual-communication.md",
+      "after": "8dda26a836f4a54257917a5d02be01a90a6dfb87c42bb36c5da024aac0991889",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/skills/refining-interface-copy/SKILL.md",
+      "before": "3b0db1a97759e481d5e749f3a877ca2c45b1ba0f44ca0dd43d22fc141eb88b45",
+      "target": "skills/refining-interface-copy/guide.md",
+      "after": "3b0db1a97759e481d5e749f3a877ca2c45b1ba0f44ca0dd43d22fc141eb88b45",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/skills/refining-interface-copy/references/chinese-microcopy.md",
+      "before": "c99c669f8271de396b32a6196d31a3a6d8f14b1129844ff449e5d82bcc5d0886",
+      "target": "skills/refining-interface-copy/references/chinese-microcopy.md",
+      "after": "c99c669f8271de396b32a6196d31a3a6d8f14b1129844ff449e5d82bcc5d0886",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/skills/shaping-products/SKILL.md",
+      "before": "16a5046d7c44c69d3601e3a64fbb3000af8cf5e7928680296517a4cc11fe0dfc",
+      "target": "skills/shaping-products/guide.md",
+      "after": "4b455946dfdd55adbb9a0ed40038c02db90f2f2556b3626e556710e1f585719b",
+      "changed": true
+    },
+    {
+      "source": ".ai-design/skills/shaping-products/references/consumer-multi-surface.md",
+      "before": "49389cfcff65f47d473348466d8bbe99fbde2caa6955ac9873605d8e7c76fcfd",
+      "target": "skills/shaping-products/references/consumer-multi-surface.md",
+      "after": "49389cfcff65f47d473348466d8bbe99fbde2caa6955ac9873605d8e7c76fcfd",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/skills/shaping-products/references/industrial-and-training.md",
+      "before": "39b46c1462bcf4369a9b3f6df3938438e5ccc69d0fc3362830061970919ed9b8",
+      "target": "skills/shaping-products/references/industrial-and-training.md",
+      "after": "39b46c1462bcf4369a9b3f6df3938438e5ccc69d0fc3362830061970919ed9b8",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/skills/shaping-products/references/product-definition.md",
+      "before": "b0b670def3cb4ddd23b07c5bfae7bd66e67302dcd08972073d3778983bc7a44a",
+      "target": "skills/shaping-products/references/product-definition.md",
+      "after": "b0b670def3cb4ddd23b07c5bfae7bd66e67302dcd08972073d3778983bc7a44a",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/skills/shaping-products/references/scenario-playbooks.md",
+      "before": "f8bf19a4c72e6ae9a6b8309e8a80245100e4baba997317615aa3de0ba71421f1",
+      "target": "skills/shaping-products/references/scenario-playbooks.md",
+      "after": "f8bf19a4c72e6ae9a6b8309e8a80245100e4baba997317615aa3de0ba71421f1",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/skills/shaping-products/references/state-contracts.md",
+      "before": "3cd5c25f3339d86a8a8de3a29c8c508824f25a1cfe254fe746afd97b78e32f90",
+      "target": "skills/shaping-products/references/state-contracts.md",
+      "after": "3cd5c25f3339d86a8a8de3a29c8c508824f25a1cfe254fe746afd97b78e32f90",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/skills/verifying-product-interfaces/SKILL.md",
+      "before": "88d7d9b79afee14890d16ea035fb85cad336452813cc67e56f8f871031e187ab",
+      "target": "skills/verifying-product-interfaces/guide.md",
+      "after": "64ee9e34eb9919d47915157b641d17036c6a0738a7e38182c66fe957ac6034c4",
+      "changed": true
+    },
+    {
+      "source": ".ai-design/skills/verifying-product-interfaces/references/evidence.md",
+      "before": "aedb3c25bbb6a1883dae19ccfea6683c36b1c5544624086afa4176d488c95fb5",
+      "target": "skills/verifying-product-interfaces/references/evidence.md",
+      "after": "aedb3c25bbb6a1883dae19ccfea6683c36b1c5544624086afa4176d488c95fb5",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/skills/verifying-product-interfaces/references/review-and-validation.md",
+      "before": "5dfe8fb713e5a62d8750ce8fe2ee137362a467803d425d403b6e2921d21bda6b",
+      "target": "skills/verifying-product-interfaces/references/review-and-validation.md",
+      "after": "5dfe8fb713e5a62d8750ce8fe2ee137362a467803d425d403b6e2921d21bda6b",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/templates/AGENTS.md",
+      "before": "27d287a80daa77a7701732d9def25abffc8f3e39b46bfd347aa13c80dd649260",
+      "target": "templates/AGENTS.md",
+      "after": "2e78cd2036da289ef30173f6f1ac77249835b78dbbb0fbff912dbea00143e1d6",
+      "changed": true
+    },
+    {
+      "source": ".ai-design/templates/acceptance.md",
+      "before": "85fc87d051f0388cbc3b42aa7c1be658b764d668e31a0359094de1dc1487937d",
+      "target": "templates/acceptance.md",
+      "after": "85fc87d051f0388cbc3b42aa7c1be658b764d668e31a0359094de1dc1487937d",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/templates/design-handoff.md",
+      "before": "a82c49a40905f149ea8d808d9f50d010b3b428ef29c346dbba18cb15b8fb10aa",
+      "target": "templates/design-handoff.md",
+      "after": "a82c49a40905f149ea8d808d9f50d010b3b428ef29c346dbba18cb15b8fb10aa",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/templates/design-spec.md",
+      "before": "9315e71916fd828b8800433190ec51a69655ec0a74b6b4877a57bdee34c346da",
+      "target": "templates/design-spec.md",
+      "after": "2cb80332cf2ac416a6e9e0cfcf519424a017252fa3e964f566a81a641a8214d0",
+      "changed": true
+    },
+    {
+      "source": ".ai-design/templates/execution-record.md",
+      "before": "7cc2f1921252a737a1c78ae4ec1beb8fc872b0cc03b931c5f0a5654f03597ce3",
+      "target": "templates/execution-record.md",
+      "after": "7cc2f1921252a737a1c78ae4ec1beb8fc872b0cc03b931c5f0a5654f03597ce3",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/templates/knowledge-change.md",
+      "before": "c440527611882a3b4b56d83dcc91ce60d01948e87765087aa6ccdd4231954660",
+      "target": "templates/knowledge-change.md",
+      "after": "c440527611882a3b4b56d83dcc91ce60d01948e87765087aa6ccdd4231954660",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/templates/lookup-proof.md",
+      "before": "fbc3b23fe42b6622a9dbada7a2f1e4e766cea9cf4006c0ff9500e9b719f163f9",
+      "target": "templates/lookup-proof.md",
+      "after": "7fdfc31f5e1d47556dec6d5c1a84565aadd99484af9a8946d0f2d18f10eb2dcf",
+      "changed": true
+    },
+    {
+      "source": ".ai-design/templates/project-setup.md",
+      "before": "4da2e4b489b3d0b8134589e242965872a0ef1d21898487191a1edd38fcadb091",
+      "target": "templates/project-setup.md",
+      "after": "16d700e6b8fe78f63d0d5c64d05b9026345563ced0a73d0ba9cefbd376eead41",
+      "changed": true
+    },
+    {
+      "source": ".ai-design/templates/reference-study.md",
+      "before": "231ddc44f450211c5faf3ed8150bb7477ba72ef2696635da4c65090981dbba1a",
+      "target": "templates/reference-study.md",
+      "after": "231ddc44f450211c5faf3ed8150bb7477ba72ef2696635da4c65090981dbba1a",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/templates/typography-specimen.md",
+      "before": "575eda2e9c21cbd1a6d912d7dd31a5f1bcd3047a7cf5b274c88d21e363dba285",
+      "target": "templates/typography-specimen.md",
+      "after": "a1ffd3fd676a7dc298599473a81f294b13faf71645470bbf5b814498e7dd8fed",
+      "changed": true
+    },
+    {
+      "source": ".ai-design/tools/design-spec.mjs",
+      "before": "82046b24d4c1d0416debd95a218509f29129fc13d0c98091b018ea8cc335f498",
+      "target": "tools/design-spec.mjs",
+      "after": "82046b24d4c1d0416debd95a218509f29129fc13d0c98091b018ea8cc335f498",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/tools/route.mjs",
+      "before": "b5c3abb1c6b42c73dcb4e9a65600476d612df36ab9f45e5c8bfec6156fac0474",
+      "target": "tools/route.mjs",
+      "after": "9d76d83e9390a65d1b90b24f339bfd68c193481c7074073c6f25328672f030aa",
+      "changed": true
+    },
+    {
+      "source": ".ai-design/tools/source-inventory.mjs",
+      "before": "86694e51b287a34fb986ec5351d8e95b2d4b846eacc986b8ed6f49db336471db",
+      "target": "tools/source-inventory.mjs",
+      "after": "86694e51b287a34fb986ec5351d8e95b2d4b846eacc986b8ed6f49db336471db",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/README.md",
+      "before": "53a107bfac6579dc6ff4dc20a4cdce68388d7d68e263620776c7cf7e4692fa29",
+      "target": "verification/README.md",
+      "after": "53a107bfac6579dc6ff4dc20a4cdce68388d7d68e263620776c7cf7e4692fa29",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/batch/README.md",
+      "before": "ca7d3d6c5ecd5f30228ba5a1bc465bc4d46929aa43a299519b76052d16fd122f",
+      "target": "verification/batch/README.md",
+      "after": "ca7d3d6c5ecd5f30228ba5a1bc465bc4d46929aa43a299519b76052d16fd122f",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/batch/retry.mjs",
+      "before": "1abe057b3837de4de8c646cf759e722267bc34374893db77f72928585e00ba6b",
+      "target": "verification/batch/retry.mjs",
+      "after": "1abe057b3837de4de8c646cf759e722267bc34374893db77f72928585e00ba6b",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/design-system/README.md",
+      "before": "219a64e209add3bf9ebbfa786d29654e3bb516ac1b27e8c2c255cb06f2c77b5a",
+      "target": "verification/design-system/README.md",
+      "after": "4fa8fed5113da8ce0379f31bc31dece906bcdc18af17f2f4fa8dc50a82bb0c84",
+      "changed": true
+    },
+    {
+      "source": ".ai-design/verification/design-system/app.css",
+      "before": "94cd4f6dbe6abd4e1f1473244c4e2e583d0719e232a47bfd9feec188aad33d5e",
+      "target": "verification/design-system/app.css",
+      "after": "94cd4f6dbe6abd4e1f1473244c4e2e583d0719e232a47bfd9feec188aad33d5e",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/design-system/browse.html",
+      "before": "fec9fca5d281199e5d19cf4fb7adcccd112cbfd9a626b8b3ea4934c3734fb839",
+      "target": "verification/design-system/browse.html",
+      "after": "fec9fca5d281199e5d19cf4fb7adcccd112cbfd9a626b8b3ea4934c3734fb839",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/design-system/browse.js",
+      "before": "3957964a43079602e250e8e76968907a55f9b11201f55e9f8b160a00c8b8f37f",
+      "target": "verification/design-system/browse.js",
+      "after": "3957964a43079602e250e8e76968907a55f9b11201f55e9f8b160a00c8b8f37f",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/design-system/common.js",
+      "before": "f4026a111b555c7fd563e1201fa14f7ee19b175f2a8a339db87bd4703a42551d",
+      "target": "verification/design-system/common.js",
+      "after": "f4026a111b555c7fd563e1201fa14f7ee19b175f2a8a339db87bd4703a42551d",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/design-system/data.js",
+      "before": "16875b90746c5c5c3e63cb1a817f546e4d86dd4b209ee6d1d5f32d118ab46071",
+      "target": "verification/design-system/data.js",
+      "after": "16875b90746c5c5c3e63cb1a817f546e4d86dd4b209ee6d1d5f32d118ab46071",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/design-system/design-spec.json",
+      "before": "8768f21e4598f84eb94faca5a4948904404d850a6bd84fd22c7879648f95c45a",
+      "target": "verification/design-system/design-spec.json",
+      "after": "20fa76877d465b8b0fc053415c45883421632338ac7ae8e762ce58959b0fb1e6",
+      "changed": true
+    },
+    {
+      "source": ".ai-design/verification/design-system/record-demo.mjs",
+      "before": "8ce5f6b447e2e764a8938f981fa690dd5d6a2140d0f725838d4440e334c6fb49",
+      "target": "verification/design-system/record-demo.mjs",
+      "after": "8ce5f6b447e2e764a8938f981fa690dd5d6a2140d0f725838d4440e334c6fb49",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/design-system/review.html",
+      "before": "5d815ebb5f2b7973c6c755d048be6a926187f37e4736287826f818a46450c58d",
+      "target": "verification/design-system/review.html",
+      "after": "5d815ebb5f2b7973c6c755d048be6a926187f37e4736287826f818a46450c58d",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/design-system/review.js",
+      "before": "435edab05efa18d43112f516b05f9d75a4556a11c3a33f5bb0f0b60e392f5d3c",
+      "target": "verification/design-system/review.js",
+      "after": "435edab05efa18d43112f516b05f9d75a4556a11c3a33f5bb0f0b60e392f5d3c",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/design-system/specimen.css",
+      "before": "f110146eebf32b33185dd5b5c1fcb78c76351fe30afe893a140d802e3cf21e19",
+      "target": "verification/design-system/specimen.css",
+      "after": "f110146eebf32b33185dd5b5c1fcb78c76351fe30afe893a140d802e3cf21e19",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/design-system/tokens.css",
+      "before": "65c23033fbd53cdaa7b961e1c9d899dda5e3127ce1864597375d8b445730ff45",
+      "target": "verification/design-system/tokens.css",
+      "after": "65c23033fbd53cdaa7b961e1c9d899dda5e3127ce1864597375d8b445730ff45",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/design-system/typography-specimen.html",
+      "before": "04275fde1db58a435b904257b7dac5b9ec32680ab956fef5d281b9f4b4ffbd40",
+      "target": "verification/design-system/typography-specimen.html",
+      "after": "04275fde1db58a435b904257b7dac5b9ec32680ab956fef5d281b9f4b4ffbd40",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/desktop/README.md",
+      "before": "27597f7f811660cd75609adc9224e1382b4b9d8830472324688973bd752f26b2",
+      "target": "verification/desktop/README.md",
+      "after": "27597f7f811660cd75609adc9224e1382b4b9d8830472324688973bd752f26b2",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/desktop/make-evidence.ps1",
+      "before": "3e0f6bd0267aa87165be07588e21dcf7c8c2e944813f2903496d691541b13aaa",
+      "target": "verification/desktop/make-evidence.ps1",
+      "after": "3e0f6bd0267aa87165be07588e21dcf7c8c2e944813f2903496d691541b13aaa",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/desktop/wpf/Harness.csproj",
+      "before": "22745934884da8f90baa8b2c25456aa735df0da370e7490dc7453d929f874006",
+      "target": "verification/desktop/wpf/Harness.csproj",
+      "after": "22745934884da8f90baa8b2c25456aa735df0da370e7490dc7453d929f874006",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/desktop/wpf/Program.cs",
+      "before": "cdb4923f1f4bfc7de307b24b772c5c3da3a578c8efdf60c588e836e71d6caa58",
+      "target": "verification/desktop/wpf/Program.cs",
+      "after": "cdb4923f1f4bfc7de307b24b772c5c3da3a578c8efdf60c588e836e71d6caa58",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/desktop/wpf/approved-handoff.json",
+      "before": "9a80da35bb1d9516554924da4b20616cd2d7cf50e9d446cda466c6e2973ee92b",
+      "target": "verification/desktop/wpf/approved-handoff.json",
+      "after": "9a80da35bb1d9516554924da4b20616cd2d7cf50e9d446cda466c6e2973ee92b",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/evaluation/README.md",
+      "before": "f4bc33affc062d703ed548760328de4ac61705eb1869c5316cff36daf6e72653",
+      "target": "verification/evaluation/README.md",
+      "after": "f4bc33affc062d703ed548760328de4ac61705eb1869c5316cff36daf6e72653",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/evaluation/browser.mjs",
+      "before": "36d27eb821cd94e73d33b639202d40f4696c91c74a381b54cba4eeecbb0bae69",
+      "target": "verification/evaluation/browser.mjs",
+      "after": "36d27eb821cd94e73d33b639202d40f4696c91c74a381b54cba4eeecbb0bae69",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/evaluation/checks.mjs",
+      "before": "4965baa1a6762190ffa72528a173d002f97021b2741335c92de826ae56cf4a1d",
+      "target": "verification/evaluation/checks.mjs",
+      "after": "4965baa1a6762190ffa72528a173d002f97021b2741335c92de826ae56cf4a1d",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/evaluation/conditions.json",
+      "before": "111358d77201033f46548747e3bfd8c68c849f5cd3b6b81fa7655f8db472e9cf",
+      "target": "verification/evaluation/conditions.json",
+      "after": "111358d77201033f46548747e3bfd8c68c849f5cd3b6b81fa7655f8db472e9cf",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/evaluation/scorecard.md",
+      "before": "28f3b2dff07e63e0084eb5b74a0e85715ad03a0d791a0afc14d4da6374159ce9",
+      "target": "verification/evaluation/scorecard.md",
+      "after": "28f3b2dff07e63e0084eb5b74a0e85715ad03a0d791a0afc14d4da6374159ce9",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/evaluation/verify-batch.mjs",
+      "before": "f5b6972981a37549f78282065fede7e37a2c36cffd7eaa8d12638208a5a1c01f",
+      "target": "verification/evaluation/verify-batch.mjs",
+      "after": "f5b6972981a37549f78282065fede7e37a2c36cffd7eaa8d12638208a5a1c01f",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/evaluation/verify-input.mjs",
+      "before": "a981273eba94af6951b08b044e404e36a76c60e1fec86c5d78adb2a922d50c76",
+      "target": "verification/evaluation/verify-input.mjs",
+      "after": "a981273eba94af6951b08b044e404e36a76c60e1fec86c5d78adb2a922d50c76",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/evaluation/verify-product.mjs",
+      "before": "985c59b943c2c877e6ca9bd9f98e27440cb1a16f2d4987da0a51592ecb43fd51",
+      "target": "verification/evaluation/verify-product.mjs",
+      "after": "985c59b943c2c877e6ca9bd9f98e27440cb1a16f2d4987da0a51592ecb43fd51",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/evaluation/verify-typography.mjs",
+      "before": "c63db76e1feba2e31f7bb4dc85ba2a78afef0dd47f364ff2189a61b50aecc150",
+      "target": "verification/evaluation/verify-typography.mjs",
+      "after": "c63db76e1feba2e31f7bb4dc85ba2a78afef0dd47f364ff2189a61b50aecc150",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/mobile/README.md",
+      "before": "14c98e45958c75872aa0737b615de15170a0fed1aa342efefd0cf5066925cdae",
+      "target": "verification/mobile/README.md",
+      "after": "14c98e45958c75872aa0737b615de15170a0fed1aa342efefd0cf5066925cdae",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/mobile/smoke.yaml",
+      "before": "edfc84eace9736ef2798623417ae03e2b88f6d48f69685a190a894fb2b7cbf03",
+      "target": "verification/mobile/smoke.yaml",
+      "after": "edfc84eace9736ef2798623417ae03e2b88f6d48f69685a190a894fb2b7cbf03",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/web/README.md",
+      "before": "859beca9953b3c560b1b4776d570e3a7e0112ad52ba34cd9a8ae8d2713a31bb3",
+      "target": "verification/web/README.md",
+      "after": "859beca9953b3c560b1b4776d570e3a7e0112ad52ba34cd9a8ae8d2713a31bb3",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/web/contracts.spec.mjs",
+      "before": "9ea83d3f0d7d5c5fcade4831941f624943e2271b714aba69f8ccf9c893449eb4",
+      "target": "verification/web/contracts.spec.mjs",
+      "after": "9ea83d3f0d7d5c5fcade4831941f624943e2271b714aba69f8ccf9c893449eb4",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/web/design-system.spec.mjs",
+      "before": "f229f43fa4eda3af0acd24a92038659fd576992fa34bf88ed1e0327d1068ae11",
+      "target": "verification/web/design-system.spec.mjs",
+      "after": "f229f43fa4eda3af0acd24a92038659fd576992fa34bf88ed1e0327d1068ae11",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/web/fixture-server.mjs",
+      "before": "d8617ff507e8df716923f0f625b8d7665ab7b3fc1535c90f5571c7aa8386cb94",
+      "target": "verification/web/fixture-server.mjs",
+      "after": "d8617ff507e8df716923f0f625b8d7665ab7b3fc1535c90f5571c7aa8386cb94",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/web/package-lock.json",
+      "before": "cd83a01aa72b204da99567aabd1584155533f2aa420d4ee6559889e3336cd19e",
+      "target": "verification/web/package-lock.json",
+      "after": "cd83a01aa72b204da99567aabd1584155533f2aa420d4ee6559889e3336cd19e",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/web/package.json",
+      "before": "8d9f62915c7a169a5336a619f5a455f70c5e0decb4005e0ce85cdb3419dfd3ef",
+      "target": "verification/web/package.json",
+      "after": "8d9f62915c7a169a5336a619f5a455f70c5e0decb4005e0ce85cdb3419dfd3ef",
+      "changed": false
+    },
+    {
+      "source": ".ai-design/verification/web/playwright.config.mjs",
+      "before": "5538f30fbf8297bb7e9660e5f65c2bd600d49d4154f411486e1c9354cf26f071",
+      "target": "verification/web/playwright.config.mjs",
+      "after": "5538f30fbf8297bb7e9660e5f65c2bd600d49d4154f411486e1c9354cf26f071",
+      "changed": false
+    }
+  ],
+  "derived": {
+    "manage.mjs": "cfc31b454994650faf6a5a083f7fdde4fd58eb10999809f589e2ba8c32b798aa",
+    "package-manifest.json": "bd243383b80b8c5c15021887ff2a067f22f76e66b966111d5754a24411520cfe"
+  }
+}

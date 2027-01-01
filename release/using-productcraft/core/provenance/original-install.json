@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "product": "ProductCraft",
+  "sourceVersion": "1.1.0-preview.9",
+  "host": "agents",
+  "profile": "single",
+  "items": {
+    ".agents/skills/using-productcraft": "6b31929cf264ca4ccb3a51e0987087b2f8eee78c1a557f3ac7df00cba2e797e5",
+    ".ai-design/cheatsheets": "4daa48d891888b2f7981399851c424d75a5d991a59ce1aa0b4f3a11678f8a717",
+    ".ai-design/integrations": "3f095b7fcfa91608c8333720dd387b476c5b882be54b9565290335a71fcef041",
+    ".ai-design/templates": "452f88f961382aff0f469617ffb229ff3d4c0b64fdeac45cb16ed7131932a5a7",
+    ".ai-design/verification": "d50c81043692a7a712ae33baa4038902af431a64eb3bf274b5ce7228471fc6a8",
+    ".ai-design/engineering": "1ae2429d76afef6ab11e45848feab3c9a1faebbe30a523651b747a89eb823fae",
+    ".ai-design/tools": "af6d9503dbfcde8e877b30781157611eefb0b2e082df22d37ebd703c563e9be1",
+    ".ai-design/skills": "b34528970f0ed0634442d5d6ba59e2b9a34d916066f637473a04932117e2b430"
+  }
+}

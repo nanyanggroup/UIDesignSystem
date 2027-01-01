@@ -1,6 +1,8 @@
 # ProductCraft
 
-本机已保留 [版本与离线实装入口](releases/index.html) 和 [安装、校验、撤回说明](releases/README.md)。本目录源码仍是 preview.9。试用隔离候选请使用版本目录中的 ZIP，不要把下方源码安装命令当作候选安装命令。
+**只复制 [using-productcraft](release/using-productcraft/) 到目标项目的 `.agents/skills/` 下，重载宿主。** 日常默认用 preview.9，想试 2.0 就说“用 Pro 模式”。已有旧版请先按下方说明迁移，不要覆盖合并。
+
+[版本对比与离线实装](release-history/index.html) · [迁移、校验和回退](release-history/README.md)。下方源码命令仅用于维护旧版 preview.9，不是双版安装步骤。
 
 独立的 AI 产品设计与工程研发系统，暂定名 ProductCraft。保留产品定义、设计探索、组件工程、交互动效、文案和验收六项能力，通过一个入口按当前交付意图读取；普通代码工作另有计划、TDD、调试、审查与完成证据流程。不要求安装 Open Artifacts、superpowers-zh 或旧 baoyu，也不包含它们的编辑器、daemon、插件或自动更新器。
 

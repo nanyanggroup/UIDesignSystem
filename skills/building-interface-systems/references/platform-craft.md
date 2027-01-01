@@ -8,6 +8,10 @@ Use semantic controls, visible `:focus-visible`, labels, names and announced asy
 
 Let text grow. Flex/grid text children often need `min-width: 0` or `minmax(0, 1fr)`. Use tabular figures on changing/compared numbers, not all prose. Reserve image dimensions and loading space without hiding content to mask layout shifts. Support narrow containers as well as screen breakpoints.
 
+## macOS desktop
+
+In the actual Mac app, check the active window, keyboard navigation settings and focus after closing a sheet (AppKit first responder or SwiftUI focus). Trigger the same command from the menu and its shortcut in separate runs. Verify the target document and read back the result after reopening it. Check VoiceOver names and order, Chinese input composition, display scaling and Reduce Motion. If only a Web preview or Windows WPF fixture ran, mark Mac behavior unverified.
+
 ## Windows desktop: Avalonia / WPF
 
 Use theme resources and shared styles, not one-off XAML copies of web CSS. Verify actual templates, popups and focus scopes on the UI dispatcher. Preserve title bar drag/resize behavior, Windows keyboard conventions, high contrast, DPI scaling and minimum window size. Test Chinese IME composition: Enter selecting a candidate cannot also submit/search/close.

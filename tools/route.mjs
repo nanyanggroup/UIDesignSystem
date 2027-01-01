@@ -64,10 +64,9 @@ const PLATFORM_RECIPES = {
   web: REF.webRecipe,
   h5: REF.webRecipe,
   'windows-desktop': REF.desktopRecipe,
-  'macos-desktop': REF.desktopRecipe,
+  'macos-desktop': REF.platformCraft,
   ios: REF.mobileRecipe,
-  android: REF.mobileRecipe,
-  'cross-platform': REF.mobileRecipe
+  android: REF.mobileRecipe
 };
 
 export class RouteError extends Error {
@@ -108,6 +107,11 @@ function safeResourceFile(root, ref) {
 
 function collectConfigReferences(config) {
   const refs = [];
+  if (config.atlas) {
+    for (const key of ['charter', 'lookup', 'mark', 'authorize', 'verify']) {
+      refs.push({ ref: config.atlas[key], where: `atlas.${key}` });
+    }
+  }
   for (const [id, deliverable] of Object.entries(config.deliverables || {})) {
     for (const ref of deliverable.domainReferences || []) refs.push({ ref, where: `deliverables.${id}.domainReferences` });
   }
@@ -267,11 +271,10 @@ function evidenceLanes({ deliveryKind, deliverable, risk, change, local }) {
 
   let userValidation;
   if (deliveryKind === 'engineering') userValidation = risk === 'high' ? 'required' : 'advisory';
-  else if (deliverable === 'copy-fix' || deliverable === 'motion' || deliverable === 'film') userValidation = risk === 'high' ? 'required' : 'advisory';
-  else if (risk === 'high') userValidation = 'required';
+  else if (risk !== 'low') userValidation = 'required';
+  else if (deliverable === 'copy-fix' || deliverable === 'motion' || deliverable === 'film') userValidation = 'advisory';
   else if (!local && ['new-product', 'redesign'].includes(change)) userValidation = 'required';
   else if (deliverable === 'equipment-training' && !local) userValidation = 'required';
-  else if (risk === 'medium' && !local) userValidation = 'required';
   else userValidation = 'advisory';
 
   return {
@@ -332,7 +335,9 @@ export function routeTask(task, { root = defaultRoot, projectDir = null } = {}) 
   const addPlatformRecipe = () => {
     if (t.platform === 'cross-platform') {
       addWhen(REF.webRecipe, '包含 Web/H5 时');
-      addWhen(REF.desktopRecipe, '包含桌面端时');
+      addWhen(REF.desktopRecipe, '包含 Windows 桌面端时，仅用 WPF 示例验证 WPF');
+      addWhen(REF.platformCraft, '包含 macOS 时按 macOS 节在目标宿主验证');
+      addWhen(REF.mobileRecipe, '包含 iOS 或 Android 原生端时');
     }
     const recipe = PLATFORM_RECIPES[t.platform];
     if (recipe) addWhen(recipe, '需要适配或运行目标宿主测试配方时');
@@ -455,9 +460,9 @@ export function routeTask(task, { root = defaultRoot, projectDir = null } = {}) 
         addWhen(REF.designExercises, '需要视觉/信息识别校样练习时');
         addWhen(REF.platformCraft, '当平台/媒介输出规则相关时');
       }
-      if (t.risk === 'high') {
+      if (t.risk !== 'low') {
         addDomain();
-        add(REF.reviewValidation, '高风险小修仍需领域确认');
+        add(REF.reviewValidation, '中高风险局部修改仍需验证受影响的用户任务与领域约束');
       } else {
         for (const ref of d.domainReferences || []) addWhen(ref, `当局部修改触及 ${d.label} 的领域语义/安全时`);
       }
@@ -555,6 +560,13 @@ export function routeTask(task, { root = defaultRoot, projectDir = null } = {}) 
     const effects = flags.has('effectSelection') || flags.has('newEffect');
     const react = ['web', 'h5'].includes(t.platform) && flags.has('reactAnimatedPrimitives');
     if (state) add(REF.stateContracts, '核实状态来源、集合与重试范围');
+    if (config.atlas && d.kind === 'product' && flags.has('affectsState') && ['web', 'h5', 'cross-platform'].includes(t.platform)) {
+      addWhen(config.atlas.verify, '用真实操作核对作用范围、二击、焦点、旧提示及撤销后的旁项');
+      if (!verifying) {
+        addWhen(config.atlas.mark, '没有合适组件且仅改变个人可逆记号时，验证单向设置与独立撤销');
+        addWhen(config.atlas.authorize, '没有合适组件且影响他人权益或实物交接时，验证独立授权与取消');
+      }
+    }
     if (state || spatial) add(REF.actionFeedback, '对照真实状态和恢复路径');
     if (spatial) add(REF.spatialContinuity, '核对共享对象、来源与返回');
     if (effects) add(REF.motionIndex, '选择适合时钟和宿主的技术');
@@ -581,6 +593,10 @@ export function routeTask(task, { root = defaultRoot, projectDir = null } = {}) 
   for (const name of skills) addSkill(name);
   if (!steps.some(step => step.id === 'brief')) required.delete(REF.productDefinition);
   const exploring = steps.some(step => step.id === 'explore');
+  if (config.atlas && exploring && d.kind === 'product') {
+    add(config.atlas.charter, '初稿前按辨认线索、作用范围和输入方式核对原作与反例');
+    add(config.atlas.lookup, '用实际任务找可比案例，先区分只读、个人标记与独立授权');
+  }
   if (!exploring) required.delete(REF.directionExploration);
   if (exploring && d.kind === 'visual') addWhen(REF.tasteExtraction, '需要从原作提取可测关系时');
 
@@ -657,11 +673,11 @@ export function routeTask(task, { root = defaultRoot, projectDir = null } = {}) 
     let first = steps.find(step => step.skills.includes(owner));
     if (d.domainReferences?.includes(ref) || [REF.stateContracts, REF.reviewValidation].includes(ref)) first = steps[0];
     if (ref === REF.visualCraft) first = steps.find(s => ['explore', 'proof'].includes(s.id)) || first;
-    if (ref === REF.lookupProof) first = steps.find(s => ['proof','build','change','verify'].includes(s.id));
+    if (ref === REF.lookupProof) first = steps.find(s => ['explore','proof','build','change','verify'].includes(s.id));
     if ([REF.typographyBrand, REF.typographySpecimen].includes(ref)) first = steps.find(s => s.id === 'proof') || first;
     if ([REF.designSpec, REF.designSpecTool].includes(ref)) first = steps.find(s => ['spec', 'build'].includes(s.id));
     if (t.deliverable === 'website' && [REF.referenceStudy, REF.tasteExtraction].includes(ref)) first = steps[0];
-    else if (ref === REF.referenceStudy) first = steps.find(s => s.id === 'explore');
+    else if ([REF.referenceStudy, config.atlas?.charter, config.atlas?.lookup].includes(ref)) first = steps.find(s => s.id === 'explore');
     return { path: ref, why, stage: (first || steps[0]).id };
   });
   const conditionalRefs = [...conditional.entries()]
