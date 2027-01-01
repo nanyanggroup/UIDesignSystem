@@ -12,7 +12,9 @@
 
 Amp 提示「6 Skills Need a Valid Location」时，查旧安装下的 `.ai-design/skills/*/SKILL.md`。新版内部指南叫 `guide.md`。本地复制不会更新云端。
 
-Amp 个人技能库只分发文本。不要把本地发行目录直接推到托管仓库。维护者安装 Pillow 后运行 `python scripts/amp-skill.py <新输出目录>`，只替换托管仓库的 `using-productcraft`。发布前核对[整个仓库的容量](https://ampcode.com/docs/customize/skills#hosted-repository-limits)。重载后用 `python scripts/amp-skill.py --verify <宿主提供的技能目录>` 复验。托管版用 Node.js 在临时目录还原所选模式，Pro 的 17 张图无损重压缩，按尺寸、色彩模式和每个像素验收，不要求 PNG 字节相同。没有脚本执行能力时只能读取文字指南。
+本地安装（包括 Codex 和 Claude Code）保留全部原图，离线可用。Amp 托管版只分发文本。默认版和展开 Pro 时都不取图；Pro 命中图例后匿名读取 GitHub 固定提交的对应图片，按 SHA-256 校验，缓存在 `~/.cache/using-productcraft/atlas`（设置了 `XDG_CACHE_HOME` 时以它代替 `~/.cache`）。设置 `PRODUCTCRAFT_OFFLINE=1` 只用缓存。没有可用图片时仍可核对文字和交互，不能声称看过原图。没有 Node 时只能读取文字指南。
+
+维护者运行 `python scripts/amp-skill.py <新输出目录>` 构建轻量包，只替换托管仓库的 `using-productcraft`。不要把本地发行目录直接推到托管仓库。图集更新时先发布原图，再将 `entry/pro/github-atlas.mjs` 的下载地址固定到对应提交。发布前核对[整个仓库的容量](https://ampcode.com/docs/customize/skills#hosted-repository-limits)。用 `python scripts/amp-skill.py --verify <技能目录>` 在空缓存中联网逐张比对原件，重载后对宿主实际下发目录重复验证。
 
 维护者可从仓库根执行 `python scripts/standalone.py <新输出目录>`，用已锁定摘要的历史双包构建单入口目录和 ZIP。构建前需要 Python 3.10+ 和 Node.js 22+。打包前和 `npm run check` 都检查入口、私有地址、跨模式引用、链接、工具和证据路径。`npm test` 另测安装、迁移、回退和路由。公开网站不做在线可用性保证。
 

@@ -25,8 +25,6 @@ try {
     const name = key.slice(mode.length + 1);
     if (name === 'fixtures.json') {
       for (const [item, text] of Object.entries(JSON.parse(data))) write(item, text);
-    } else if (name.endsWith('.png.txt')) {
-      write(name.slice(0, -4), Buffer.from(data.toString('ascii'), 'base64'));
     } else write(name, data);
   }
   console.log(root);

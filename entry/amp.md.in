@@ -2,4 +2,6 @@
 
 选定模式后，先运行 `node "<本技能目录>/prepare.mjs" core`，Pro 任务把最后一个参数改为 `pro`。本技能目录取自宿主提供的 Base directory。命令离线校验并在系统临时目录展开所选模式，输出资源根的绝对路径。读取该路径下的 `guide.md`，从那里调用工具、打开图集与验收样例。双稿分别展开，后续修改沿用对应路径。不要把临时路径写进项目规范。
 
-托管目录中的 `.png.txt` 和 `fixtures.json` 仅供脚本还原，不把编码文本读入对话。不能运行 Node 时，直接按本技能目录下所选模式的指南和 `engineering/routing.md` 工作，说明原图和工程检查未验证。校验失败停止使用损坏的资源。不要从其他安装、另一模式或网页拼接路径补取。`docs/`、`archive/`、`case-studies/` 仅用于溯源。
+Pro 的 `tools/look.mjs` 只在命中图例时读取对应的三张图。单独查看清单里的图片，用 `node "<资源根>/tools/github-atlas.mjs" --image concept-1.png`，替换为清单里的文件名。脚本先查本机缓存，缺图时匿名读取 GitHub 公开仓库的固定版本。禁止联网时设置 `PRODUCTCRAFT_OFFLINE=1`。有 `imageError` 时说明视觉未验，仍可核对文字和交互。
+
+`fixtures.json` 仅供脚本还原。不能运行 Node 时，直接按本技能目录下所选模式的指南和 `engineering/routing.md` 工作，说明原图和工程检查未验证。不要从其他安装、另一模式或网页拼接路径补取。`docs/`、`archive/`、`case-studies/` 仅用于溯源。
