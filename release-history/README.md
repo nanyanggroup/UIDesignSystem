@@ -10,7 +10,9 @@
 2. 旧独立 Pro 用原包的 `manage.mjs uninstall` 撤回；手工安装的移出技能目录。旧项目若有 `.ai-design`，先按下文旧工具核对和撤回。手动复制的默认版也要移出，再复制新包。不要把备份留在技能目录内。
 3. 使用过管理器的默认版，可在新包的外部解压目录用 Node.js 22+ 执行 `node manage.mjs upgrade <技能父目录>`。新装用 `install`，校验用 `check`，退回上一版用 `rollback`，卸载用 `uninstall`，恢复用 `restore`，均指定同一父目录。回退后用对应旧包复查。状态文件保存备份，勿提交或共享。
 
-Amp 提示「6 Skills Need a Valid Location」时，查旧安装下的 `.ai-design/skills/*/SKILL.md`。新版内部指南叫 `guide.md`。本地复制不会更新云端，需另行替换托管旧目录并发布。Amp 托管不提供 17 张 PNG，完整图集请使用本地安装。
+Amp 提示「6 Skills Need a Valid Location」时，查旧安装下的 `.ai-design/skills/*/SKILL.md`。新版内部指南叫 `guide.md`。本地复制不会更新云端。
+
+Amp 个人技能库只分发文本。不要把本地发行目录直接推到托管仓库。维护者安装 Pillow 后运行 `python scripts/amp-skill.py <新输出目录>`，只替换托管仓库的 `using-productcraft`。发布前核对[整个仓库的容量](https://ampcode.com/docs/customize/skills#hosted-repository-limits)。重载后用 `python scripts/amp-skill.py --verify <宿主提供的技能目录>` 复验。托管版用 Node.js 在临时目录还原所选模式，Pro 的 17 张图无损重压缩，按尺寸、色彩模式和每个像素验收，不要求 PNG 字节相同。没有脚本执行能力时只能读取文字指南。
 
 维护者可从仓库根执行 `python scripts/standalone.py <新输出目录>`，用已锁定摘要的历史双包构建单入口目录和 ZIP。构建前需要 Python 3.10+ 和 Node.js 22+。打包前和 `npm run check` 都检查入口、私有地址、跨模式引用、链接、工具和证据路径。`npm test` 另测安装、迁移、回退和路由。公开网站不做在线可用性保证。
 
