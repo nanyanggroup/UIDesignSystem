@@ -32,6 +32,16 @@ def build(output):
                     continue
                 if path == 'tools/route.mjs':
                     data = (ROOT / path).read_bytes().replace(b'/SKILL.md', b'/guide.md')
+                    if mode == 'pro':
+                        hook = b'export function routeTask('
+                        if data.count(hook) != 1:
+                            raise ValueError('Review the Pro routing extension')
+                        data = data.replace(hook, b'''import { routeForm } from './route-form.mjs';
+export function routeTask(task, options) {
+  const plan = baseRoute(task, options);
+  return routeForm(plan, RouteError);
+}
+function baseRoute(''')
                 if path == 'engineering/routing.md':
                     data = (ROOT / path).read_bytes().replace(b'.ai-design/', b'')
                 if path in ('cheatsheets/performance.md', 'skills/building-interface-systems/references/platform-craft.md'):
@@ -40,6 +50,12 @@ def build(output):
                     data = (ROOT / 'entry/pro/look.mjs').read_bytes()
                 if mode == 'pro' and path == 'engineering/routing.json':
                     config = json.loads(data)
+                    config['allowed']['deliverable'].append('commercial-form')
+                    config['deliverables']['commercial-form'] = dict(
+                        kind='visual', label='商业单据与双语套打', includeShaping=False, includeBuilding=False,
+                        domainReferences=['design/commercial-form.md', 'tools/check-form.mjs'],
+                        gate='先锁字段、绑定、纸型和签批区，再按核对顺序安排表头与明细。',
+                        acceptance='逐页反查对象、金额或数量，记录误配、漏行与签批断页。')
                     config['atlas'] = dict(charter='design/atlas/charter.md', lookup='tools/look.mjs',
                                            mark='design/atlas/mark.html', authorize='design/atlas/action.html',
                                            verify='verification/evaluation/verify-action.mjs')
@@ -86,7 +102,15 @@ def build(output):
             files[mode + '/verification/design-system/README.md'] += (
                 '\n## 历史记录摘要\n\n以下文件名仅标识来源，原件不随包分发。请在目标环境重新实测。\n\n'
                 + '\n'.join(summaries) + '\n').encode()
-    manifest = dict(version='unified.4', modes=versions, source=PIN,
+    for path in ['design/commercial-form.md', 'tools/route-form.mjs', 'tools/check-form.mjs']:
+        files['pro/' + path] = (ROOT / 'entry/pro' / Path(path).name).read_bytes()
+    for path in ['pro/guide.md', 'pro/engineering/routing.md']:
+        title, body = files[path].split(b'\n', 1)
+        files[path] = title + ('\n\n付款、凭证、商业发票、物流和 ERP 双语印刷表单用 '
+                               '`--deliverable commercial-form --platform print`，先读资源根的 '
+                               '`design/commercial-form.md`，无 Node 也按该文执行。仅核对打印输出时跳过产品交互和海报要求。'
+                               '海报、财报、网页表格和纯错字不走此分支。\n').encode() + body
+    manifest = dict(version='unified.5-rc.1', modes=versions, source=PIN,
                     files={k: sha256(v).hexdigest() for k, v in sorted(files.items())})
     files['package-manifest.json'] = (json.dumps(manifest, indent=2) + '\n').encode()
     folder = output / 'release' / NAME
